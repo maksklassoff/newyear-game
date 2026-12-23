@@ -1177,11 +1177,12 @@
     ctx.restore();
   }
 
-  function drawGiftsUnderTree(baseY) {
+    function drawGiftsUnderTree(baseY) {
+    const w = treeGeom.width;
     const gifts = [
-      { x: -width * 0.28, y: baseY - 6, w: 36, h: 28, c1: '#e63946', c2: '#ffd166' },
-      { x: width * 0.22, y: baseY - 2, w: 42, h: 32, c1: '#2a9d8f', c2: '#ff595e' },
-      { x: -width * 0.05, y: baseY + 8, w: 34, h: 24, c1: '#457b9d', c2: '#fff' }
+      { x: -w * 0.28, y: baseY - 6, w: 36, h: 28, c1: '#e63946', c2: '#ffd166' },
+      { x: w * 0.22, y: baseY - 2, w: 42, h: 32, c1: '#2a9d8f', c2: '#ff595e' },
+      { x: -w * 0.05, y: baseY + 8, w: 34, h: 24, c1: '#457b9d', c2: '#fff' }
     ];
     for (const g of gifts) {
       ctx.fillStyle = g.c1;
