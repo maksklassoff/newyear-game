@@ -2,135 +2,314 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🎄 Новогодний Квест</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>🎄 Мастерская Нового Года</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  :root {
+    --bg: #061322;
+    --panel: rgba(10, 24, 44, 0.82);
+    --panel-border: rgba(255, 255, 255, 0.16);
+    --accent: #ffd166;
+    --accent2: #ff595e;
+    --cyan: #4cc9f0;
+    --green: #52b788;
+    --text: #f1f7ff;
+    --muted: #9fb8d6;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%;
     overflow: hidden;
-    background: #07111f;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    touch-action: manipulation;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    touch-action: none;
   }
   #app {
     position: relative;
     width: 100vw;
     height: 100dvh;
-    display: flex;
-    flex-direction: column;
+    overflow: hidden;
   }
-  #topbar {
-    position: absolute; top: 0; left: 0; right: 0;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 14px;
-    z-index: 10;
-    pointer-events: none;
-  }
-  .pill {
-    pointer-events: auto;
-    background: rgba(15, 35, 60, 0.78);
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 14px;
-    font-weight: 700;
-    backdrop-filter: blur(8px);
-    display: flex; align-items: center; gap: 6px;
-  }
-  #soundBtn { cursor: pointer; }
-  canvas {
+  canvas#game {
     display: block;
     width: 100%;
     height: 100%;
-    flex: 1;
   }
-  #bottomNav {
-    position: absolute; bottom: 10px; left: 0; right: 0;
-    display: flex; justify-content: center; gap: 8px;
-    z-index: 10;
-    padding: 0 10px;
+
+  /* ===== Верхняя панель HUD ===== */
+  #hudTop {
+    position: absolute;
+    top: calc(8px + var(--safe-top));
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    z-index: 15;
+    pointer-events: none;
   }
-  .nav-btn {
-    background: rgba(15, 35, 60, 0.85);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #eaf4ff;
-    border-radius: 14px;
-    padding: 9px 14px;
+  .hud-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    pointer-events: auto;
+  }
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 999px;
+    padding: 6px 12px;
     font-size: 13px;
+    font-weight: 800;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    white-space: nowrap;
+  }
+  .pill.snow {
+    color: #bde0fe;
+    border-color: rgba(144, 224, 239, 0.35);
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform .12s, background .2s;
+  }
+  .icon-btn:active { transform: scale(0.9); }
+  .icon-btn.off { opacity: 0.55; }
+
+  /* ===== Контекстная панель управления режимом ===== */
+  #modeControls {
+    position: absolute;
+    bottom: calc(68px + var(--safe-bottom));
+    left: 8px;
+    right: 8px;
+    z-index: 14;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .control-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    pointer-events: auto;
+  }
+  .chip {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 12px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
     backdrop-filter: blur(8px);
-    transition: transform .12s, background .2s;
+    transition: transform .12s, border-color .2s, background .2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
-  .nav-btn.active {
-    background: linear-gradient(135deg, #d62828, #f77f00);
-    border-color: #ffd166;
+  .chip:active { transform: scale(0.93); }
+  .chip.active {
+    background: linear-gradient(135deg, rgba(230,57,70,0.85), rgba(247,127,0,0.85));
+    border-color: var(--accent);
     color: #fff;
-  }
-  .nav-btn:active { transform: scale(0.94); }
-
-  /* Панель украшений для ёлки */
-  #ornamentBar {
-    position: absolute;
-    bottom: 62px; left: 0; right: 0;
-    display: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    padding: 0 10px;
-    z-index: 10;
+    box-shadow: 0 0 12px rgba(255,209,102,0.35);
   }
   .orn-btn {
-    width: 44px; height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.2);
-    background: rgba(15, 35, 60, 0.85);
-    font-size: 22px;
-    display: flex; align-items: center; justify-content: center;
+    border: 2px solid rgba(255,255,255,0.22);
+    background: var(--panel);
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: transform .15s, border-color .15s;
+    transition: transform .14s, border-color .14s, box-shadow .14s;
   }
   .orn-btn.selected {
-    border-color: #ffd166;
-    transform: scale(1.12);
-    box-shadow: 0 0 14px rgba(255, 209, 102, 0.65);
+    border-color: var(--accent);
+    transform: scale(1.14) translateY(-2px);
+    box-shadow: 0 0 14px rgba(255,209,102,0.7);
   }
-  .orn-btn:active { transform: scale(0.9); }
+  .orn-btn:active { transform: scale(0.92); }
 
-  /* Оверлей результата */
-  #overlay {
-    position: absolute; inset: 0;
-    background: rgba(4, 10, 20, 0.78);
-    backdrop-filter: blur(6px);
+  /* ===== Нижняя навигация ===== */
+  #bottomDock {
+    position: absolute;
+    bottom: calc(10px + var(--safe-bottom));
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    z-index: 16;
+  }
+  .dock-btn {
+    flex: 1;
+    max-width: 110px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    color: var(--muted);
+    border-radius: 16px;
+    padding: 9px 4px;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: transform .12s, background .2s, color .2s, border-color .2s;
+  }
+  .dock-btn .ico { font-size: 18px; line-height: 1; }
+  .dock-btn.active {
+    background: linear-gradient(160deg, rgba(214,40,40,0.88), rgba(247,127,0,0.88));
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(230,57,70,0.4);
+    transform: translateY(-2px);
+  }
+  .dock-btn:active { transform: scale(0.94); }
+
+  /* ===== Модальные окна (Магазин, Профиль, Победа) ===== */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 8, 18, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: none;
-    align-items: center; justify-content: center;
-    z-index: 20;
-    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 30;
   }
-  #modal {
-    width: 100%; max-width: 340px;
-    background: linear-gradient(160deg, #12263f, #0b1a2e);
+  .modal-backdrop.show { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 380px;
+    max-height: 84dvh;
+    overflow-y: auto;
+    background: linear-gradient(165deg, #102542, #091629);
     border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 22px;
-    padding: 22px 18px;
+    border-radius: 24px;
+    padding: 18px 16px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.65);
     text-align: center;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.55);
   }
-  #modal h2 { margin: 0 0 8px; font-size: 22px; }
-  #modal p { margin: 6px 0; color: #cfe3ff; font-size: 15px; line-height: 1.4; }
+  .modal-card h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: #fff;
+  }
+  .modal-card p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: #cfe3ff;
+    line-height: 1.4;
+  }
+  .shop-section-title {
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--accent);
+    margin: 14px 0 8px;
+    font-weight: 800;
+  }
+  .shop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .shop-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform .12s, border-color .2s;
+  }
+  .shop-item:active { transform: scale(0.96); }
+  .shop-item.owned { border-color: rgba(82,183,136,0.6); }
+  .shop-item.equipped {
+    border-color: var(--accent);
+    background: rgba(255,209,102,0.14);
+    box-shadow: 0 0 12px rgba(255,209,102,0.25);
+  }
+  .shop-item .title { font-size: 13px; font-weight: 800; }
+  .shop-item .price { font-size: 12px; color: #90e0ef; font-weight: 700; }
+  .shop-item .badge { font-size: 11px; color: var(--green); font-weight: 700; }
+  .ach-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    text-align: left;
+  }
+  .ach-row.done {
+    border: 1px solid rgba(82,183,136,0.5);
+    background: rgba(82,183,136,0.12);
+  }
   .modal-actions {
-    display: flex; gap: 10px; justify-content: center; margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
   }
-  .btn-primary, .btn-secondary {
-    border: none; border-radius: 12px; padding: 11px 16px;
-    font-weight: 800; font-size: 14px; cursor: pointer;
+  .btn {
+    border: none;
+    border-radius: 13px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .12s;
   }
+  .btn:active { transform: scale(0.94); }
   .btn-primary {
     background: linear-gradient(135deg, #e63946, #f77f00);
     color: #fff;
+    box-shadow: 0 6px 18px rgba(230,57,70,0.4);
   }
   .btn-secondary {
     background: rgba(255,255,255,0.12);
@@ -140,36 +319,104 @@
 </head>
 <body>
 <div id="app">
-  <div id="topbar">
-    <div class="pill" id="scorePill">❄️ 0</div>
-    <div class="pill" id="soundBtn">🔊</div>
-  </div>
-
   <canvas id="game"></canvas>
 
-  <div id="ornamentBar">
-    <button class="orn-btn selected" data-orn="🔴">🔴</button>
-    <button class="orn-btn" data-orn="🔵">🔵</button>
-    <button class="orn-btn" data-orn="🟡">🟡</button>
-    <button class="orn-btn" data-orn="🔔">🔔</button>
-    <button class="orn-btn" data-orn="⭐">⭐</button>
-    <button class="orn-btn" data-orn="🍬">🍬</button>
-    <button class="orn-btn" data-orn="🎁">🎁</button>
+  <!-- Верхний HUD -->
+  <div id="hudTop">
+    <div class="hud-group">
+      <div class="pill snow" id="snowPill">❄️ 0</div>
+      <div class="pill" id="modeStatPill">🎄 0/20</div>
+    </div>
+    <div class="hud-group">
+      <button class="icon-btn" id="musicBtn" title="Музыка">🎵</button>
+      <button class="icon-btn" id="sfxBtn" title="Звуки">🔊</button>
+    </div>
   </div>
 
-  <div id="bottomNav">
-    <button class="nav-btn active" id="navTree">🎄 Ёлка</button>
-    <button class="nav-btn" id="navArcade">🎁 Аркада</button>
-    <button class="nav-btn" id="navReset">🔄 Сброс</button>
+  <!-- Контекстные панели -->
+  <div id="modeControls">
+    <!-- Панель Ёлки -->
+    <div id="treePanel" style="display:flex; flex-direction:column; gap:7px;">
+      <div class="control-row" id="ornamentRow">
+        <button class="orn-btn selected" data-orn="ball_red">🔴</button>
+        <button class="orn-btn" data-orn="ball_gold">🟡</button>
+        <button class="orn-btn" data-orn="ball_blue">🔵</button>
+        <button class="orn-btn" data-orn="bell">🔔</button>
+        <button class="orn-btn" data-orn="star">⭐</button>
+        <button class="orn-btn" data-orn="candy">🍬</button>
+        <button class="orn-btn" data-orn="gift">🎁</button>
+      </div>
+      <div class="control-row">
+        <button class="chip" id="btnShakeTree">❄️ Тряхнуть ёлку</button>
+        <button class="chip" id="btnLightMode">💡 Гирлянда: Плавная</button>
+        <button class="chip" id="btnTreeTheme">🎨 Тема</button>
+      </div>
+    </div>
+
+    <!-- Панель Аркады -->
+    <div id="arcadePanel" style="display:none; flex-direction:column; gap:7px;">
+      <div class="control-row">
+        <button class="chip" id="btnArcadeRestart">🔄 Начать заново</button>
+        <button class="chip" id="btnArcadeShare">📤 Поделиться рекордом</button>
+      </div>
+    </div>
+
+    <!-- Панель Тира -->
+    <div id="sniperPanel" style="display:none; flex-direction:column; gap:7px;">
+      <div class="control-row">
+        <button class="chip" id="btnSniperRestart">🔄 Начать заново</button>
+        <button class="chip" id="btnSniperShare">📤 Поделиться рекордом</button>
+      </div>
+    </div>
   </div>
 
-  <div id="overlay">
-    <div id="modal">
-      <h2 id="modalTitle">🎉 Победа!</h2>
-      <p id="modalText"></p>
+  <!-- Нижний док -->
+  <div id="bottomDock">
+    <button class="dock-btn active" id="tabTree"><span class="ico">🎄</span>Ёлка</button>
+    <button class="dock-btn" id="tabArcade"><span class="ico">🎁</span>Аркада</button>
+    <button class="dock-btn" id="tabSniper"><span class="ico">⛄</span>Тир</button>
+    <button class="dock-btn" id="tabShop"><span class="ico">🛍️</span>Магазин</button>
+    <button class="dock-btn" id="tabProfile"><span class="ico">🏆</span>Профиль</button>
+  </div>
+
+  <!-- Модалка Магазина -->
+  <div class="modal-backdrop" id="shopModal">
+    <div class="modal-card">
+      <h2>🛍️ Лавка Деда Мороза</h2>
+      <p>Трать ❄️ снежинки на темы ёлки и гирлянды!</p>
+
+      <div class="shop-section-title">🎄 Темы ёлки</div>
+      <div class="shop-grid" id="shopThemes"></div>
+
+      <div class="shop-section-title">💡 Режимы гирлянды</div>
+      <div class="shop-grid" id="shopLights"></div>
+
       <div class="modal-actions">
-        <button class="btn-primary" id="modalAgain">Ещё раз</button>
-        <button class="btn-secondary" id="modalClose">Закрыть</button>
+        <button class="btn btn-secondary" id="closeShopBtn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка Профиля -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <h2>🏆 Профиль и Достижения</h2>
+      <p id="profileStats" style="margin-bottom:10px;"></p>
+      <div id="achievementsList"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="closeProfileBtn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Универсальная модалка результата/уведомления -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card">
+      <h2 id="resTitle">🎉 Победа!</h2>
+      <p id="resText"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="resAgainBtn">Ещё раз</button>
+        <button class="btn btn-secondary" id="resCloseBtn">Закрыть</button>
       </div>
     </div>
   </div>
@@ -177,74 +424,206 @@
 
 <script>
 (() => {
-  // ===== Telegram WebApp =====
+  'use strict';
+
+  // ═══════════════════════════════════════════════════════
+  // 1. TELEGRAM WEBAPP & HAPTIC
+  // ═══════════════════════════════════════════════════════
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   if (tg) {
     try {
       tg.ready();
       tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor('#061322');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#061322');
     } catch (e) {}
   }
-  function haptic(type = 'light') {
-    if (tg && tg.HapticFeedback) {
+  function haptic(kind = 'light') {
+    if (!tg || !tg.HapticFeedback) return;
+    try {
+      if (kind === 'success') tg.HapticFeedback.notificationOccurred('success');
+      else if (kind === 'error') tg.HapticFeedback.notificationOccurred('error');
+      else if (kind === 'warning') tg.HapticFeedback.notificationOccurred('warning');
+      else tg.HapticFeedback.impactOccurred(kind);
+    } catch (e) {}
+  }
+  function tgAlert(msg) {
+    if (tg && tg.showAlert) {
+      try { tg.showAlert(msg); return; } catch (e) {}
+    }
+    showResultModal('🎅 Сообщение', msg, null);
+  }
+  function shareScore(text) {
+    if (tg) {
       try {
-        if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
-        else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
-        else tg.HapticFeedback.impactOccurred(type);
+        const shareUrl = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/newyear_fun_bot')}&text=${encodeURIComponent(text)}`;
+        if (tg.openTelegramLink) tg.openTelegramLink(shareUrl);
+        else window.open(shareUrl, '_blank');
+        return;
       } catch (e) {}
     }
+    tgAlert(text);
   }
 
-  // ===== Звук (Web Audio) =====
+  // ═══════════════════════════════════════════════════════
+  // 2. ХРАНИЛИЩЕ ПРОГРЕССА
+  // ═══════════════════════════════════════════════════════
+  const DEFAULT_SAVE = {
+    snow: 100,
+    bestArcade: 0,
+    bestSniper: 0,
+    theme: 'classic',
+    lightMode: 0,
+    ownedThemes: ['classic'],
+    ownedLights: [0],
+    ornaments: [], // массив { slot, type, angle, vel }
+    stats: {
+      treesDone: 0,
+      arcadeGames: 0,
+      sniperGames: 0,
+      totalCorrect: 0,
+      shakes: 0
+    },
+    achievements: [],
+    musicOn: true,
+    sfxOn: true
+  };
+
+  let save = loadSave();
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem('ny_pro_save_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, DEFAULT_SAVE, parsed, {
+          stats: Object.assign({}, DEFAULT_SAVE.stats, parsed.stats || {}),
+          ownedThemes: parsed.ownedThemes || ['classic'],
+          ownedLights: parsed.ownedLights || [0],
+          ornaments: parsed.ornaments || [],
+          achievements: parsed.achievements || []
+        });
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_SAVE));
+  }
+  function persist() {
+    try {
+      localStorage.setItem('ny_pro_save_v1', JSON.stringify(save));
+      if (tg && tg.CloudStorage) {
+        tg.CloudStorage.setItem('ny_pro_save_v1', JSON.stringify(save), () => {});
+      }
+    } catch (e) {}
+  }
+  function addSnow(n) {
+    save.snow = Math.max(0, save.snow + n);
+    persist();
+    updateHUD();
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // 3. ЗВУКОВОЙ ДВИЖОК (WEB AUDIO + JINGLE BELLS)
+  // ═══════════════════════════════════════════════════════
   let audioCtx = null;
-  let soundOn = true;
-  function ensureAudio() {
+  let musicTimer = null;
+  let musicStep = 0;
+
+  function initAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
     }
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
   }
-  function beep(freq, duration = 0.12, type = 'sine', volume = 0.08) {
-    if (!soundOn) return;
+  function playTone(freq, dur = 0.12, type = 'sine', vol = 0.08, delay = 0) {
+    if (!save.sfxOn || !audioCtx) return;
     try {
-      ensureAudio();
-      if (!audioCtx) return;
+      const t0 = audioCtx.currentTime + delay;
       const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const g = audioCtx.createGain();
       osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-      osc.connect(gain).connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(vol, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur);
     } catch (e) {}
   }
-  function playChime() { beep(880, 0.12, 'triangle', 0.09); setTimeout(() => beep(1174, 0.15, 'triangle', 0.07), 60); }
-  function playCatch() { beep(600 + Math.random()*300, 0.09, 'sine', 0.07); }
-  function playFail() { beep(160, 0.22, 'sawtooth', 0.08); }
+  function sfxClick() { playTone(520, 0.07, 'triangle', 0.06); }
+  function sfxPlace() {
+    playTone(784, 0.12, 'triangle', 0.08);
+    playTone(1046, 0.16, 'sine', 0.07, 0.06);
+  }
+  function sfxCatch(combo = 1) {
+    const base = 600 + Math.min(combo, 8) * 55;
+    playTone(base, 0.09, 'sine', 0.07);
+  }
+  function sfxExplode() {
+    if (!save.sfxOn || !audioCtx) return;
+    try {
+      const t0 = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, t0);
+      osc.frequency.exponentialRampToValueAtTime(45, t0 + 0.25);
+      g.gain.setValueAtTime(0.12, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+      osc.connect(g).connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.28);
+    } catch (e) {}
+  }
+  function sfxThrow() { playTone(340, 0.08, 'triangle', 0.07); }
+  function sfxWin() {
+    [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.09, i * 0.09));
+  }
 
-  // ===== Сохранение =====
-  const storage = {
-    get(key, def) {
+  // Jingle Bells простая праздничная петля
+  const JINGLE_NOTES = [
+    659, 659, 659, 0, 659, 659, 659, 0,
+    659, 784, 523, 587, 659, 0, 0, 0,
+    698, 698, 698, 698, 698, 659, 659, 659,
+    659, 587, 587, 659, 587, 784, 0, 0
+  ];
+  function tickMusic() {
+    if (!save.musicOn || !audioCtx) return;
+    const freq = JINGLE_NOTES[musicStep % JINGLE_NOTES.length];
+    if (freq > 0) {
       try {
-        const v = localStorage.getItem('ny_game_' + key);
-        return v === null ? def : JSON.parse(v);
-      } catch (e) { return def; }
-    },
-    set(key, val) {
-      try { localStorage.setItem('ny_game_' + key, JSON.stringify(val)); } catch (e) {}
+        const t0 = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t0);
+        g.gain.setValueAtTime(0.025, t0);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.28);
+      } catch (e) {}
     }
-  };
+    musicStep++;
+  }
+  function startMusicLoop() {
+    if (musicTimer) clearInterval(musicTimer);
+    musicTimer = setInterval(() => {
+      if (save.musicOn && audioCtx && audioCtx.state === 'running') tickMusic();
+    }, 310);
+  }
 
-  let snowflakesTotal = storage.get('snow', 0);
-  let bestArcade = storage.get('bestArcade', 0);
-
-  // ===== Canvas =====
+  // ═══════════════════════════════════════════════════════
+  // 4. CANVAS & РАЗМЕРЫ
+  // ═══════════════════════════════════════════════════════
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, DPR = 1;
+  let W = window.innerWidth, H = window.innerHeight, DPR = 1;
+
+  // Кэш фона
+  const bgCache = document.createElement('canvas');
+  const bgCtx = bgCache.getContext('2d');
 
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -253,323 +632,1402 @@
     canvas.width = Math.floor(W * DPR);
     canvas.height = Math.floor(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    layoutTree();
+
+    bgCache.width = Math.floor(W * DPR);
+    bgCache.height = Math.floor(H * DPR);
+    bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    renderStaticBackground();
+    layoutTreeSlots();
+    if (state.mode === 'tree') rebuildOrnamentsFromSave();
   }
   window.addEventListener('resize', resize);
 
-  // ===== Режимы =====
-  let mode = 'tree'; // 'tree' | 'arcade'
+  // ═══════════════════════════════════════════════════════
+  // 5. ГЛОБАЛЬНОЕ СОСТОЯНИЕ И ЧАСТИЦЫ
+  // ═══════════════════════════════════════════════════════
+  const state = {
+    mode: 'tree', // 'tree' | 'arcade' | 'sniper'
+    time: 0,
+    shakeX: 0,
+    shakeY: 0,
+    shakeMag: 0
+  };
 
-  // ===== Частицы и снег =====
-  const snow = [];
-  for (let i = 0; i < 70; i++) {
-    snow.push({
-      x: Math.random() * 1000,
-      y: Math.random() * 1000,
-      r: 1.2 + Math.random() * 2.5,
-      s: 0.4 + Math.random() * 1.2,
-      drift: (Math.random() - 0.5) * 0.6
-    });
-  }
   const particles = [];
-  function spawnParticles(x, y, color = '#ffd166', count = 14) {
+  const floatTexts = [];
+  function spawnParticles(x, y, color, count = 12, speed = 3.5, size = 3) {
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const sp = 1 + Math.random() * 3.5;
+      const sp = 0.5 + Math.random() * speed;
       particles.push({
         x, y,
         vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 1,
-        life: 0.6 + Math.random() * 0.4,
+        vy: Math.sin(a) * sp - 0.8,
+        life: 0.45 + Math.random() * 0.5,
         maxLife: 1,
         color,
-        size: 2 + Math.random() * 3
+        size: size * (0.6 + Math.random() * 0.8),
+        gravity: 0.09
       });
     }
   }
+  function spawnFloatText(x, y, text, color = '#ffd166') {
+    floatTexts.push({ x, y, text, color, life: 0.95, maxLife: 1 });
+  }
+  function addScreenShake(mag = 6) {
+    state.shakeMag = Math.max(state.shakeMag, mag);
+  }
+  function spawnFirework(x, y) {
+    const palette = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ffd166', '#4cc9f0'];
+    const col1 = palette[Math.floor(Math.random() * palette.length)];
+    const col2 = palette[Math.floor(Math.random() * palette.length)];
+    spawnParticles(x, y, col1, 26, 5.5, 3.5);
+    spawnParticles(x, y, col2, 18, 3.8, 2.5);
+    playTone(660 + Math.random() * 400, 0.2, 'triangle', 0.06);
+  }
 
-  // ===== Режим "Наряди ёлку" =====
-  const TREE_SLOTS = 16;
-  let treeOrnaments = []; // {slot, emoji, scale}
-  let selectedOrnament = '🔴';
+  // ═══════════════════════════════════════════════════════
+  // 6. ФОНОВЫЙ СЛОЙ (АВРОРА, ГОРЫ, ДЕРЕВНЯ, СНЕГ)
+  // ═══════════════════════════════════════════════════════
+  const stars = [];
+  for (let i = 0; i < 85; i++) {
+    stars.push({
+      x: Math.random(),
+      y: Math.random() * 0.55,
+      r: 0.6 + Math.random() * 1.7,
+      phase: Math.random() * Math.PI * 2,
+      speed: 1 + Math.random() * 2.5
+    });
+  }
+
+  const snowLayers = [
+    { count: 35, speed: 0.4, rMin: 1.0, rMax: 1.8, alpha: 0.45, drift: 0.15 },
+    { count: 30, speed: 0.9, rMin: 1.6, rMax: 2.7, alpha: 0.7, drift: 0.25 },
+    { count: 18, speed: 1.6, rMin: 2.6, rMax: 4.2, alpha: 0.9, drift: 0.4 }
+  ];
+  const snowflakes = [];
+  function initSnow() {
+    snowflakes.length = 0;
+    snowLayers.forEach((layer, li) => {
+      for (let i = 0; i < layer.count; i++) {
+        snowflakes.push({
+          layer: li,
+          x: Math.random() * 1000,
+          y: Math.random() * 1000,
+          r: layer.rMin + Math.random() * (layer.rMax - layer.rMin),
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    });
+  }
+  initSnow();
+
+  function renderStaticBackground() {
+    const c = bgCtx;
+    c.clearRect(0, 0, W, H);
+
+    // Градиент неба
+    const sky = c.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#040d1a');
+    sky.addColorStop(0.45, '#0a213a');
+    sky.addColorStop(0.78, '#143654');
+    sky.addColorStop(1, '#1e4b6e');
+    c.fillStyle = sky;
+    c.fillRect(0, 0, W, H);
+
+    // Луна с сиянием
+    const mx = W * 0.82, my = H * 0.14;
+    const mg = c.createRadialGradient(mx, my, 8, mx, my, 90);
+    mg.addColorStop(0, 'rgba(255,250,220,0.95)');
+    mg.addColorStop(0.25, 'rgba(255,240,180,0.45)');
+    mg.addColorStop(1, 'rgba(255,240,180,0)');
+    c.fillStyle = mg;
+    c.beginPath();
+    c.arc(mx, my, 90, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = '#fff8dc';
+    c.beginPath();
+    c.arc(mx, my, 24, 0, Math.PI * 2);
+    c.fill();
+
+    // Дальние горы (2 слоя)
+    function drawMountainLayer(baseY, amp, colorTop, colorBot, seedOffset) {
+      const g = c.createLinearGradient(0, baseY - amp, 0, H);
+      g.addColorStop(0, colorTop);
+      g.addColorStop(1, colorBot);
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(0, H);
+      c.lineTo(0, baseY);
+      const steps = 7;
+      for (let i = 0; i <= steps; i++) {
+        const px = (W / steps) * i;
+        const py = baseY - Math.sin((i + seedOffset) * 1.9) * amp - (i % 2 === 0 ? amp * 0.55 : 0);
+        c.lineTo(px, py);
+      }
+      c.lineTo(W, H);
+      c.closePath();
+      c.fill();
+    }
+    drawMountainLayer(H * 0.64, 85, '#1b3a59', '#0d2238', 0.4);
+    drawMountainLayer(H * 0.73, 58, '#274e73', '#122b44', 1.7);
+
+    // Деревня на заднем плане (домики с тёплыми окнами)
+    const villageY = H * 0.75;
+    for (let i = 0; i < 5; i++) {
+      const hx = W * (0.12 + i * 0.19) + Math.sin(i * 3.1) * 18;
+      const hw = 44 + (i % 2) * 14;
+      const hh = 34 + (i % 3) * 8;
+      c.fillStyle = '#162436';
+      c.fillRect(hx, villageY - hh, hw, hh);
+      // Крыша со снегом
+      c.fillStyle = '#e8f4ff';
+      c.beginPath();
+      c.moveTo(hx - 6, villageY - hh);
+      c.lineTo(hx + hw / 2, villageY - hh - 18);
+      c.lineTo(hx + hw + 6, villageY - hh);
+      c.closePath();
+      c.fill();
+      // Окна
+      c.fillStyle = '#ffd166';
+      c.fillRect(hx + hw * 0.25, villageY - hh * 0.68, 8, 10);
+      c.fillRect(hx + hw * 0.6, villageY - hh * 0.68, 8, 10);
+    }
+
+    // Сугробы на переднем плане
+    const snowGrad = c.createLinearGradient(0, H * 0.78, 0, H);
+    snowGrad.addColorStop(0, '#eaf5ff');
+    snowGrad.addColorStop(1, '#b7d3eb');
+    c.fillStyle = snowGrad;
+    c.beginPath();
+    c.moveTo(0, H);
+    c.lineTo(0, H * 0.82);
+    c.quadraticCurveTo(W * 0.22, H * 0.77, W * 0.48, H * 0.82);
+    c.quadraticCurveTo(W * 0.75, H * 0.87, W, H * 0.80);
+    c.lineTo(W, H);
+    c.closePath();
+    c.fill();
+  }
+
+  function drawDynamicBackground(dt, t) {
+    ctx.drawImage(bgCache, 0, 0, W, H);
+
+    // Мерцающие звёзды
+    for (const st of stars) {
+      const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 * st.speed + st.phase));
+      ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Северное сияние (плавные ленты)
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    for (let band = 0; band < 3; band++) {
+      ctx.beginPath();
+      const yBase = H * (0.16 + band * 0.055);
+      ctx.moveTo(0, yBase);
+      for (let x = 0; x <= W; x += 24) {
+        const y = yBase + Math.sin(x * 0.008 + t * 0.0008 + band * 2.1) * 24
+                        + Math.cos(x * 0.015 - t * 0.0006) * 12;
+        ctx.lineTo(x, y);
+      }
+      const colors = [
+        ['rgba(76,201,240,0.16)', 'rgba(46,196,182,0)'],
+        ['rgba(114,9,183,0.12)', 'rgba(76,201,240,0)'],
+        ['rgba(82,183,136,0.12)', 'rgba(114,9,183,0)']
+      ];
+      const grad = ctx.createLinearGradient(0, yBase - 30, 0, yBase + 110);
+      grad.addColorStop(0, colors[band][0]);
+      grad.addColorStop(1, colors[band][1]);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 42;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Слои падающего снега
+    for (const fl of snowflakes) {
+      const layer = snowLayers[fl.layer];
+      fl.y += layer.speed * (dt * 60) * 0.45;
+      fl.x += Math.sin(t * 0.001 + fl.phase) * layer.drift * (dt * 60) * 0.4;
+      if (fl.y > H + 10) { fl.y = -10; fl.x = Math.random() * W; }
+      if (fl.x > W + 10) fl.x = -10;
+      if (fl.x < -10) fl.x = W + 10;
+
+      ctx.fillStyle = `rgba(255,255,255,${layer.alpha})`;
+      ctx.beginPath();
+      ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // 7. РЕЖИМ 1: МАСТЕРСКАЯ ЁЛКИ
+  // ═══════════════════════════════════════════════════════
+  const THEMES = [
+    { id: 'classic', name: 'Изумрудная классика', price: 0, colors: ['#0f522c', '#1f8248', '#2da55e', '#146135'] },
+    { id: 'gold', name: 'Королевское золото', price: 120, colors: ['#5a3e12', '#9c6f1e', '#d4a024', '#7a5515'] },
+    { id: 'frost', name: 'Ледяная лазурь', price: 180, colors: ['#143e5c', '#236b94', '#3998c9', '#1b5175'] },
+    { id: 'aurora', name: 'Неон-Аврора', price: 260, colors: ['#2e1052', '#5e1f94', '#9b3cd4', '#441578'] }
+  ];
+
+  const LIGHT_MODES = [
+    { id: 0, name: 'Плавная' },
+    { id: 1, name: 'Бегущая', price: 80 },
+    { id: 2, name: 'Радуга', price: 140 },
+    { id: 3, name: 'Диско', price: 200 }
+  ];
+
+  const ORNAMENT_TYPES = {
+    ball_red: { emoji: '🔴', color: '#ff4d6d', kind: 'ball', baseColor: '#e63946' },
+    ball_gold: { emoji: '🟡', color: '#ffd166', kind: 'ball', baseColor: '#ffca3a' },
+    ball_blue: { emoji: '🔵', color: '#4cc9f0', kind: 'ball', baseColor: '#3a86ff' },
+    bell: { emoji: '🔔', color: '#ffd166', kind: 'bell' },
+    star: { emoji: '⭐', color: '#ffe066', kind: 'star' },
+    candy: { emoji: '🍬', color: '#ff8fa3', kind: 'candy' },
+    gift: { emoji: '🎁', color: '#ff595e', kind: 'gift' }
+  };
+
+  let selectedOrnament = 'ball_red';
+  const TREE_MAX_ORNAMENTS = 20;
   let treeSlots = [];
-  let treeCenter = { x: 0, y: 0, width: 0, height: 0 };
-  let treeDone = false;
+  let treeGeom = { cx: 0, topY: 0, bottomY: 0, height: 0, width: 0 };
+  let treeOrnaments = [];
+  let treeShakeAmp = 0;
+  let treeFinished = false;
 
-  function layoutTree() {
+  function layoutTreeSlots() {
     const cx = W / 2;
-    const topY = H * 0.18;
-    const bottomY = H * 0.82;
-    const treeH = bottomY - topY;
-    const treeW = Math.min(W * 0.78, 320);
-    treeCenter = { x: cx, y: topY, width: treeW, height: treeH };
+    const topY = H * 0.17;
+    const bottomY = H * 0.77;
+    const height = bottomY - topY;
+    const width = Math.min(W * 0.76, 330);
+    treeGeom = { cx, topY, bottomY, height, width };
 
     treeSlots = [];
-    const levels = 5;
+    const levels = 6;
     for (let lvl = 0; lvl < levels; lvl++) {
-      const t = lvl / (levels - 1); // 0 сверху -> 1 снизу
-      const y = topY + treeH * (0.18 + t * 0.72);
-      const halfW = (treeW * (0.12 + t * 0.42));
-      const count = 2 + lvl; // 2..6
+      const t = lvl / (levels - 1);
+      const y = topY + height * (0.17 + t * 0.70);
+      const halfW = width * (0.10 + t * 0.39);
+      const count = lvl === 0 ? 2 : lvl + 1;
       for (let i = 0; i < count; i++) {
-        if (treeSlots.length >= TREE_SLOTS) break;
+        if (treeSlots.length >= TREE_MAX_ORNAMENTS) break;
         const spread = count === 1 ? 0 : (i / (count - 1) - 0.5) * 2;
         treeSlots.push({
-          x: cx + spread * halfW * 0.78,
-          y: y + (Math.random() - 0.5) * 10,
+          x: cx + spread * halfW * 0.82,
+          y: y + (i % 2 === 0 ? -4 : 4),
           occupied: false
         });
       }
     }
   }
 
-  function resetTree() {
+  function rebuildOrnamentsFromSave() {
     treeOrnaments = [];
-    treeDone = false;
     treeSlots.forEach(s => s.occupied = false);
+    treeFinished = false;
+
+    if (Array.isArray(save.ornaments) && save.ornaments.length > 0) {
+      save.ornaments.forEach((o, i) => {
+        const slot = treeSlots[o.slot % treeSlots.length];
+        if (slot) {
+          slot.occupied = true;
+          treeOrnaments.push({
+            slotIndex: o.slot % treeSlots.length,
+            slot,
+            type: o.type,
+            angle: (Math.random() - 0.5) * 0.12,
+            vel: 0
+          });
+        }
+      });
+      if (treeOrnaments.length >= TREE_MAX_ORNAMENTS) treeFinished = true;
+    }
+    updateHUD();
   }
 
-  function placeOrnament(clientX, clientY) {
-    if (treeDone) return;
-    // Ищем ближайший свободный слот
-    let best = null;
-    let bestDist = 70; // радиус попадания
-    for (const slot of treeSlots) {
-      if (slot.occupied) continue;
-      const d = Math.hypot(slot.x - clientX, slot.y - clientY);
-      if (d < bestDist) {
-        bestDist = d;
-        best = slot;
-      }
+  function saveTreeOrnaments() {
+    save.ornaments = treeOrnaments.map(o => ({
+      slot: o.slotIndex,
+      type: o.type
+    }));
+    persist();
+  }
+
+  function resetTree() {
+    treeOrnaments = [];
+    treeSlots.forEach(s => s.occupied = false);
+    treeFinished = false;
+    save.ornaments = [];
+    persist();
+    updateHUD();
+    sfxClick();
+  }
+
+  function placeOrnamentOnTree(px, py) {
+    if (treeFinished) {
+      spawnFirework(px, py);
+      return;
     }
-    // Если не попали точно в слот, но клик по ёлке — берём любой свободный ближайший
+    // Ищем ближайший свободный слот в радиусе или внутри ёлки
+    let best = null;
+    let bestDist = 80;
+    treeSlots.forEach((slot, idx) => {
+      if (slot.occupied) return;
+      const d = Math.hypot(slot.x - px, slot.y - py);
+      if (d < bestDist) { bestDist = d; best = { slot, idx }; }
+    });
+
     if (!best) {
-      const inTree = isPointInTree(clientX, clientY);
-      if (!inTree) return;
+      // Проверяем попадание в силуэт ёлки
+      const t = (py - treeGeom.topY) / treeGeom.height;
+      if (t < 0 || t > 1.05) return;
+      const halfW = treeGeom.width * (0.12 + t * 0.44);
+      if (Math.abs(px - treeGeom.cx) > halfW) return;
+
       let fallbackDist = 9999;
-      for (const slot of treeSlots) {
-        if (slot.occupied) continue;
-        const d = Math.hypot(slot.x - clientX, slot.y - clientY);
-        if (d < fallbackDist) {
-          fallbackDist = d;
-          best = slot;
-        }
-      }
+      treeSlots.forEach((slot, idx) => {
+        if (slot.occupied) return;
+        const d = Math.hypot(slot.x - px, slot.y - py);
+        if (d < fallbackDist) { fallbackDist = d; best = { slot, idx }; }
+      });
     }
     if (!best) return;
 
-    best.occupied = true;
-    treeOrnaments.push({ slot: best, emoji: selectedOrnament, born: performance.now() });
-    spawnParticles(best.x, best.y, '#ffe066', 16);
-    playChime();
-    haptic('light');
-    snowflakesTotal += 2;
-    storage.set('snow', snowflakesTotal);
-    updateHUD();
+    best.slot.occupied = true;
+    const orn = {
+      slotIndex: best.idx,
+      slot: best.slot,
+      type: selectedOrnament,
+      angle: (px - best.slot.x) * 0.008,
+      vel: (Math.random() - 0.5) * 0.08
+    };
+    treeOrnaments.push(orn);
+    saveTreeOrnaments();
 
-    if (treeOrnaments.length >= treeSlots.length) {
-      treeDone = true;
-      snowflakesTotal += 50;
-      storage.set('snow', snowflakesTotal);
-      updateHUD();
-      spawnParticles(treeCenter.x, treeCenter.y + treeCenter.height * 0.35, '#ffd166', 60);
-      playChime();
+    const info = ORNAMENT_TYPES[selectedOrnament] || ORNAMENT_TYPES.ball_red;
+    spawnParticles(best.slot.x, best.slot.y, info.color, 12, 2.8, 2.5);
+    spawnFloatText(best.slot.x, best.slot.y - 16, '+2 ❄️', '#90e0ef');
+    addSnow(2);
+    sfxPlace();
+    haptic('light');
+
+    if (treeOrnaments.length >= TREE_MAX_ORNAMENTS) {
+      treeFinished = true;
+      save.stats.treesDone = (save.stats.treesDone || 0) + 1;
+      unlockAchievement('tree_master');
+      addSnow(50);
+      sfxWin();
       haptic('success');
-      setTimeout(() => showModal(
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          spawnFirework(
+            W * (0.15 + Math.random() * 0.7),
+            H * (0.16 + Math.random() * 0.32)
+          );
+        }, i * 130);
+      }
+      showResultModal(
         '🎉 Ёлка наряжена!',
-        'Ты повесил все игрушки! +50 ❄️ снежинок в копилку.',
-        () => resetTree()
-      ), 450);
+        'Ты повесил все 20 украшений! Салют в твою честь и +50 ❄️ снежинок!',
+        () => { resetTree(); }
+      );
+    }
+    updateHUD();
+  }
+
+  function shakeTree() {
+    treeShakeAmp = 16;
+    save.stats.shakes = (save.stats.shakes || 0) + 1;
+    haptic('medium');
+    sfxClick();
+    for (let i = 0; i < 18; i++) {
+      spawnParticles(
+        treeGeom.cx + (Math.random() - 0.5) * treeGeom.width,
+        treeGeom.topY + Math.random() * treeGeom.height * 0.8,
+        '#ffffff', 2, 3, 2.2
+      );
+    }
+    const bonus = Math.floor(Math.random() * 4) + 2;
+    addSnow(bonus);
+    spawnFloatText(treeGeom.cx, treeGeom.topY + 30, `+${bonus} ❄️`, '#90e0ef');
+  }
+
+  function drawTreeMode(t, dt) {
+    const theme = THEMES.find(th => th.id === save.theme) || THEMES[0];
+    const { cx, topY, bottomY, height, width } = treeGeom;
+
+    if (treeShakeAmp > 0.1) treeShakeAmp *= 0.92;
+    else treeShakeAmp = 0;
+    const swayX = Math.sin(t * 0.012) * 3 + Math.sin(t * 0.04) * treeShakeAmp;
+
+    ctx.save();
+    ctx.translate(cx + swayX, 0);
+
+    // Подарки под ёлкой
+    drawGiftsUnderTree(topY + height + 10);
+
+    // Ствол
+    ctx.fillStyle = '#5c3d2e';
+    ctx.fillRect(-16, topY + height - 12, 32, height * 0.16 + 12);
+
+    // Ярусы ёлки
+    const tiers = 6;
+    for (let i = 0; i < tiers; i++) {
+      const t0 = i / tiers;
+      const t1 = (i + 1.3) / tiers;
+      const yTop = topY + height * t0;
+      const yBot = topY + height * Math.min(1, t1);
+      const halfW = width * (0.14 + t0 * 0.42);
+
+      const grad = ctx.createLinearGradient(-halfW, yTop, halfW, yBot);
+      grad.addColorStop(0, theme.colors[0]);
+      grad.addColorStop(0.45, theme.colors[2]);
+      grad.addColorStop(1, theme.colors[1]);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, yTop);
+      ctx.lineTo(halfW, yBot);
+      ctx.quadraticCurveTo(halfW * 0.4, yBot + 9, 0, yBot - 5);
+      ctx.quadraticCurveTo(-halfW * 0.4, yBot + 9, -halfW, yBot);
+      ctx.closePath();
+      ctx.fill();
+
+      // Снежные шапки на краях ветвей
+      ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, yTop);
+      ctx.lineTo(halfW, yBot);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, yTop);
+      ctx.lineTo(-halfW, yBot);
+      ctx.stroke();
+
+      // Снежный блик на ветке
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.beginPath();
+      ctx.ellipse(-halfW * 0.35, yBot - 4, halfW * 0.28, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Гирлянда-огоньки
+    drawTreeLights(t, height, width);
+
+    // Звезда на макушке
+    const pulse = 1 + Math.sin(t * 0.004) * 0.08;
+    ctx.save();
+    ctx.translate(0, topY + 4);
+    ctx.scale(pulse, pulse);
+    ctx.shadowColor = '#ffd166';
+    ctx.shadowBlur = 26;
+    ctx.font = '38px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('⭐', 0, 0);
+    // Лучи звезды
+    ctx.strokeStyle = 'rgba(255,230,150,0.35)';
+    ctx.lineWidth = 2;
+    for (let r = 0; r < 8; r++) {
+      const ang = (r * Math.PI) / 4 + t * 0.0008;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * 18, Math.sin(ang) * 18);
+      ctx.lineTo(Math.cos(ang) * 38, Math.sin(ang) * 38);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Игрушки с физикой маятника
+    for (const o of treeOrnaments) {
+      const targetX = o.slot.x - cx;
+      const targetY = o.slot.y;
+
+      // Обновляем угол маятника
+      const force = -0.025 * Math.sin(o.angle) - treeShakeAmp * 0.002 * Math.cos(o.angle);
+      o.vel += force;
+      o.vel *= 0.97;
+      o.angle += o.vel;
+
+      const hangY = targetY + 12;
+      const drawX = targetX + Math.sin(o.angle) * 12;
+      const drawY = hangY + Math.cos(o.angle) * 4;
+
+      // Ниточка
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(targetX, targetY - 6);
+      ctx.lineTo(drawX, drawY - 10);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(drawX, drawY);
+      ctx.rotate(o.angle * 0.8);
+      drawVectorOrnament(o.type, 0, 0, 12);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function drawGiftsUnderTree(baseY) {
+    const gifts = [
+      { x: -width * 0.28, y: baseY - 6, w: 36, h: 28, c1: '#e63946', c2: '#ffd166' },
+      { x: width * 0.22, y: baseY - 2, w: 42, h: 32, c1: '#2a9d8f', c2: '#ff595e' },
+      { x: -width * 0.05, y: baseY + 8, w: 34, h: 24, c1: '#457b9d', c2: '#fff' }
+    ];
+    for (const g of gifts) {
+      ctx.fillStyle = g.c1;
+      ctx.fillRect(g.x - g.w / 2, g.y - g.h, g.w, g.h);
+      ctx.fillStyle = g.c2;
+      ctx.fillRect(g.x - 4, g.y - g.h, 8, g.h);
+      ctx.fillRect(g.x - g.w / 2, g.y - g.h * 0.55, g.w, 5);
     }
   }
 
-  function isPointInTree(x, y) {
-    const { x: cx, y: topY, width, height } = treeCenter;
-    if (y < topY || y > topY + height + 20) return false;
-    const t = (y - topY) / height;
-    const halfW = width * (0.08 + t * 0.46);
-    return Math.abs(x - cx) <= halfW;
+  function drawTreeLights(t, height, width) {
+    const count = 18;
+    const mode = save.lightMode;
+    for (let i = 0; i < count; i++) {
+      const frac = (i + 0.5) / count;
+      const y = treeGeom.topY + height * (0.14 + frac * 0.76);
+      const halfW = width * (0.08 + frac * 0.38);
+      const side = i % 2 === 0 ? -1 : 1;
+      const x = side * halfW * 0.78 * Math.cos(frac * Math.PI * 2.5);
+      const yPos = y + Math.sin(i * 1.3) * 10;
+
+      let color;
+      let alpha = 0.9;
+      if (mode === 0) {
+        color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'][i % 4];
+        alpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.004 + i));
+      } else if (mode === 1) {
+        const active = Math.floor(t * 0.006) % count;
+        color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'][i % 4];
+        alpha = i === active ? 1 : 0.2;
+      } else if (mode === 2) {
+        const hue = (i * 22 + t * 0.06) % 360;
+        color = `hsl(${hue}, 95%, 62%)`;
+        alpha = 0.95;
+      } else {
+        color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#b5179e'][Math.floor(t * 0.012 + i) % 4];
+        alpha = 0.55 + 0.45 * Math.sin(t * 0.02 + i * 2);
+      }
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, yPos, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
   }
 
-  // ===== Режим "Аркада: Поймай подарки" =====
+  function drawVectorOrnament(type, x, y, r) {
+    ctx.save();
+    ctx.translate(x, y);
+    switch (type) {
+      case 'ball_red':
+      case 'ball_gold':
+      case 'ball_blue': {
+        const c = ORNAMENT_TYPES[type].baseColor;
+        const g = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.25, c);
+        g.addColorStop(1, '#22091a');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(-3, -r - 3, 6, 4);
+        break;
+      }
+      case 'bell': {
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.7, r * 0.5);
+        ctx.quadraticCurveTo(-r * 0.65, -r * 0.8, 0, -r * 0.9);
+        ctx.quadraticCurveTo(r * 0.65, -r * 0.8, r * 0.7, r * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#e63946';
+        ctx.beginPath();
+        ctx.arc(0, r * 0.65, r * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+      }
+      case 'star': {
+        ctx.fillStyle = '#ffe066';
+        ctx.shadowColor = '#ffd166';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const ang = (i * Math.PI) / 5 - Math.PI / 2;
+          const rad = i % 2 === 0 ? r : r * 0.45;
+          ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+        }
+        ctx.closePath();
+        ctx.fill();
+        break;
+      }
+      case 'candy': {
+        ctx.fillStyle = '#ff8fa3';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.45, 0.3, 3.5);
+        ctx.stroke();
+        break;
+      }
+      case 'gift': {
+        ctx.fillStyle = '#e63946';
+        ctx.fillRect(-r * 0.8, -r * 0.5, r * 1.6, r * 1.2);
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(-r * 0.2, -r * 0.5, r * 0.4, r * 1.2);
+        ctx.fillRect(-r * 0.8, -r * 0.08, r * 1.6, r * 0.3);
+        break;
+      }
+      default: {
+        ctx.fillStyle = '#ff4d6d';
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // 8. РЕЖИМ 2: АРКАДА «САНИ ДЕДА МОРОЗА»
+  // ═══════════════════════════════════════════════════════
   const arcade = {
     active: false,
     score: 0,
     lives: 3,
-    timeLeft: 45,
+    timeLeft: 50,
     combo: 0,
     playerX: 0,
     targetX: 0,
-    items: [],
+    playerTilt: 0,
     spawnTimer: 0,
-    lastTs: 0,
-    gameOver: false
+    items: [],
+    trail: [],
+    powerups: { magnet: 0, shield: 0, double: 0, slow: 0 }
   };
 
   function startArcade() {
     arcade.active = true;
-    arcade.gameOver = false;
     arcade.score = 0;
     arcade.lives = 3;
-    arcade.timeLeft = 45;
+    arcade.timeLeft = 50;
     arcade.combo = 0;
     arcade.playerX = W / 2;
     arcade.targetX = W / 2;
-    arcade.items = [];
+    arcade.playerTilt = 0;
     arcade.spawnTimer = 0;
-    arcade.lastTs = performance.now();
+    arcade.items = [];
+    arcade.trail = [];
+    arcade.powerups = { magnet: 0, shield: 0, double: 0, slow: 0 };
+    save.stats.arcadeGames = (save.stats.arcadeGames || 0) + 1;
+    updateHUD();
+  }
+
+  function endArcade() {
+    arcade.active = false;
+    const isRecord = arcade.score > save.bestArcade;
+    if (isRecord) save.bestArcade = arcade.score;
+    addSnow(Math.max(0, Math.floor(arcade.score / 2)));
+    persist();
+    haptic(arcade.score >= 100 ? 'success' : 'error');
+    sfxWin();
+
+    showResultModal(
+      arcade.lives <= 0 ? '💥 Сани разбились!' : '⏰ Время вышло!',
+      `Счёт: ${arcade.score} 🏆\nРекорд: ${save.bestArcade} 🏆\nВ копилку: +${Math.floor(arcade.score / 2)} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
+      () => startArcade()
+    );
     updateHUD();
   }
 
   function spawnArcadeItem() {
     const r = Math.random();
     let type = 'gift';
-    let emoji = '🎁';
     let points = 10;
     let color = '#ff595e';
-    let size = 30;
+    let emoji = '🎁';
+    let radius = 20;
 
-    if (r > 0.88) {
-      type = 'bomb';
-      emoji = '💣';
-      points = -1;
-      color = '#ff4d6d';
-      size = 30;
-    } else if (r > 0.75) {
-      type = 'grinch';
-      emoji = '👹';
-      points = -1;
-      color = '#52b788';
-      size = 32;
-    } else if (r > 0.60) {
-      type = 'star';
-      emoji = '⭐';
-      points = 30;
-      color = '#ffd166';
-      size = 28;
-    } else if (r > 0.48) {
-      type = 'snow';
-      emoji = '❄️';
-      points = 15;
-      color = '#90e0ef';
-      size = 28;
-    } else {
+    if (r > 0.90) { type = 'bomb'; points = -1; color = '#ff4d6d'; emoji = '💣'; }
+    else if (r > 0.80) { type = 'grinch'; points = -1; color = '#52b788'; emoji = '👹'; }
+    else if (r > 0.72) { type = 'magnet'; points = 5; color = '#4cc9f0'; emoji = '🧲'; }
+    else if (r > 0.64) { type = 'shield'; points = 5; color = '#80ed99'; emoji = '🛡️'; }
+    else if (r > 0.56) { type = 'double'; points = 5; color = '#ffd166'; emoji = '✨'; }
+    else if (r > 0.48) { type = 'slow'; points = 5; color = '#b5179e'; emoji = '⏳'; }
+    else if (r > 0.34) { type = 'star'; points = 25; color = '#ffd166'; emoji = '⭐'; }
+    else if (r > 0.22) { type = 'snow'; points = 15; color = '#90e0ef'; emoji = '❄️'; }
+    else {
       const gifts = ['🎁', '🧸', '🍬', '🔔'];
       emoji = gifts[Math.floor(Math.random() * gifts.length)];
     }
 
     arcade.items.push({
-      x: 30 + Math.random() * Math.max(40, W - 60),
-      y: -40,
-      vy: 130 + Math.random() * 110 + (45 - arcade.timeLeft) * 1.8,
-      size,
+      x: 34 + Math.random() * Math.max(40, W - 68),
+      y: -36,
+      vy: 125 + Math.random() * 115 + (50 - arcade.timeLeft) * 2.1,
       emoji,
       type,
       points,
       color,
-      rot: (Math.random() - 0.5) * 1.5
+      radius,
+      phase: Math.random() * Math.PI * 2
     });
   }
 
-  function endArcade() {
-    if (arcade.gameOver) return;
-    arcade.gameOver = true;
-    arcade.active = false;
-    if (arcade.score > bestArcade) {
-      bestArcade = arcade.score;
-      storage.set('bestArcade', bestArcade);
+  function drawArcadeMode(t, dt) {
+    if (!arcade.active) return;
+
+    const slowFactor = arcade.powerups.slow > 0 ? 0.55 : 1;
+    const gdt = dt * slowFactor;
+
+    arcade.timeLeft -= dt;
+    if (arcade.timeLeft <= 0) {
+      arcade.timeLeft = 0;
+      endArcade();
+      return;
     }
-    snowflakesTotal += Math.max(0, arcade.score);
-    storage.set('snow', snowflakesTotal);
+    for (const k in arcade.powerups) {
+      if (arcade.powerups[k] > 0) arcade.powerups[k] = Math.max(0, arcade.powerups[k] - dt);
+    }
+
+    // Движение игрока
+    const prevX = arcade.playerX;
+    arcade.playerX += (arcade.targetX - arcade.playerX) * Math.min(1, dt * 15);
+    arcade.playerX = Math.max(36, Math.min(W - 36, arcade.playerX));
+    arcade.playerTilt = Math.max(-0.35, Math.min(0.35, (arcade.playerX - prevX) * 0.04));
+
+    const py = H * 0.85;
+
+    // Шлейф саней
+    arcade.trail.push({ x: arcade.playerX, y: py + 12, life: 0.35 });
+    for (let i = arcade.trail.length - 1; i >= 0; i--) {
+      arcade.trail[i].life -= dt;
+      if (arcade.trail[i].life <= 0) arcade.trail.splice(i, 1);
+    }
+
+    // Спавн предметов
+    arcade.spawnTimer -= gdt;
+    if (arcade.spawnTimer <= 0) {
+      spawnArcadeItem();
+      arcade.spawnTimer = Math.max(0.26, 0.68 - (50 - arcade.timeLeft) * 0.009);
+    }
+
+    // Щит вокруг Деда Мороза
+    if (arcade.powerups.shield > 0) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(128,237,153,0.8)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(arcade.playerX, py, 42 + Math.sin(t * 0.01) * 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Магнит
+    if (arcade.powerups.magnet > 0) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(76,201,240,0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(arcade.playerX, py, 115, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Предметы
+    for (let i = arcade.items.length - 1; i >= 0; i--) {
+      const it = arcade.items[i];
+      it.y += it.vy * gdt;
+      it.x += Math.sin(t * 0.003 + it.phase) * 28 * gdt;
+
+      // Притяжение магнитом
+      if (arcade.powerups.magnet > 0 && it.type !== 'bomb' && it.type !== 'grinch') {
+        it.x += (arcade.playerX - it.x) * Math.min(1, dt * 2.8);
+        it.y += (py - it.y) * Math.min(1, dt * 0.9);
+      }
+
+      ctx.save();
+      ctx.translate(it.x, it.y);
+      ctx.shadowColor = it.color;
+      ctx.shadowBlur = 12;
+      ctx.font = '30px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(it.emoji, 0, 0);
+      ctx.restore();
+
+      // Столкновение
+      if (Math.hypot(it.x - arcade.playerX, it.y - py) < 44) {
+        if (it.type === 'bomb' || it.type === 'grinch') {
+          if (arcade.powerups.shield > 0) {
+            arcade.powerups.shield = 0;
+            spawnParticles(it.x, it.y, '#80ed99', 18, 4, 3);
+            spawnFloatText(it.x, it.y, '🛡️ Щит спас!', '#80ed99');
+            sfxExplode();
+            haptic('warning');
+          } else {
+            arcade.lives--;
+            arcade.combo = 0;
+            addScreenShake(10);
+            spawnParticles(it.x, it.y, '#ff4d6d', 24, 5, 3.5);
+            spawnFloatText(it.x, it.y, '-1 ❤️', '#ff4d6d');
+            sfxExplode();
+            haptic('error');
+            if (arcade.lives <= 0) {
+              arcade.items.splice(i, 1);
+              endArcade();
+              return;
+            }
+          }
+          arcade.items.splice(i, 1);
+        } else {
+          if (it.type === 'magnet') arcade.powerups.magnet = 7;
+          if (it.type === 'shield') arcade.powerups.shield = 10;
+          if (it.type === 'double') arcade.powerups.double = 8;
+          if (it.type === 'slow') arcade.powerups.slow = 6;
+
+          const mult = (1 + Math.min(arcade.combo, 6) * 0.5) * (arcade.powerups.double > 0 ? 2 : 1);
+          const gain = Math.round(it.points * mult);
+          arcade.score += gain;
+          arcade.combo++;
+          spawnParticles(it.x, it.y, it.color, 14, 3.5, 2.8);
+          spawnFloatText(it.x, it.y, `+${gain}`, it.color);
+          sfxCatch(arcade.combo);
+          haptic('light');
+          arcade.items.splice(i, 1);
+        }
+        updateHUD();
+        continue;
+      }
+
+      if (it.y > H + 45) {
+        arcade.items.splice(i, 1);
+        if (it.type === 'gift' || it.type === 'star') arcade.combo = 0;
+      }
+    }
+
+    // Шлейф
+    for (const tr of arcade.trail) {
+      ctx.fillStyle = `rgba(255,209,102,${(tr.life / 0.35 * 0.45).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(tr.x, tr.y, 8 * (tr.life / 0.35), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Сани / Дед Мороз
+    ctx.save();
+    ctx.translate(arcade.playerX, py);
+    ctx.rotate(arcade.playerTilt);
+    ctx.shadowColor = '#ffd166';
+    ctx.shadowBlur = 20;
+    ctx.font = '48px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🎅', 0, 0);
+    ctx.restore();
+
+    // Комбо на экране
+    if (arcade.combo > 1) {
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`🔥 Комбо x${arcade.combo}`, W / 2, H * 0.14);
+    }
+    // Активные усилители
+    const activePwr = [];
+    if (arcade.powerups.magnet > 0) activePwr.push(`🧲 ${Math.ceil(arcade.powerups.magnet)}с`);
+    if (arcade.powerups.shield > 0) activePwr.push(`🛡️ ${Math.ceil(arcade.powerups.shield)}с`);
+    if (arcade.powerups.double > 0) activePwr.push(`✨x2 ${Math.ceil(arcade.powerups.double)}с`);
+    if (arcade.powerups.slow > 0) activePwr.push(`⏳ ${Math.ceil(arcade.powerups.slow)}с`);
+    if (activePwr.length > 0) {
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(activePwr.join('  ·  '), W / 2, H * 0.18);
+    }
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // 9. РЕЖИМ 3: СНЕЖНЫЙ ТИР
+  // ═══════════════════════════════════════════════════════
+  const sniper = {
+    active: false,
+    score: 0,
+    timeLeft: 35,
+    combo: 0,
+    targets: [],
+    snowballs: [],
+    spawnTimer: 0,
+    crosshair: { x: 0, y: 0, visible: false }
+  };
+
+  function startSniper() {
+    sniper.active = true;
+    sniper.score = 0;
+    sniper.timeLeft = 35;
+    sniper.combo = 0;
+    sniper.targets = [];
+    sniper.snowballs = [];
+    sniper.spawnTimer = 0;
+    sniper.crosshair = { x: W / 2, y: H * 0.45, visible: false };
+    save.stats.sniperGames = (save.stats.sniperGames || 0) + 1;
     updateHUD();
-    haptic(arcade.score >= 100 ? 'success' : 'error');
-    showModal(
-      arcade.lives <= 0 ? '💥 Игра окончена' : '⏰ Время вышло!',
-      `Твой счёт: ${arcade.score} очков\nЛучший рекорд: ${bestArcade} очков\nВ копилку: +${Math.max(0, arcade.score)} ❄️`,
-      () => startArcade()
+  }
+
+  function endSniper() {
+    sniper.active = false;
+    const isRecord = sniper.score > save.bestSniper;
+    if (isRecord) save.bestSniper = sniper.score;
+    addSnow(Math.max(0, Math.floor(sniper.score / 2)));
+    persist();
+    haptic(sniper.score >= 80 ? 'success' : 'error');
+    sfxWin();
+    showResultModal(
+      '⛄ Смена окончена!',
+      `Счёт: ${sniper.score} 🎯\nРекорд: ${save.bestSniper} 🎯\nВ копилку: +${Math.floor(sniper.score / 2)} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
+      () => startSniper()
     );
+    updateHUD();
   }
 
-  // ===== HUD и модалка =====
-  const scorePill = document.getElementById('scorePill');
-  function updateHUD() {
-    if (mode === 'tree') {
-      scorePill.textContent = `❄️ ${snowflakesTotal} · 🎄 ${treeOrnaments.length}/${treeSlots.length}`;
-    } else {
-      scorePill.textContent = `🏆 ${arcade.score} · ❤️ ${arcade.lives} · ⏱ ${Math.ceil(arcade.timeLeft)}с`;
+  function spawnSniperTarget() {
+    const r = Math.random();
+    let kind = 'star';
+    let emoji = '⭐';
+    let points = 15;
+    let color = '#ffd166';
+
+    if (r > 0.88) { kind = 'grinch'; emoji = '👹'; points = 25; color = '#52b788'; }
+    else if (r > 0.72) { kind = 'deer'; emoji = '🦌'; points = 10; color = '#ffb703'; }
+    else if (r > 0.58) { kind = 'snowman'; emoji = '⛄'; points = 12; color = '#90e0ef'; }
+    else if (r > 0.44) { kind = 'gift'; emoji = '🎁'; points = 15; color = '#ff595e'; }
+    else { kind = 'star'; emoji = '⭐'; points = 20; color = '#ffd166'; }
+
+    const fromLeft = Math.random() < 0.5;
+    const yBase = H * (0.22 + Math.random() * 0.42);
+    const speed = 95 + Math.random() * 85;
+    sniper.targets.push({
+      x: fromLeft ? -40 : W + 40,
+      y: yBase,
+      yBase,
+      vx: fromLeft ? speed : -speed,
+      phase: Math.random() * Math.PI * 2,
+      emoji,
+      kind,
+      points,
+      color,
+      radius: 28,
+      hit: false
+    });
+  }
+
+  function throwSnowball(x, y) {
+    if (!sniper.active) return;
+    const startX = W / 2;
+    const startY = H * 0.86;
+    const dx = x - startX;
+    const dy = y - startY;
+    const dist = Math.hypot(dx, dy) || 1;
+    const speed = 760;
+
+    sniper.snowballs.push({
+      x: startX,
+      y: startY,
+      vx: (dx / dist) * speed,
+      vy: (dy / dist) * speed,
+      radius: 11,
+      life: 1.4
+    });
+    sfxThrow();
+    haptic('light');
+  }
+
+  function drawSniperMode(t, dt) {
+    if (!sniper.active) return;
+
+    sniper.timeLeft -= dt;
+    if (sniper.timeLeft <= 0) {
+      sniper.timeLeft = 0;
+      endSniper();
+      return;
+    }
+
+    sniper.spawnTimer -= dt;
+    if (sniper.spawnTimer <= 0) {
+      spawnSniperTarget();
+      sniper.spawnTimer = Math.max(0.42, 0.95 - (35 - sniper.timeLeft) * 0.012);
+    }
+
+    // Цели
+    for (let i = sniper.targets.length - 1; i >= 0; i--) {
+      const tgItem = sniper.targets[i];
+      tgItem.x += tgItem.vx * dt;
+      tgItem.y = tgItem.yBase + Math.sin(t * 0.004 + tgItem.phase) * 28;
+
+      if (tgItem.x < -70 || tgItem.x > W + 70) {
+        sniper.targets.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.translate(tgItem.x, tgItem.y);
+      ctx.shadowColor = tgItem.color;
+      ctx.shadowBlur = 14;
+      ctx.font = '42px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tgItem.emoji, 0, 0);
+      ctx.restore();
+    }
+
+    // Снежки
+    for (let i = sniper.snowballs.length - 1; i >= 0; i--) {
+      const sb = sniper.snowballs[i];
+      sb.x += sb.vx * dt;
+      sb.y += sb.vy * dt;
+      sb.life -= dt;
+
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = '#90e0ef';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(sb.x, sb.y, sb.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      let hit = false;
+      for (let j = sniper.targets.length - 1; j >= 0; j--) {
+        const tgItem = sniper.targets[j];
+        if (Math.hypot(sb.x - tgItem.x, sb.y - tgItem.y) < tgItem.radius + sb.radius) {
+          hit = true;
+          sniper.combo++;
+          const mult = 1 + Math.min(sniper.combo, 6) * 0.4;
+          const gain = Math.round(tgItem.points * mult);
+          sniper.score += gain;
+          spawnParticles(tgItem.x, tgItem.y, '#ffffff', 20, 4.2, 3);
+          spawnParticles(tgItem.x, tgItem.y, tgItem.color, 12, 3, 2.5);
+          spawnFloatText(tgItem.x, tgItem.y - 12, `+${gain}`, tgItem.color);
+          sfxCatch(sniper.combo);
+          haptic('light');
+          sniper.targets.splice(j, 1);
+          updateHUD();
+          break;
+        }
+      }
+      if (hit || sb.life <= 0 || sb.x < -30 || sb.x > W + 30 || sb.y < -30 || sb.y > H + 30) {
+        sniper.snowballs.splice(i, 1);
+      }
+    }
+
+    // Пушка / Снеговик-стрелок внизу
+    const baseX = W / 2, baseY = H * 0.87;
+    ctx.save();
+    ctx.translate(baseX, baseY);
+    ctx.shadowColor = '#90e0ef';
+    ctx.shadowBlur = 16;
+    ctx.font = '46px serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('⛄', 0, 0);
+    ctx.restore();
+
+    // Прицел
+    if (sniper.crosshair.visible) {
+      const cx = sniper.crosshair.x, cy = sniper.crosshair.y;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,209,102,0.85)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy); ctx.lineTo(cx - 8, cy);
+      ctx.moveTo(cx + 8, cy); ctx.lineTo(cx + 24, cy);
+      ctx.moveTo(cx, cy - 24); ctx.lineTo(cx, cy - 8);
+      ctx.moveTo(cx, cy + 8); ctx.lineTo(cx, cy + 24);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (sniper.combo > 1) {
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`🔥 Серия x${sniper.combo}`, W / 2, H * 0.14);
     }
   }
 
-  const overlay = document.getElementById('overlay');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalText = document.getElementById('modalText');
-  let modalCallback = null;
+  // ═══════════════════════════════════════════════════════
+  // 10. ЧАСТИЦЫ И ВСПЛЫВАЮЩИЕ ТЕКСТЫ
+  // ═══════════════════════════════════════════════════════
+  function drawParticlesAndTexts(dt) {
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * (dt * 60);
+      p.y += p.vy * (dt * 60);
+      p.vy += p.gravity;
+      p.life -= dt;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
 
-  function showModal(title, text, onAgain) {
-    modalTitle.textContent = title;
-    modalText.textContent = text;
-    modalCallback = onAgain;
-    overlay.style.display = 'flex';
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const ft = floatTexts[i];
+      ft.y -= 28 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.min(1, ft.life * 2);
+      ctx.fillStyle = ft.color;
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ft.text, ft.x, ft.y);
+    }
+    ctx.globalAlpha = 1;
   }
-  document.getElementById('modalClose').addEventListener('click', () => {
-    overlay.style.display = 'none';
-  });
-  document.getElementById('modalAgain').addEventListener('click', () => {
-    overlay.style.display = 'none';
-    if (modalCallback) modalCallback();
-  });
 
-  // ===== Кнопки интерфейса =====
-  const ornamentBar = document.getElementById('ornamentBar');
-  const navTree = document.getElementById('navTree');
-  const navArcade = document.getElementById('navArcade');
-  const navReset = document.getElementById('navReset');
-  const soundBtn = document.getElementById('soundBtn');
+  // ═══════════════════════════════════════════════════════
+  // 11. ГЛАВНЫЙ ЦИКЛ ОТРИСОВКИ
+  // ═══════════════════════════════════════════════════════
+  let lastTs = performance.now();
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    state.time = ts;
 
-  function setMode(newMode) {
-    mode = newMode;
-    overlay.style.display = 'none';
-    if (mode === 'tree') {
-      arcade.active = false;
-      ornamentBar.style.display = 'flex';
-      navTree.classList.add('active');
-      navArcade.classList.remove('active');
+    // Тряска экрана
+    if (state.shakeMag > 0.2) {
+      state.shakeX = (Math.random() - 0.5) * state.shakeMag * 2;
+      state.shakeY = (Math.random() - 0.5) * state.shakeMag * 2;
+      state.shakeMag *= 0.88;
     } else {
-      ornamentBar.style.display = 'none';
-      navTree.classList.remove('active');
-      navArcade.classList.add('active');
+      state.shakeX = state.shakeY = 0;
+      state.shakeMag = 0;
+    }
+
+    ctx.save();
+    ctx.translate(state.shakeX, state.shakeY);
+
+    drawDynamicBackground(dt, ts);
+
+    if (state.mode === 'tree') {
+      drawTreeMode(ts, dt);
+    } else if (state.mode === 'arcade') {
+      drawArcadeMode(ts, dt);
+    } else if (state.mode === 'sniper') {
+      drawSniperMode(ts, dt);
+    }
+
+    drawParticlesAndTexts(dt);
+    ctx.restore();
+
+    requestAnimationFrame(loop);
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // 12. ИНТЕРФЕЙС, МАГАЗИН, ДОСТИЖЕНИЯ
+  // ═══════════════════════════════════════════════════════
+  const snowPill = document.getElementById('snowPill');
+  const modeStatPill = document.getElementById('modeStatPill');
+
+  function updateHUD() {
+    snowPill.textContent = `❄️ ${save.snow}`;
+    if (state.mode === 'tree') {
+      modeStatPill.textContent = `🎄 ${treeOrnaments.length}/${TREE_MAX_ORNAMENTS}`;
+    } else if (state.mode === 'arcade') {
+      modeStatPill.textContent = `🏆 ${arcade.score} · ❤️ ${arcade.lives} · ⏱ ${Math.ceil(arcade.timeLeft)}с`;
+    } else {
+      modeStatPill.textContent = `🎯 ${sniper.score} · ⏱ ${Math.ceil(sniper.timeLeft)}с`;
+    }
+  }
+
+  function switchMode(newMode) {
+    state.mode = newMode;
+    document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('treePanel').style.display = newMode === 'tree' ? 'flex' : 'none';
+    document.getElementById('arcadePanel').style.display = newMode === 'arcade' ? 'flex' : 'none';
+    document.getElementById('sniperPanel').style.display = newMode === 'sniper' ? 'flex' : 'none';
+
+    if (newMode === 'tree') {
+      document.getElementById('tabTree').classList.add('active');
+      arcade.active = false;
+      sniper.active = false;
+    } else if (newMode === 'arcade') {
+      document.getElementById('tabArcade').classList.add('active');
+      sniper.active = false;
       startArcade();
+    } else if (newMode === 'sniper') {
+      document.getElementById('tabSniper').classList.add('active');
+      arcade.active = false;
+      startSniper();
     }
     updateHUD();
   }
 
-  navTree.addEventListener('click', () => setMode('tree'));
-  navArcade.addEventListener('click', () => setMode('arcade'));
-  navReset.addEventListener('click', () => {
-    if (mode === 'tree') {
-      resetTree();
-      updateHUD();
-    } else {
-      startArcade();
+  // Достижения
+  const ACHIEVEMENTS = [
+    { id: 'tree_master', title: '🎄 Мастер ёлки', desc: 'Наряди 20 украшений' },
+    { id: 'first_arcade', title: '🎁 Первый полёт', desc: 'Сыграй в Аркаду' },
+    { id: 'arcade_150', title: '🚀 Супер-сани', desc: 'Набери 150 очков в Аркаде' },
+    { id: 'first_sniper', title: '⛄ Меткий снежок', desc: 'Сыграй в Снежный тир' },
+    { id: 'sniper_100', title: '🎯 Снайпер зимы', desc: 'Набери 100 очков в Тире' },
+    { id: 'rich_500', title: '💎 Снежный магнат', desc: 'Накопи 500 ❄️' },
+    { id: 'shaker', title: '🌨️ Метельщик', desc: 'Тряхни ёлку 5 раз' },
+    { id: 'collector', title: '🎨 Модник', desc: 'Купи любую тему ёлки' }
+  ];
+
+  function unlockAchievement(id) {
+    if (save.achievements.includes(id)) return;
+    save.achievements.push(id);
+    const ach = ACHIEVEMENTS.find(a => a.id === id);
+    if (ach) {
+      spawnFloatText(W / 2, H * 0.25, `🏅 ${ach.title}!`, '#ffd166');
+      sfxWin();
     }
-  });
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    soundBtn.textContent = soundOn ? '🔊' : '🔇';
-    if (soundOn) playCatch();
-  });
+    persist();
+  }
 
-  ornamentBar.querySelectorAll('.orn-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      ornamentBar.querySelectorAll('.orn-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedOrnament = btn.dataset.orn;
-      playCatch();
+  function renderShop() {
+    const themesEl = document.getElementById('shopThemes');
+    themesEl.innerHTML = '';
+    THEMES.forEach(th => {
+      const owned = save.ownedThemes.includes(th.id);
+      const equipped = save.theme === th.id;
+      const div = document.createElement('div');
+      div.className = `shop-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}`;
+      div.innerHTML = `
+        <div class="title">${th.name}</div>
+        <div class="price">${equipped ? '✅ Выбрано' : owned ? 'Нажми, чтобы надеть' : `❄️ ${th.price}`}</div>
+      `;
+      div.onclick = () => {
+        initAudio();
+        if (owned) {
+          save.theme = th.id;
+          sfxClick();
+          persist();
+          renderShop();
+        } else if (save.snow >= th.price) {
+          save.snow -= th.price;
+          save.ownedThemes.push(th.id);
+          save.theme = th.id;
+          unlockAchievement('collector');
+          sfxWin();
+          haptic('success');
+          persist();
+          updateHUD();
+          renderShop();
+        } else {
+          haptic('error');
+          tgAlert(`Не хватает ❄️! Нужно ${th.price}, у тебя ${save.snow}. Играй в Аркаду и Тир!`);
+        }
+      };
+      themesEl.appendChild(div);
     });
-  });
 
-  // ===== Ввод (мышь / тач / клавиатура) =====
-  function pointerPos(evt) {
+    const lightsEl = document.getElementById('shopLights');
+    lightsEl.innerHTML = '';
+    LIGHT_MODES.forEach(lm => {
+      const owned = save.ownedLights.includes(lm.id);
+      const equipped = save.lightMode === lm.id;
+      const div = document.createElement('div');
+      div.className = `shop-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}`;
+      div.innerHTML = `
+        <div class="title">💡 ${lm.name}</div>
+        <div class="price">${equipped ? '✅ Выбрано' : owned ? 'Нажми, чтобы включить' : `❄️ ${lm.price}`}</div>
+      `;
+      div.onclick = () => {
+        initAudio();
+        if (owned) {
+          save.lightMode = lm.id;
+          sfxClick();
+          persist();
+          renderShop();
+          updateHUD();
+        } else if (save.snow >= lm.price) {
+          save.snow -= lm.price;
+          save.ownedLights.push(lm.id);
+          save.lightMode = lm.id;
+          sfxWin();
+          haptic('success');
+          persist();
+          updateHUD();
+          renderShop();
+        } else {
+          haptic('error');
+          tgAlert(`Не хватает ❄️! Нужно ${lm.price}, у тебя ${save.snow}.`);
+        }
+      };
+      lightsEl.appendChild(div);
+    });
+  }
+
+  function renderProfile() {
+    document.getElementById('profileStats').innerHTML =
+      `❄️ Снежинок: <b>${save.snow}</b><br>` +
+      `🏆 Рекорд Аркады: <b>${save.bestArcade}</b><br>` +
+      `🎯 Рекорд Тира: <b>${save.bestSniper}</b><br>` +
+      `🎄 Ёлок наряжено: <b>${save.stats.treesDone || 0}</b>`;
+    const list = document.getElementById('achievementsList');
+    list.innerHTML = '';
+    ACHIEVEMENTS.forEach(a => {
+      const done = save.achievements.includes(a.id);
+      const row = document.createElement('div');
+      row.className = `ach-row ${done ? 'done' : ''}`;
+      row.innerHTML = `<div><b>${done ? '🏅' : '🔒'} ${a.title}</b><br><span style="font-size:11px;color:#9fb8d6">${a.desc}</span></div><div>${done ? '✅' : '—'}</div>`;
+      list.appendChild(row);
+    });
+  }
+
+  // Модалка результата
+  const resultModal = document.getElementById('resultModal');
+  let resultAgainCallback = null;
+  function showResultModal(title, text, onAgain) {
+    document.getElementById('resTitle').textContent = title;
+    document.getElementById('resText').innerHTML = String(text).replace(/\n/g, '<br>');
+    resultAgainCallback = onAgain;
+    resultModal.classList.add('show');
+  }
+  document.getElementById('resCloseBtn').onclick = () => {
+    resultModal.classList.remove('show');
+    updateHUD();
+  };
+  document.getElementById('resAgainBtn').onclick = () => {
+    resultModal.classList.remove('show');
+    if (resultAgainCallback) resultAgainCallback();
+  };
+
+  // ═══════════════════════════════════════════════════════
+  // 13. ОБРАБОТЧИКИ ВВОДА
+  // ═══════════════════════════════════════════════════════
+  function getPointer(evt) {
     const rect = canvas.getBoundingClientRect();
     const touch = evt.touches && evt.touches[0] ? evt.touches[0] : evt;
     return {
@@ -579,305 +2037,157 @@
   }
 
   canvas.addEventListener('pointerdown', (evt) => {
-    ensureAudio();
-    const p = pointerPos(evt);
-    if (mode === 'tree') {
-      placeOrnament(p.x, p.y);
-    } else if (mode === 'arcade' && arcade.active) {
+    initAudio();
+    const p = getPointer(evt);
+    if (state.mode === 'tree') {
+      placeOrnamentOnTree(p.x, p.y);
+    } else if (state.mode === 'arcade' && arcade.active) {
       arcade.targetX = p.x;
+    } else if (state.mode === 'sniper' && sniper.active) {
+      throwSnowball(p.x, p.y);
+      sniper.crosshair.x = p.x;
+      sniper.crosshair.y = p.y;
+      sniper.crosshair.visible = true;
     }
   });
 
   canvas.addEventListener('pointermove', (evt) => {
-    if (mode === 'arcade' && arcade.active) {
-      const p = pointerPos(evt);
+    const p = getPointer(evt);
+    if (state.mode === 'arcade' && arcade.active) {
       arcade.targetX = p.x;
+    } else if (state.mode === 'sniper' && sniper.active) {
+      sniper.crosshair.x = p.x;
+      sniper.crosshair.y = p.y;
+      sniper.crosshair.visible = true;
     }
   });
 
   window.addEventListener('keydown', (evt) => {
-    if (mode === 'arcade' && arcade.active) {
-      const step = 42;
+    if (state.mode === 'arcade' && arcade.active) {
+      const step = 44;
       if (evt.key === 'ArrowLeft' || evt.key === 'a' || evt.key === 'A') arcade.targetX -= step;
       if (evt.key === 'ArrowRight' || evt.key === 'd' || evt.key === 'D') arcade.targetX += step;
-      arcade.targetX = Math.max(40, Math.min(W - 40, arcade.targetX));
+      arcade.targetX = Math.max(36, Math.min(W - 36, arcade.targetX));
     }
   });
 
-  // ===== Отрисовка =====
-  function drawBackground(dt) {
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, '#061426');
-    grad.addColorStop(0.55, '#0b2239');
-    grad.addColorStop(1, '#12304a');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
+  // Кнопки украшений
+  document.querySelectorAll('.orn-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      initAudio();
+      document.querySelectorAll('.orn-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedOrnament = btn.dataset.orn;
+      sfxClick();
+    });
+  });
 
-    // Луна
-    ctx.save();
-    const moonX = W * 0.82, moonY = H * 0.14;
-    const moonGlow = ctx.createRadialGradient(moonX, moonY, 5, moonX, moonY, 65);
-    moonGlow.addColorStop(0, 'rgba(255, 245, 200, 0.95)');
-    moonGlow.addColorStop(0.4, 'rgba(255, 236, 170, 0.35)');
-    moonGlow.addColorStop(1, 'rgba(255, 236, 170, 0)');
-    ctx.fillStyle = moonGlow;
-    ctx.beginPath();
-    ctx.arc(moonX, moonY, 65, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Снег
-    ctx.fillStyle = 'rgba(255,255,255,0.82)';
-    for (const s of snow) {
-      s.y += s.s * (dt * 60);
-      s.x += s.drift * (dt * 60);
-      if (s.y > H + 5) { s.y = -5; s.x = Math.random() * W; }
-      if (s.x > W + 5) s.x = -5;
-      if (s.x < -5) s.x = W + 5;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
+  document.getElementById('btnShakeTree').onclick = () => {
+    initAudio();
+    shakeTree();
+  };
+  document.getElementById('btnLightMode').onclick = () => {
+    initAudio();
+    save.lightMode = (save.lightMode + 1) % LIGHT_MODES.length;
+    if (!save.ownedLights.includes(save.lightMode)) {
+      save.lightMode = 0;
+      tgAlert('Этот режим гирлянды ещё не куплен! Открой 🛍️ Магазин.');
     }
+    persist();
+    sfxClick();
+    updateHUD();
+  };
+  document.getElementById('btnTreeTheme').onclick = () => {
+    initAudio();
+    document.getElementById('shopModal').classList.add('show');
+    renderShop();
+    sfxClick();
+  };
 
-    // Земля / сугробы
-    ctx.fillStyle = '#e8f4ff';
-    ctx.beginPath();
-    ctx.moveTo(0, H);
-    ctx.lineTo(0, H * 0.88);
-    ctx.quadraticCurveTo(W * 0.25, H * 0.84, W * 0.5, H * 0.88);
-    ctx.quadraticCurveTo(W * 0.75, H * 0.92, W, H * 0.86);
-    ctx.lineTo(W, H);
-    ctx.closePath();
-    ctx.fill();
+  document.getElementById('btnArcadeRestart').onclick = () => { initAudio(); startArcade(); };
+  document.getElementById('btnSniperRestart').onclick = () => { initAudio(); startSniper(); };
+
+  document.getElementById('btnArcadeShare').onclick = () => {
+    shareScore(`🎅 Я набрал ${arcade.score} очков в Новогодней Аркаде! 🎁 Попробуй побить рекорд!`);
+  };
+  document.getElementById('btnSniperShare').onclick = () => {
+    shareScore(`⛄ Я набрал ${sniper.score} очков в Снежном Тире! 🎯 Попробуй побить рекорд!`);
+  };
+
+  // Нижний док
+  document.getElementById('tabTree').onclick = () => { initAudio(); switchMode('tree'); };
+  document.getElementById('tabArcade').onclick = () => {
+    initAudio();
+    switchMode('arcade');
+    unlockAchievement('first_arcade');
+  };
+  document.getElementById('tabSniper').onclick = () => {
+    initAudio();
+    switchMode('sniper');
+    unlockAchievement('first_sniper');
+  };
+  document.getElementById('tabShop').onclick = () => {
+    initAudio();
+    renderShop();
+    document.getElementById('shopModal').classList.add('show');
+    sfxClick();
+  };
+  document.getElementById('tabProfile').onclick = () => {
+    initAudio();
+    renderProfile();
+    document.getElementById('profileModal').classList.add('show');
+    sfxClick();
+  };
+
+  document.getElementById('closeShopBtn').onclick = () => {
+    document.getElementById('shopModal').classList.remove('show');
+    sfxClick();
+  };
+  document.getElementById('closeProfileBtn').onclick = () => {
+    document.getElementById('profileModal').classList.remove('show');
+    sfxClick();
+  };
+
+  // Музыка и звук
+  const musicBtn = document.getElementById('musicBtn');
+  const sfxBtn = document.getElementById('sfxBtn');
+  function syncAudioButtons() {
+    musicBtn.textContent = save.musicOn ? '🎵' : '🔇';
+    musicBtn.classList.toggle('off', !save.musicOn);
+    sfxBtn.textContent = save.sfxOn ? '🔊' : '🔕';
+    sfxBtn.classList.toggle('off', !save.sfxOn);
   }
+  musicBtn.onclick = () => {
+    initAudio();
+    save.musicOn = !save.musicOn;
+    persist();
+    syncAudioButtons();
+    sfxClick();
+  };
+  sfxBtn.onclick = () => {
+    initAudio();
+    save.sfxOn = !save.sfxOn;
+    persist();
+    syncAudioButtons();
+    sfxClick();
+  };
 
-  function drawTree(ts) {
-    const { x: cx, y: topY, width, height } = treeCenter;
+  // Проверка рекордов для ачивок
+  setInterval(() => {
+    if (arcade.score >= 150) unlockAchievement('arcade_150');
+    if (sniper.score >= 100) unlockAchievement('sniper_100');
+    if (save.snow >= 500) unlockAchievement('rich_500');
+    if ((save.stats.shakes || 0) >= 5) unlockAchievement('shaker');
+  }, 1000);
 
-    // Ствол
-    ctx.fillStyle = '#5c3d2e';
-    ctx.fillRect(cx - 16, topY + height - 14, 32, height * 0.18 + 16);
-
-    // Ярусы ветвей (нарисованные, а не эмодзи)
-    const tiers = 5;
-    for (let i = 0; i < tiers; i++) {
-      const t0 = i / tiers;
-      const t1 = (i + 1.25) / tiers;
-      const yTop = topY + height * t0;
-      const yBot = topY + height * Math.min(1, t1);
-      const halfW = width * (0.14 + t0 * 0.42);
-
-      const g = ctx.createLinearGradient(cx - halfW, yTop, cx + halfW, yBot);
-      g.addColorStop(0, '#1b7a45');
-      g.addColorStop(0.5, '#25995a');
-      g.addColorStop(1, '#0f522c');
-
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(cx, yTop);
-      ctx.lineTo(cx + halfW, yBot);
-      ctx.quadraticCurveTo(cx + halfW * 0.4, yBot + 8, cx, yBot - 4);
-      ctx.quadraticCurveTo(cx - halfW * 0.4, yBot + 8, cx - halfW, yBot);
-      ctx.closePath();
-      ctx.fill();
-
-      // Снежный контур на ветвях
-      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(cx, yTop);
-      ctx.lineTo(cx + halfW, yBot);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx, yTop);
-      ctx.lineTo(cx - halfW, yBot);
-      ctx.stroke();
-    }
-
-    // Звезда на макушке
-    const pulse = 1 + Math.sin(ts / 280) * 0.08;
-    ctx.save();
-    ctx.translate(cx, topY + 6);
-    ctx.scale(pulse, pulse);
-    ctx.shadowColor = '#ffd166';
-    ctx.shadowBlur = 22;
-    ctx.font = '36px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('⭐', 0, 0);
-    ctx.restore();
-
-    // Гирлянда-огоньки
-    const lightsCount = 14;
-    for (let i = 0; i < lightsCount; i++) {
-      const t = (i + 0.5) / lightsCount;
-      const y = topY + height * (0.12 + t * 0.78);
-      const halfW = width * (0.08 + t * 0.4);
-      const side = (i % 2 === 0) ? -1 : 1;
-      const x = cx + side * halfW * 0.75;
-      const blink = 0.5 + 0.5 * Math.sin(ts / 180 + i * 1.1);
-      const colors = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'];
-      ctx.fillStyle = colors[i % colors.length];
-      ctx.globalAlpha = 0.35 + blink * 0.65;
-      ctx.beginPath();
-      ctx.arc(x, y, 3.6, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-    // Размещённые игрушки
-    for (const o of treeOrnaments) {
-      const age = Math.min(1, (ts - o.born) / 260);
-      const scale = 0.4 + 0.6 * Math.sin(age * Math.PI / 2);
-      ctx.save();
-      ctx.translate(o.slot.x, o.slot.y);
-      ctx.scale(scale, scale);
-      ctx.font = '24px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(o.emoji, 0, 0);
-      ctx.restore();
-    }
-
-    // Подсказка
-    if (!treeDone && treeOrnaments.length === 0) {
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.font = 'bold 15px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Нажимай на ёлку, чтобы вешать игрушки!', cx, H * 0.15);
-    }
-  }
-
-  function drawArcade(dt, ts) {
-    // Игрок — мешок/сани
-    arcade.playerX += (arcade.targetX - arcade.playerX) * Math.min(1, dt * 14);
-    arcade.playerX = Math.max(36, Math.min(W - 36, arcade.playerX));
-    const py = H * 0.87;
-
-    ctx.save();
-    ctx.shadowColor = '#ffd166';
-    ctx.shadowBlur = 16;
-    ctx.font = '44px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('🎅', arcade.playerX, py);
-    ctx.restore();
-
-    // Спавн
-    arcade.spawnTimer -= dt;
-    if (arcade.spawnTimer <= 0) {
-      spawnArcadeItem();
-      arcade.spawnTimer = Math.max(0.28, 0.72 - (45 - arcade.timeLeft) * 0.01);
-    }
-
-    // Таймер и жизни
-    arcade.timeLeft -= dt;
-    if (arcade.timeLeft <= 0) {
-      arcade.timeLeft = 0;
-      endArcade();
-      return;
-    }
-
-    // Предметы
-    const catchDist = 46;
-    for (let i = arcade.items.length - 1; i >= 0; i--) {
-      const it = arcade.items[i];
-      it.y += it.vy * dt;
-      it.x += Math.sin((ts / 400) + it.y * 0.02) * 18 * dt;
-
-      // Отрисовка
-      ctx.save();
-      ctx.translate(it.x, it.y);
-      ctx.rotate(Math.sin((ts / 300) + i) * 0.12);
-      ctx.shadowColor = it.color;
-      ctx.shadowBlur = 12;
-      ctx.font = `${it.size}px serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(it.emoji, 0, 0);
-      ctx.restore();
-
-      // Столкновение с игроком
-      if (Math.hypot(it.x - arcade.playerX, it.y - py) < catchDist) {
-        if (it.type === 'bomb' || it.type === 'grinch') {
-          arcade.lives -= 1;
-          arcade.combo = 0;
-          spawnParticles(it.x, it.y, '#ff4d6d', 18);
-          playFail();
-          haptic('error');
-          arcade.items.splice(i, 1);
-          if (arcade.lives <= 0) {
-            endArcade();
-            return;
-          }
-        } else {
-          const mult = 1 + Math.min(arcade.combo, 5) * 0.5;
-          const gain = Math.round(it.points * mult);
-          arcade.score += gain;
-          arcade.combo += 1;
-          spawnParticles(it.x, it.y, it.color, 14);
-          playCatch();
-          haptic('light');
-          arcade.items.splice(i, 1);
-        }
-        updateHUD();
-        continue;
-      }
-
-      if (it.y > H + 50) {
-        arcade.items.splice(i, 1);
-        if (it.type === 'gift') arcade.combo = 0;
-      }
-    }
-
-    // Комбо на экране
-    if (arcade.combo > 1) {
-      ctx.fillStyle = '#ffd166';
-      ctx.font = 'bold 18px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`🔥 Комбо x${arcade.combo}`, W / 2, H * 0.12);
-    }
-  }
-
-  function drawParticles(dt) {
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x += p.vx * (dt * 60);
-      p.y += p.vy * (dt * 60);
-      p.vy += 0.12;
-      p.life -= dt;
-      if (p.life <= 0) { particles.splice(i, 1); continue; }
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  // ===== Главный цикл =====
-  let lastTime = performance.now();
-  function loop(ts) {
-    const dt = Math.min(0.05, (ts - lastTime) / 1000);
-    lastTime = ts;
-
-    drawBackground(dt);
-
-    if (mode === 'tree') {
-      drawTree(ts);
-    } else if (mode === 'arcade' && arcade.active) {
-      drawArcade(dt, ts);
-    }
-
-    drawParticles(dt);
-    requestAnimationFrame(loop);
-  }
-
-  // ===== Старт =====
+  // ═══════════════════════════════════════════════════════
+  // 14. СТАРТ
+  // ═══════════════════════════════════════════════════════
   resize();
-  resetTree();
-  setMode('tree');
+  rebuildOrnamentsFromSave();
+  syncAudioButtons();
+  switchMode('tree');
+  startMusicLoop();
   requestAnimationFrame(loop);
 })();
 </script>
