@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>🎄 Мастерская Нового Года</title>
+<title>🎄 Мастерская Нового Года — PRO</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
     --bg: #061322;
-    --panel: rgba(10, 24, 44, 0.82);
+    --panel: rgba(10, 24, 44, 0.84);
     --panel-border: rgba(255, 255, 255, 0.16);
     --accent: #ffd166;
     --accent2: #ff595e;
@@ -19,312 +19,177 @@
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-    -webkit-user-select: none;
-  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
   html, body {
-    margin: 0; padding: 0; width: 100%; height: 100%;
-    overflow: hidden;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     touch-action: none;
   }
-  #app {
-    position: relative;
-    width: 100vw;
-    height: 100dvh;
-    overflow: hidden;
-  }
-  canvas#game {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
+  #app { position: relative; width: 100vw; height: 100dvh; overflow: hidden; }
+  canvas#game { display: block; width: 100%; height: 100%; }
 
-  /* ===== Верхняя панель HUD ===== */
+  /* HUD */
   #hudTop {
-    position: absolute;
-    top: calc(8px + var(--safe-top));
-    left: 10px;
-    right: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    z-index: 15;
-    pointer-events: none;
+    position: absolute; top: calc(8px + var(--safe-top)); left: 10px; right: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    z-index: 15; pointer-events: none;
   }
-  .hud-group {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    pointer-events: auto;
-  }
+  .hud-group { display: flex; gap: 5px; align-items: center; pointer-events: auto; }
   .pill {
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 13px;
-    font-weight: 800;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
-    white-space: nowrap;
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 999px;
+    padding: 6px 11px; font-size: 12px; font-weight: 800;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    display: flex; align-items: center; gap: 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35); white-space: nowrap;
   }
-  .pill.snow {
-    color: #bde0fe;
-    border-color: rgba(144, 224, 239, 0.35);
-  }
+  .pill.snow { color: #bde0fe; border-color: rgba(144, 224, 239, 0.35); }
+  .pill.rank { color: #ffd166; border-color: rgba(255, 209, 102, 0.3); }
   .icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid var(--panel-border);
-    background: var(--panel);
-    color: var(--text);
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-    transition: transform .12s, background .2s;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--panel-border); background: var(--panel); color: var(--text);
+    font-size: 15px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; backdrop-filter: blur(10px); transition: transform .12s;
   }
   .icon-btn:active { transform: scale(0.9); }
-  .icon-btn.off { opacity: 0.55; }
+  .icon-btn.off { opacity: 0.5; }
 
-  /* ===== Контекстная панель управления режимом ===== */
+  /* Контекстные панели */
   #modeControls {
-    position: absolute;
-    bottom: calc(68px + var(--safe-bottom));
-    left: 8px;
-    right: 8px;
-    z-index: 14;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    pointer-events: none;
+    position: absolute; bottom: calc(68px + var(--safe-bottom)); left: 8px; right: 8px;
+    z-index: 14; display: flex; flex-direction: column; gap: 7px; pointer-events: none;
   }
-  .control-row {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    pointer-events: auto;
-  }
+  .control-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
   .chip {
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    color: var(--text);
-    padding: 7px 12px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    transition: transform .12s, border-color .2s, background .2s;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    background: var(--panel); border: 1px solid var(--panel-border); color: var(--text);
+    padding: 7px 11px; border-radius: 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; backdrop-filter: blur(8px); transition: transform .12s, border-color .2s;
+    display: flex; align-items: center; gap: 4px;
   }
   .chip:active { transform: scale(0.93); }
   .chip.active {
     background: linear-gradient(135deg, rgba(230,57,70,0.85), rgba(247,127,0,0.85));
-    border-color: var(--accent);
-    color: #fff;
-    box-shadow: 0 0 12px rgba(255,209,102,0.35);
+    border-color: var(--accent); color: #fff; box-shadow: 0 0 12px rgba(255,209,102,0.35);
   }
   .orn-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.22);
-    background: var(--panel);
-    font-size: 21px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform .14s, border-color .14s, box-shadow .14s;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.22); background: var(--panel);
+    font-size: 20px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform .14s, border-color .14s, box-shadow .14s;
   }
   .orn-btn.selected {
-    border-color: var(--accent);
-    transform: scale(1.14) translateY(-2px);
+    border-color: var(--accent); transform: scale(1.14) translateY(-2px);
     box-shadow: 0 0 14px rgba(255,209,102,0.7);
   }
-  .orn-btn:active { transform: scale(0.92); }
 
-  /* ===== Нижняя навигация ===== */
+  /* Нижний док */
   #bottomDock {
-    position: absolute;
-    bottom: calc(10px + var(--safe-bottom));
-    left: 10px;
-    right: 10px;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    z-index: 16;
+    position: absolute; bottom: calc(8px + var(--safe-bottom)); left: 8px; right: 8px;
+    display: flex; justify-content: center; gap: 5px; z-index: 16;
   }
   .dock-btn {
-    flex: 1;
-    max-width: 110px;
-    background: var(--panel);
-    border: 1px solid var(--panel-border);
-    color: var(--muted);
-    border-radius: 16px;
-    padding: 9px 4px;
-    font-size: 12px;
-    font-weight: 800;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
+    flex: 1; max-width: 96px; background: var(--panel); border: 1px solid var(--panel-border);
+    color: var(--muted); border-radius: 15px; padding: 8px 2px;
+    font-size: 11px; font-weight: 800; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; cursor: pointer; backdrop-filter: blur(10px);
     transition: transform .12s, background .2s, color .2s, border-color .2s;
   }
-  .dock-btn .ico { font-size: 18px; line-height: 1; }
+  .dock-btn .ico { font-size: 17px; line-height: 1; }
   .dock-btn.active {
     background: linear-gradient(160deg, rgba(214,40,40,0.88), rgba(247,127,0,0.88));
-    border-color: var(--accent);
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(230,57,70,0.4);
-    transform: translateY(-2px);
+    border-color: var(--accent); color: #fff;
+    box-shadow: 0 6px 18px rgba(230,57,70,0.4); transform: translateY(-2px);
   }
-  .dock-btn:active { transform: scale(0.94); }
 
-  /* ===== Модальные окна (Магазин, Профиль, Победа) ===== */
+  /* Модалки */
   .modal-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(3, 8, 18, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 30;
+    position: absolute; inset: 0; background: rgba(3, 8, 18, 0.80);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 14px; z-index: 30;
   }
   .modal-backdrop.show { display: flex; }
   .modal-card {
-    width: 100%;
-    max-width: 380px;
-    max-height: 84dvh;
-    overflow-y: auto;
+    width: 100%; max-width: 390px; max-height: 85dvh; overflow-y: auto;
     background: linear-gradient(165deg, #102542, #091629);
-    border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 24px;
-    padding: 18px 16px;
-    box-shadow: 0 22px 60px rgba(0,0,0,0.65);
-    text-align: center;
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 24px; padding: 18px 15px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.65); text-align: center;
   }
-  .modal-card h2 {
-    margin: 0 0 6px;
-    font-size: 20px;
-    color: #fff;
+  .modal-card h2 { margin: 0 0 6px; font-size: 19px; color: #fff; }
+  .modal-card p { margin: 4px 0; font-size: 13.5px; color: #cfe3ff; line-height: 1.4; }
+  .section-title {
+    text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--accent); margin: 12px 0 6px; font-weight: 800;
   }
-  .modal-card p {
-    margin: 4px 0;
-    font-size: 14px;
-    color: #cfe3ff;
-    line-height: 1.4;
-  }
-  .shop-section-title {
-    text-align: left;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--accent);
-    margin: 14px 0 8px;
-    font-weight: 800;
-  }
-  .shop-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .shop-item {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 14px;
-    padding: 10px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 13px; padding: 9px; text-align: left;
+    display: flex; flex-direction: column; gap: 3px; cursor: pointer;
     transition: transform .12s, border-color .2s;
   }
   .shop-item:active { transform: scale(0.96); }
   .shop-item.owned { border-color: rgba(82,183,136,0.6); }
   .shop-item.equipped {
-    border-color: var(--accent);
-    background: rgba(255,209,102,0.14);
-    box-shadow: 0 0 12px rgba(255,209,102,0.25);
+    border-color: var(--accent); background: rgba(255,209,102,0.14);
+    box-shadow: 0 0 10px rgba(255,209,102,0.25);
   }
-  .shop-item .title { font-size: 13px; font-weight: 800; }
-  .shop-item .price { font-size: 12px; color: #90e0ef; font-weight: 700; }
-  .shop-item .badge { font-size: 11px; color: var(--green); font-weight: 700; }
-  .ach-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(255,255,255,0.05);
-    border-radius: 12px;
-    padding: 8px 10px;
-    margin-bottom: 6px;
-    font-size: 13px;
-    text-align: left;
+  .shop-item .title { font-size: 12.5px; font-weight: 800; }
+  .shop-item .price { font-size: 11.5px; color: #90e0ef; font-weight: 700; }
+  .tabs-mini { display: flex; gap: 5px; margin-bottom: 8px; flex-wrap: wrap; justify-content: center; }
+  .tab-mini {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    color: #cfe3ff; padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .ach-row.done {
-    border: 1px solid rgba(82,183,136,0.5);
-    background: rgba(82,183,136,0.12);
+  .tab-mini.active { background: rgba(255,209,102,0.2); border-color: var(--accent); color: #fff; }
+  .top-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.05); border-radius: 12px; padding: 8px 11px;
+    margin-bottom: 5px; font-size: 13px; text-align: left;
   }
-  .modal-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    margin-top: 16px;
-    flex-wrap: wrap;
+  .top-row.me { border: 1px solid var(--accent); background: rgba(255,209,102,0.12); }
+  .top-row .medal { font-size: 16px; margin-right: 6px; font-weight: 800; }
+  .quest-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(255,255,255,0.05); border-radius: 12px; padding: 8px 10px;
+    margin-bottom: 6px; font-size: 12.5px; text-align: left;
   }
+  .quest-btn {
+    background: linear-gradient(135deg, #2a9d8f, #52b788); border: none; color: #fff;
+    border-radius: 9px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .quest-btn:disabled { opacity: 0.45; cursor: default; }
+  .modal-actions { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
   .btn {
-    border: none;
-    border-radius: 13px;
-    padding: 11px 16px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform .12s;
+    border: none; border-radius: 12px; padding: 10px 15px; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
-  .btn:active { transform: scale(0.94); }
-  .btn-primary {
-    background: linear-gradient(135deg, #e63946, #f77f00);
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(230,57,70,0.4);
+  .btn-primary { background: linear-gradient(135deg, #e63946, #f77f00); color: #fff; }
+  .btn-secondary { background: rgba(255,255,255,0.12); color: #fff; }
+  .nick-input {
+    width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.3); color: #fff; font-size: 13px; margin-top: 6px; outline: none;
   }
-  .btn-secondary {
-    background: rgba(255,255,255,0.12);
-    color: #fff;
+  .progress-wrap { height: 8px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; margin: 6px 0; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #4cc9f0, #ffd166); border-radius: 99px; transition: width .3s; }
+  #toast {
+    position: absolute; top: calc(56px + var(--safe-top)); left: 50%; transform: translateX(-50%) translateY(-10px);
+    background: rgba(10, 24, 44, 0.95); border: 1px solid var(--accent); color: #fff;
+    padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 40;
+    white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
   }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 <div id="app">
   <canvas id="game"></canvas>
+  <div id="toast"></div>
 
   <!-- Верхний HUD -->
   <div id="hudTop">
     <div class="hud-group">
-      <div class="pill snow" id="snowPill">❄️ 0</div>
+      <div class="pill snow" id="snowPill">❄️ 100</div>
+      <div class="pill rank" id="rankPill">☃️ Ур.1</div>
       <div class="pill" id="modeStatPill">🎄 0/20</div>
     </div>
     <div class="hud-group">
@@ -333,10 +198,10 @@
     </div>
   </div>
 
-  <!-- Контекстные панели -->
+  <!-- Панели управления -->
   <div id="modeControls">
-    <!-- Панель Ёлки -->
-    <div id="treePanel" style="display:flex; flex-direction:column; gap:7px;">
+    <!-- Ёлка -->
+    <div id="treePanel" style="display:flex; flex-direction:column; gap:6px;">
       <div class="control-row" id="ornamentRow">
         <button class="orn-btn selected" data-orn="ball_red">🔴</button>
         <button class="orn-btn" data-orn="ball_gold">🟡</button>
@@ -347,75 +212,112 @@
         <button class="orn-btn" data-orn="gift">🎁</button>
       </div>
       <div class="control-row">
-        <button class="chip" id="btnShakeTree">❄️ Тряхнуть ёлку</button>
-        <button class="chip" id="btnLightMode">💡 Гирлянда: Плавная</button>
+        <button class="chip" id="btnShakeTree">❄️ Тряхнуть</button>
+        <button class="chip" id="btnLightMode">💡 Гирлянда</button>
         <button class="chip" id="btnTreeTheme">🎨 Тема</button>
+        <button class="chip" id="btnFirework">🎆 Салют (10❄️)</button>
       </div>
     </div>
 
-    <!-- Панель Аркады -->
-    <div id="arcadePanel" style="display:none; flex-direction:column; gap:7px;">
+    <!-- Аркада -->
+    <div id="arcadePanel" style="display:none; flex-direction:column; gap:6px;">
       <div class="control-row">
-        <button class="chip" id="btnArcadeRestart">🔄 Начать заново</button>
-        <button class="chip" id="btnArcadeShare">📤 Поделиться рекордом</button>
+        <button class="chip" id="btnArcadeRestart">🔄 Заново</button>
+        <button class="chip" id="btnArcadeShare">📤 Поделиться</button>
       </div>
     </div>
 
-    <!-- Панель Тира -->
-    <div id="sniperPanel" style="display:none; flex-direction:column; gap:7px;">
+    <!-- Тир -->
+    <div id="sniperPanel" style="display:none; flex-direction:column; gap:6px;">
       <div class="control-row">
-        <button class="chip" id="btnSniperRestart">🔄 Начать заново</button>
-        <button class="chip" id="btnSniperShare">📤 Поделиться рекордом</button>
+        <button class="chip" id="btnSniperRestart">🔄 Заново</button>
+        <button class="chip" id="btnSniperShare">📤 Поделиться</button>
       </div>
     </div>
   </div>
 
-  <!-- Нижний док -->
+  <!-- Нижний док (6 вкладок) -->
   <div id="bottomDock">
     <button class="dock-btn active" id="tabTree"><span class="ico">🎄</span>Ёлка</button>
     <button class="dock-btn" id="tabArcade"><span class="ico">🎁</span>Аркада</button>
     <button class="dock-btn" id="tabSniper"><span class="ico">⛄</span>Тир</button>
-    <button class="dock-btn" id="tabShop"><span class="ico">🛍️</span>Магазин</button>
-    <button class="dock-btn" id="tabProfile"><span class="ico">🏆</span>Профиль</button>
+    <button class="dock-btn" id="tabTop"><span class="ico">🏆</span>ТОП</button>
+    <button class="dock-btn" id="tabShop"><span class="ico">🛍️</span>Лавка</button>
+    <button class="dock-btn" id="tabProfile"><span class="ico">👤</span>Профиль</button>
   </div>
 
-  <!-- Модалка Магазина -->
+  <!-- Модалка: ТОП игроков -->
+  <div class="modal-backdrop" id="topModal">
+    <div class="modal-card">
+      <h2>🏆 Зал Славы</h2>
+      <p id="topStatus" style="font-size:11.5px; color:#9fb8d6;">Синхронизация с облаком...</p>
+      <div class="tabs-mini" id="topTabs">
+        <button class="tab-mini active" data-cat="total">⭐ Общий</button>
+        <button class="tab-mini" data-cat="arcade">🎁 Аркада</button>
+        <button class="tab-mini" data-cat="sniper">⛄ Тир</button>
+        <button class="tab-mini" data-cat="snow">❄️ Снежинки</button>
+      </div>
+      <div id="topList" style="min-height:140px;"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="refreshTopBtn">🔄 Обновить</button>
+        <button class="btn btn-secondary" id="closeTopBtn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка: Магазин -->
   <div class="modal-backdrop" id="shopModal">
     <div class="modal-card">
       <h2>🛍️ Лавка Деда Мороза</h2>
-      <p>Трать ❄️ снежинки на темы ёлки и гирлянды!</p>
-
-      <div class="shop-section-title">🎄 Темы ёлки</div>
+      <p>Трать ❄️ снежинки на темы, гирлянды и скины!</p>
+      <div class="section-title">🎄 Темы ёлки</div>
       <div class="shop-grid" id="shopThemes"></div>
-
-      <div class="shop-section-title">💡 Режимы гирлянды</div>
+      <div class="section-title">💡 Режимы гирлянды</div>
       <div class="shop-grid" id="shopLights"></div>
-
+      <div class="section-title">🎅 Скины в Аркаде</div>
+      <div class="shop-grid" id="shopSantaSkins"></div>
+      <div class="section-title">⚪ Скины снежков в Тире</div>
+      <div class="shop-grid" id="shopSnowSkins"></div>
       <div class="modal-actions">
         <button class="btn btn-secondary" id="closeShopBtn">Закрыть</button>
       </div>
     </div>
   </div>
 
-  <!-- Модалка Профиля -->
+  <!-- Модалка: Профиль и квесты -->
   <div class="modal-backdrop" id="profileModal">
     <div class="modal-card">
-      <h2>🏆 Профиль и Достижения</h2>
-      <p id="profileStats" style="margin-bottom:10px;"></p>
+      <h2>👤 Профиль и Квесты</h2>
+      <p id="profileRank"></p>
+      <div class="progress-wrap"><div class="progress-fill" id="xpBar" style="width:0%"></div></div>
+      <p id="profileStats" style="margin-bottom:8px;"></p>
+
+      <div class="section-title">✏️ Имя в ТОПе</div>
+      <div style="display:flex; gap:6px;">
+        <input class="nick-input" id="nickInput" maxlength="16" placeholder="Твой ник..." style="margin-top:0;">
+        <button class="btn btn-primary" id="saveNickBtn" style="padding:8px 12px;">OK</button>
+      </div>
+
+      <div class="section-title">📜 Ежедневные квесты</div>
+      <div id="questsList"></div>
+
+      <div class="section-title">🏅 Достижения</div>
       <div id="achievementsList"></div>
+
       <div class="modal-actions">
         <button class="btn btn-secondary" id="closeProfileBtn">Закрыть</button>
       </div>
     </div>
   </div>
 
-  <!-- Универсальная модалка результата/уведомления -->
+  <!-- Модалка результата -->
   <div class="modal-backdrop" id="resultModal">
     <div class="modal-card">
       <h2 id="resTitle">🎉 Победа!</h2>
       <p id="resText"></p>
       <div class="modal-actions">
         <button class="btn btn-primary" id="resAgainBtn">Ещё раз</button>
+        <button class="btn btn-secondary" id="resShareBtn">📤 В ТОП / Поделиться</button>
         <button class="btn btn-secondary" id="resCloseBtn">Закрыть</button>
       </div>
     </div>
@@ -427,7 +329,7 @@
   'use strict';
 
   // ═══════════════════════════════════════════════════════
-  // 1. TELEGRAM WEBAPP & HAPTIC
+  // 1. TELEGRAM WEBAPP
   // ═══════════════════════════════════════════════════════
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   if (tg) {
@@ -438,6 +340,7 @@
       if (tg.setBackgroundColor) tg.setBackgroundColor('#061322');
     } catch (e) {}
   }
+  const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
   function haptic(kind = 'light') {
     if (!tg || !tg.HapticFeedback) return;
     try {
@@ -448,43 +351,77 @@
     } catch (e) {}
   }
   function tgAlert(msg) {
-    if (tg && tg.showAlert) {
-      try { tg.showAlert(msg); return; } catch (e) {}
-    }
-    showResultModal('🎅 Сообщение', msg, null);
+    if (tg && tg.showAlert) { try { tg.showAlert(msg); return; } catch (e) {} }
+    showToast(msg);
   }
-  function shareScore(text) {
+  function shareText(text) {
     if (tg) {
       try {
-        const shareUrl = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/newyear_fun_bot')}&text=${encodeURIComponent(text)}`;
-        if (tg.openTelegramLink) tg.openTelegramLink(shareUrl);
-        else window.open(shareUrl, '_blank');
+        const url = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/newyear_fun_bot')}&text=${encodeURIComponent(text)}`;
+        if (tg.openTelegramLink) tg.openTelegramLink(url);
+        else window.open(url, '_blank');
         return;
       } catch (e) {}
     }
     tgAlert(text);
   }
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
 
   // ═══════════════════════════════════════════════════════
-  // 2. ХРАНИЛИЩЕ ПРОГРЕССА
+  // 2. ПРОГРЕСС, РАНГИ, СОХРАНЕНИЕ
   // ═══════════════════════════════════════════════════════
+  const RANKS = [
+    { xp: 0, name: '☃️ Снеговик-новичок' },
+    { xp: 120, name: '🧝 Эльф-помощник' },
+    { xp: 300, name: '🎄 Хранитель Ёлки' },
+    { xp: 600, name: '❄️ Повелитель Метели' },
+    { xp: 1000, name: '🎅 Легенда Нового Года' }
+  ];
+
+  const PLAYER_ID = tgUser && tgUser.id ? String(tgUser.id) : ('local_' + (localStorage.getItem('ny_uid') || (() => {
+    const id = Math.random().toString(36).slice(2, 9);
+    localStorage.setItem('ny_uid', id);
+    return id;
+  })()));
+
   const DEFAULT_SAVE = {
+    uid: PLAYER_ID,
+    name: (tgUser && tgUser.first_name) ? tgUser.first_name : 'Гость',
     snow: 100,
+    xp: 0,
     bestArcade: 0,
     bestSniper: 0,
     theme: 'classic',
     lightMode: 0,
+    santaSkin: 'santa',
+    snowSkin: 'white',
+    bgMode: 0,
     ownedThemes: ['classic'],
     ownedLights: [0],
-    ornaments: [], // массив { slot, type, angle, vel }
+    ownedSanta: ['santa'],
+    ownedSnow: ['white'],
+    ornaments: [],
     stats: {
       treesDone: 0,
       arcadeGames: 0,
       sniperGames: 0,
-      totalCorrect: 0,
-      shakes: 0
+      shakes: 0,
+      totalGiftsCaught: 0,
+      totalTargetsHit: 0,
+      totalOrnamentsPlaced: 0,
+      fireworks: 0
     },
     achievements: [],
+    quests: { date: '', gifts: 0, targets: 0, ornaments: 0, claimed: [] },
+    dailyDate: '',
+    dailyStreak: 0,
     musicOn: true,
     sfxOn: true
   };
@@ -492,25 +429,45 @@
   let save = loadSave();
   function loadSave() {
     try {
-      const raw = localStorage.getItem('ny_pro_save_v1');
+      const raw = localStorage.getItem('ny_pro_save_v2') || localStorage.getItem('ny_pro_save_v1');
       if (raw) {
-        const parsed = JSON.parse(raw);
-        return Object.assign({}, DEFAULT_SAVE, parsed, {
-          stats: Object.assign({}, DEFAULT_SAVE.stats, parsed.stats || {}),
-          ownedThemes: parsed.ownedThemes || ['classic'],
-          ownedLights: parsed.ownedLights || [0],
-          ornaments: parsed.ornaments || [],
-          achievements: parsed.achievements || []
+        const p = JSON.parse(raw);
+        const merged = Object.assign({}, DEFAULT_SAVE, p, {
+          stats: Object.assign({}, DEFAULT_SAVE.stats, p.stats || {}),
+          quests: Object.assign({}, DEFAULT_SAVE.quests, p.quests || {}),
+          ownedThemes: p.ownedThemes || ['classic'],
+          ownedLights: p.ownedLights || [0],
+          ownedSanta: p.ownedSanta || ['santa'],
+          ownedSnow: p.ownedSnow || ['white'],
+          ornaments: p.ornaments || [],
+          achievements: p.achievements || []
         });
+        merged.uid = PLAYER_ID;
+        if (!merged.name || merged.name === 'Игрок') merged.name = DEFAULT_SAVE.name;
+        return merged;
       }
     } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_SAVE));
   }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function ensureDailyQuests() {
+    const t = todayStr();
+    if (save.quests.date !== t) {
+      save.quests = { date: t, gifts: 0, targets: 0, ornaments: 0, claimed: [] };
+      persist();
+    }
+  }
+  ensureDailyQuests();
+
   function persist() {
     try {
-      localStorage.setItem('ny_pro_save_v1', JSON.stringify(save));
+      localStorage.setItem('ny_pro_save_v2', JSON.stringify(save));
       if (tg && tg.CloudStorage) {
-        tg.CloudStorage.setItem('ny_pro_save_v1', JSON.stringify(save), () => {});
+        tg.CloudStorage.setItem('ny_pro_save_v2', JSON.stringify(save), () => {});
       }
     } catch (e) {}
   }
@@ -519,9 +476,29 @@
     persist();
     updateHUD();
   }
+  function addXP(n) {
+    save.xp += n;
+    persist();
+    updateHUD();
+  }
+  function getRankInfo(xp) {
+    let current = RANKS[0];
+    let next = RANKS[1];
+    for (let i = 0; i < RANKS.length; i++) {
+      if (xp >= RANKS[i].xp) {
+        current = RANKS[i];
+        next = RANKS[i + 1] || null;
+      }
+    }
+    const level = RANKS.indexOf(current) + 1;
+    const base = current.xp;
+    const target = next ? next.xp : base + 500;
+    const prog = Math.min(1, (xp - base) / Math.max(1, target - base));
+    return { current, next, level, prog, base, target };
+  }
 
   // ═══════════════════════════════════════════════════════
-  // 3. ЗВУКОВОЙ ДВИЖОК (WEB AUDIO + JINGLE BELLS)
+  // 3. ЗВУК
   // ═══════════════════════════════════════════════════════
   let audioCtx = null;
   let musicTimer = null;
@@ -532,9 +509,7 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
   }
   function playTone(freq, dur = 0.12, type = 'sine', vol = 0.08, delay = 0) {
     if (!save.sfxOn || !audioCtx) return;
@@ -552,14 +527,8 @@
     } catch (e) {}
   }
   function sfxClick() { playTone(520, 0.07, 'triangle', 0.06); }
-  function sfxPlace() {
-    playTone(784, 0.12, 'triangle', 0.08);
-    playTone(1046, 0.16, 'sine', 0.07, 0.06);
-  }
-  function sfxCatch(combo = 1) {
-    const base = 600 + Math.min(combo, 8) * 55;
-    playTone(base, 0.09, 'sine', 0.07);
-  }
+  function sfxPlace() { playTone(784, 0.12, 'triangle', 0.08); playTone(1046, 0.16, 'sine', 0.07, 0.06); }
+  function sfxCatch(combo = 1) { playTone(600 + Math.min(combo, 8) * 55, 0.09, 'sine', 0.07); }
   function sfxExplode() {
     if (!save.sfxOn || !audioCtx) return;
     try {
@@ -577,51 +546,130 @@
     } catch (e) {}
   }
   function sfxThrow() { playTone(340, 0.08, 'triangle', 0.07); }
-  function sfxWin() {
-    [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.09, i * 0.09));
-  }
+  function sfxWin() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.09, i * 0.09)); }
 
-  // Jingle Bells простая праздничная петля
   const JINGLE_NOTES = [
-    659, 659, 659, 0, 659, 659, 659, 0,
-    659, 784, 523, 587, 659, 0, 0, 0,
-    698, 698, 698, 698, 698, 659, 659, 659,
-    659, 587, 587, 659, 587, 784, 0, 0
+    659, 659, 659, 0, 659, 659, 659, 0, 659, 784, 523, 587, 659, 0, 0, 0,
+    698, 698, 698, 698, 698, 659, 659, 659, 659, 587, 587, 659, 587, 784, 0, 0
   ];
-  function tickMusic() {
-    if (!save.musicOn || !audioCtx) return;
-    const freq = JINGLE_NOTES[musicStep % JINGLE_NOTES.length];
-    if (freq > 0) {
-      try {
-        const t0 = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, t0);
-        g.gain.setValueAtTime(0.025, t0);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
-        osc.connect(g).connect(audioCtx.destination);
-        osc.start(t0);
-        osc.stop(t0 + 0.28);
-      } catch (e) {}
-    }
-    musicStep++;
-  }
   function startMusicLoop() {
     if (musicTimer) clearInterval(musicTimer);
     musicTimer = setInterval(() => {
-      if (save.musicOn && audioCtx && audioCtx.state === 'running') tickMusic();
+      if (!save.musicOn || !audioCtx || audioCtx.state !== 'running') return;
+      const freq = JINGLE_NOTES[musicStep % JINGLE_NOTES.length];
+      if (freq > 0) playTone(freq, 0.26, 'sine', 0.022);
+      musicStep++;
     }, 310);
   }
 
   // ═══════════════════════════════════════════════════════
-  // 4. CANVAS & РАЗМЕРЫ
+  // 4. ОБЛАЧНЫЙ ТОП ИГРОКОВ (GLOBAL LEADERBOARD)
+  // ═══════════════════════════════════════════════════════
+  const TOP_BIN_URL = 'https://api.extendsclass.com/json-storage/bin/newyear_fun_bot_top_v3';
+  let globalPlayers = {}; // uid -> { name, arcade, sniper, snow, xp }
+  let topCategory = 'total';
+
+  function getLocalPlayerEntry() {
+    return {
+      name: save.name || 'Игрок',
+      arcade: save.bestArcade || 0,
+      sniper: save.bestSniper || 0,
+      snow: save.snow || 0,
+      xp: save.xp || 0
+    };
+  }
+
+  function mergeLocalIntoGlobal(remoteObj) {
+    const out = Object.assign({}, remoteObj || {});
+    const local = getLocalPlayerEntry();
+    const prev = out[PLAYER_ID] || { name: local.name, arcade: 0, sniper: 0, snow: 0, xp: 0 };
+    out[PLAYER_ID] = {
+      name: local.name,
+      arcade: Math.max(prev.arcade || 0, local.arcade),
+      sniper: Math.max(prev.sniper || 0, local.sniper),
+      snow: Math.max(prev.snow || 0, local.snow),
+      xp: Math.max(prev.xp || 0, local.xp)
+    };
+    return out;
+  }
+
+  function seedDemoTopIfEmpty() {
+    if (Object.keys(globalPlayers).length > 0) return;
+    globalPlayers = {
+      bot_santa: { name: '🎅 Дед Мороз', arcade: 420, sniper: 260, snow: 980, xp: 1200 },
+      bot_snow: { name: '⛄ Снеговик', arcade: 310, sniper: 190, snow: 720, xp: 850 },
+      bot_deer: { name: '🦌 Олень', arcade: 240, sniper: 210, snow: 610, xp: 700 },
+      bot_elf: { name: '🧝 Эльф', arcade: 180, sniper: 140, snow: 480, xp: 520 }
+    };
+  }
+
+  async function fetchGlobalTop(silent = true) {
+    const statusEl = document.getElementById('topStatus');
+    if (!silent && statusEl) statusEl.textContent = 'Загрузка...';
+    try {
+      const res = await fetch(TOP_BIN_URL, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          globalPlayers = Object.assign({}, data, globalPlayers);
+        }
+      }
+    } catch (e) {
+      // Работаем офлайн / с локальными и демо-данными
+    }
+    globalPlayers = mergeLocalIntoGlobal(globalPlayers);
+    seedDemoTopIfEmpty();
+    if (!silent && statusEl) statusEl.textContent = '✅ Топ обновлён';
+    renderTopList();
+  }
+
+  async function pushGlobalTop() {
+    globalPlayers = mergeLocalIntoGlobal(globalPlayers);
+    seedDemoTopIfEmpty();
+    try {
+      await fetch(TOP_BIN_URL, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(globalPlayers)
+      });
+    } catch (e) {}
+    renderTopList();
+  }
+
+  function renderTopList() {
+    const listEl = document.getElementById('topList');
+    if (!listEl) return;
+    const entries = Object.entries(globalPlayers).map(([uid, v]) => {
+      const total = (v.arcade || 0) + (v.sniper || 0) + Math.floor((v.xp || 0) / 2);
+      return { uid, name: v.name || 'Игрок', arcade: v.arcade || 0, sniper: v.sniper || 0, snow: v.snow || 0, total };
+    });
+    entries.sort((a, b) => (b[topCategory] || 0) - (a[topCategory] || 0));
+    const medals = ['🥇', '🥈', '🥉'];
+    listEl.innerHTML = '';
+    entries.slice(0, 15).forEach((e, idx) => {
+      const row = document.createElement('div');
+      row.className = 'top-row ' + (e.uid === PLAYER_ID ? 'me' : '');
+      const val = topCategory === 'arcade' ? `🎁 ${e.arcade}` :
+                  topCategory === 'sniper' ? `⛄ ${e.sniper}` :
+                  topCategory === 'snow' ? `❄️ ${e.snow}` : `⭐ ${e.total}`;
+      row.innerHTML = `
+        <div><span class="medal">${medals[idx] || (idx + 1) + '.'}</span><b>${escapeHtml(e.name)}</b>${e.uid === PLAYER_ID ? ' <span style="color:#ffd166">(ты)</span>' : ''}</div>
+        <div style="font-weight:800;color:#ffd166">${val}</div>
+      `;
+      listEl.appendChild(row);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // 5. CANVAS & ФОН
   // ═══════════════════════════════════════════════════════
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
   let W = window.innerWidth, H = window.innerHeight, DPR = 1;
-
-  // Кэш фона
   const bgCache = document.createElement('canvas');
   const bgCtx = bgCache.getContext('2d');
 
@@ -632,75 +680,47 @@
     canvas.width = Math.floor(W * DPR);
     canvas.height = Math.floor(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
     bgCache.width = Math.floor(W * DPR);
     bgCache.height = Math.floor(H * DPR);
     bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
     renderStaticBackground();
     layoutTreeSlots();
     if (state.mode === 'tree') rebuildOrnamentsFromSave();
   }
   window.addEventListener('resize', resize);
 
-  // ═══════════════════════════════════════════════════════
-  // 5. ГЛОБАЛЬНОЕ СОСТОЯНИЕ И ЧАСТИЦЫ
-  // ═══════════════════════════════════════════════════════
-  const state = {
-    mode: 'tree', // 'tree' | 'arcade' | 'sniper'
-    time: 0,
-    shakeX: 0,
-    shakeY: 0,
-    shakeMag: 0
-  };
-
+  const state = { mode: 'tree', time: 0, shakeX: 0, shakeY: 0, shakeMag: 0 };
   const particles = [];
   const floatTexts = [];
+
   function spawnParticles(x, y, color, count = 12, speed = 3.5, size = 3) {
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
       const sp = 0.5 + Math.random() * speed;
       particles.push({
-        x, y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 0.8,
-        life: 0.45 + Math.random() * 0.5,
-        maxLife: 1,
-        color,
-        size: size * (0.6 + Math.random() * 0.8),
-        gravity: 0.09
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8,
+        life: 0.45 + Math.random() * 0.5, maxLife: 1, color,
+        size: size * (0.6 + Math.random() * 0.8), gravity: 0.09
       });
     }
   }
   function spawnFloatText(x, y, text, color = '#ffd166') {
     floatTexts.push({ x, y, text, color, life: 0.95, maxLife: 1 });
   }
-  function addScreenShake(mag = 6) {
-    state.shakeMag = Math.max(state.shakeMag, mag);
-  }
+  function addScreenShake(mag = 6) { state.shakeMag = Math.max(state.shakeMag, mag); }
   function spawnFirework(x, y) {
     const palette = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ffd166', '#4cc9f0'];
-    const col1 = palette[Math.floor(Math.random() * palette.length)];
-    const col2 = palette[Math.floor(Math.random() * palette.length)];
-    spawnParticles(x, y, col1, 26, 5.5, 3.5);
-    spawnParticles(x, y, col2, 18, 3.8, 2.5);
+    const c1 = palette[Math.floor(Math.random() * palette.length)];
+    const c2 = palette[Math.floor(Math.random() * palette.length)];
+    spawnParticles(x, y, c1, 26, 5.5, 3.5);
+    spawnParticles(x, y, c2, 18, 3.8, 2.5);
     playTone(660 + Math.random() * 400, 0.2, 'triangle', 0.06);
   }
 
-  // ═══════════════════════════════════════════════════════
-  // 6. ФОНОВЫЙ СЛОЙ (АВРОРА, ГОРЫ, ДЕРЕВНЯ, СНЕГ)
-  // ═══════════════════════════════════════════════════════
   const stars = [];
   for (let i = 0; i < 85; i++) {
-    stars.push({
-      x: Math.random(),
-      y: Math.random() * 0.55,
-      r: 0.6 + Math.random() * 1.7,
-      phase: Math.random() * Math.PI * 2,
-      speed: 1 + Math.random() * 2.5
-    });
+    stars.push({ x: Math.random(), y: Math.random() * 0.55, r: 0.6 + Math.random() * 1.7, phase: Math.random() * Math.PI * 2, speed: 1 + Math.random() * 2.5 });
   }
-
   const snowLayers = [
     { count: 35, speed: 0.4, rMin: 1.0, rMax: 1.8, alpha: 0.45, drift: 0.15 },
     { count: 30, speed: 0.9, rMin: 1.6, rMax: 2.7, alpha: 0.7, drift: 0.25 },
@@ -711,13 +731,7 @@
     snowflakes.length = 0;
     snowLayers.forEach((layer, li) => {
       for (let i = 0; i < layer.count; i++) {
-        snowflakes.push({
-          layer: li,
-          x: Math.random() * 1000,
-          y: Math.random() * 1000,
-          r: layer.rMin + Math.random() * (layer.rMax - layer.rMin),
-          phase: Math.random() * Math.PI * 2
-        });
+        snowflakes.push({ layer: li, x: Math.random() * 1000, y: Math.random() * 1000, r: layer.rMin + Math.random() * (layer.rMax - layer.rMin), phase: Math.random() * Math.PI * 2 });
       }
     });
   }
@@ -726,170 +740,142 @@
   function renderStaticBackground() {
     const c = bgCtx;
     c.clearRect(0, 0, W, H);
-
-    // Градиент неба
     const sky = c.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#040d1a');
-    sky.addColorStop(0.45, '#0a213a');
-    sky.addColorStop(0.78, '#143654');
-    sky.addColorStop(1, '#1e4b6e');
+    if (save.bgMode === 1) {
+      sky.addColorStop(0, '#1a0b2e'); sky.addColorStop(0.45, '#4a1c5c'); sky.addColorStop(0.8, '#9e3d5c'); sky.addColorStop(1, '#d97b6c');
+    } else if (save.bgMode === 2) {
+      sky.addColorStop(0, '#0a1622'); sky.addColorStop(0.5, '#1c3144'); sky.addColorStop(1, '#3b5870');
+    } else {
+      sky.addColorStop(0, '#040d1a'); sky.addColorStop(0.45, '#0a213a'); sky.addColorStop(0.78, '#143654'); sky.addColorStop(1, '#1e4b6e');
+    }
     c.fillStyle = sky;
     c.fillRect(0, 0, W, H);
 
-    // Луна с сиянием
+    // Луна
     const mx = W * 0.82, my = H * 0.14;
     const mg = c.createRadialGradient(mx, my, 8, mx, my, 90);
     mg.addColorStop(0, 'rgba(255,250,220,0.95)');
     mg.addColorStop(0.25, 'rgba(255,240,180,0.45)');
     mg.addColorStop(1, 'rgba(255,240,180,0)');
-    c.fillStyle = mg;
-    c.beginPath();
-    c.arc(mx, my, 90, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = '#fff8dc';
-    c.beginPath();
-    c.arc(mx, my, 24, 0, Math.PI * 2);
-    c.fill();
+    c.fillStyle = mg; c.beginPath(); c.arc(mx, my, 90, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff8dc'; c.beginPath(); c.arc(mx, my, 24, 0, Math.PI * 2); c.fill();
 
-    // Дальние горы (2 слоя)
     function drawMountainLayer(baseY, amp, colorTop, colorBot, seedOffset) {
       const g = c.createLinearGradient(0, baseY - amp, 0, H);
-      g.addColorStop(0, colorTop);
-      g.addColorStop(1, colorBot);
-      c.fillStyle = g;
-      c.beginPath();
-      c.moveTo(0, H);
-      c.lineTo(0, baseY);
+      g.addColorStop(0, colorTop); g.addColorStop(1, colorBot);
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, H); c.lineTo(0, baseY);
       const steps = 7;
       for (let i = 0; i <= steps; i++) {
         const px = (W / steps) * i;
         const py = baseY - Math.sin((i + seedOffset) * 1.9) * amp - (i % 2 === 0 ? amp * 0.55 : 0);
         c.lineTo(px, py);
       }
-      c.lineTo(W, H);
-      c.closePath();
-      c.fill();
+      c.lineTo(W, H); c.closePath(); c.fill();
     }
-    drawMountainLayer(H * 0.64, 85, '#1b3a59', '#0d2238', 0.4);
-    drawMountainLayer(H * 0.73, 58, '#274e73', '#122b44', 1.7);
+    drawMountainLayer(H * 0.64, 85, save.bgMode === 1 ? '#3a1c4a' : '#1b3a59', save.bgMode === 1 ? '#1a0b2e' : '#0d2238', 0.4);
+    drawMountainLayer(H * 0.73, 58, save.bgMode === 1 ? '#5b285e' : '#274e73', save.bgMode === 1 ? '#241136' : '#122b44', 1.7);
 
-    // Деревня на заднем плане (домики с тёплыми окнами)
     const villageY = H * 0.75;
     for (let i = 0; i < 5; i++) {
       const hx = W * (0.12 + i * 0.19) + Math.sin(i * 3.1) * 18;
       const hw = 44 + (i % 2) * 14;
       const hh = 34 + (i % 3) * 8;
-      c.fillStyle = '#162436';
-      c.fillRect(hx, villageY - hh, hw, hh);
-      // Крыша со снегом
-      c.fillStyle = '#e8f4ff';
-      c.beginPath();
-      c.moveTo(hx - 6, villageY - hh);
-      c.lineTo(hx + hw / 2, villageY - hh - 18);
-      c.lineTo(hx + hw + 6, villageY - hh);
-      c.closePath();
-      c.fill();
-      // Окна
+      c.fillStyle = '#162436'; c.fillRect(hx, villageY - hh, hw, hh);
+      c.fillStyle = '#e8f4ff'; c.beginPath();
+      c.moveTo(hx - 6, villageY - hh); c.lineTo(hx + hw / 2, villageY - hh - 18); c.lineTo(hx + hw + 6, villageY - hh); c.closePath(); c.fill();
       c.fillStyle = '#ffd166';
       c.fillRect(hx + hw * 0.25, villageY - hh * 0.68, 8, 10);
       c.fillRect(hx + hw * 0.6, villageY - hh * 0.68, 8, 10);
     }
 
-    // Сугробы на переднем плане
     const snowGrad = c.createLinearGradient(0, H * 0.78, 0, H);
-    snowGrad.addColorStop(0, '#eaf5ff');
-    snowGrad.addColorStop(1, '#b7d3eb');
-    c.fillStyle = snowGrad;
-    c.beginPath();
-    c.moveTo(0, H);
-    c.lineTo(0, H * 0.82);
+    snowGrad.addColorStop(0, '#eaf5ff'); snowGrad.addColorStop(1, '#b7d3eb');
+    c.fillStyle = snowGrad; c.beginPath(); c.moveTo(0, H); c.lineTo(0, H * 0.82);
     c.quadraticCurveTo(W * 0.22, H * 0.77, W * 0.48, H * 0.82);
     c.quadraticCurveTo(W * 0.75, H * 0.87, W, H * 0.80);
-    c.lineTo(W, H);
-    c.closePath();
-    c.fill();
+    c.lineTo(W, H); c.closePath(); c.fill();
   }
 
   function drawDynamicBackground(dt, t) {
     ctx.drawImage(bgCache, 0, 0, W, H);
-
-    // Мерцающие звёзды
     for (const st of stars) {
       const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 * st.speed + st.phase));
       ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2); ctx.fill();
     }
-
-    // Северное сияние (плавные ленты)
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    for (let band = 0; band < 3; band++) {
-      ctx.beginPath();
-      const yBase = H * (0.16 + band * 0.055);
-      ctx.moveTo(0, yBase);
-      for (let x = 0; x <= W; x += 24) {
-        const y = yBase + Math.sin(x * 0.008 + t * 0.0008 + band * 2.1) * 24
-                        + Math.cos(x * 0.015 - t * 0.0006) * 12;
-        ctx.lineTo(x, y);
+    // Аврора (в ночном режиме)
+    if (save.bgMode === 0 || save.bgMode === 2) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      for (let band = 0; band < 3; band++) {
+        ctx.beginPath();
+        const yBase = H * (0.16 + band * 0.055);
+        ctx.moveTo(0, yBase);
+        for (let x = 0; x <= W; x += 24) {
+          const y = yBase + Math.sin(x * 0.008 + t * 0.0008 + band * 2.1) * 24 + Math.cos(x * 0.015 - t * 0.0006) * 12;
+          ctx.lineTo(x, y);
+        }
+        const grad = ctx.createLinearGradient(0, yBase - 30, 0, yBase + 110);
+        const cols = [
+          ['rgba(76,201,240,0.16)', 'rgba(46,196,182,0)'],
+          ['rgba(114,9,183,0.12)', 'rgba(76,201,240,0)'],
+          ['rgba(82,183,136,0.12)', 'rgba(114,9,183,0)']
+        ];
+        grad.addColorStop(0, cols[band][0]); grad.addColorStop(1, cols[band][1]);
+        ctx.strokeStyle = grad; ctx.lineWidth = 42; ctx.lineCap = 'round'; ctx.stroke();
       }
-      const colors = [
-        ['rgba(76,201,240,0.16)', 'rgba(46,196,182,0)'],
-        ['rgba(114,9,183,0.12)', 'rgba(76,201,240,0)'],
-        ['rgba(82,183,136,0.12)', 'rgba(114,9,183,0)']
-      ];
-      const grad = ctx.createLinearGradient(0, yBase - 30, 0, yBase + 110);
-      grad.addColorStop(0, colors[band][0]);
-      grad.addColorStop(1, colors[band][1]);
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 42;
-      ctx.lineCap = 'round';
-      ctx.stroke();
+      ctx.restore();
     }
-    ctx.restore();
-
-    // Слои падающего снега
+    // Снег
+    const wind = save.bgMode === 2 ? 2.2 : 1;
     for (const fl of snowflakes) {
       const layer = snowLayers[fl.layer];
-      fl.y += layer.speed * (dt * 60) * 0.45;
-      fl.x += Math.sin(t * 0.001 + fl.phase) * layer.drift * (dt * 60) * 0.4;
+      fl.y += layer.speed * (dt * 60) * 0.45 * wind;
+      fl.x += Math.sin(t * 0.001 + fl.phase) * layer.drift * (dt * 60) * 0.4 + (save.bgMode === 2 ? 1.2 : 0);
       if (fl.y > H + 10) { fl.y = -10; fl.x = Math.random() * W; }
       if (fl.x > W + 10) fl.x = -10;
       if (fl.x < -10) fl.x = W + 10;
-
       ctx.fillStyle = `rgba(255,255,255,${layer.alpha})`;
-      ctx.beginPath();
-      ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2); ctx.fill();
     }
   }
 
   // ═══════════════════════════════════════════════════════
-  // 7. РЕЖИМ 1: МАСТЕРСКАЯ ЁЛКИ
+  // 6. МАСТЕРСКАЯ ЁЛКИ
   // ═══════════════════════════════════════════════════════
   const THEMES = [
-    { id: 'classic', name: 'Изумрудная классика', price: 0, colors: ['#0f522c', '#1f8248', '#2da55e', '#146135'] },
-    { id: 'gold', name: 'Королевское золото', price: 120, colors: ['#5a3e12', '#9c6f1e', '#d4a024', '#7a5515'] },
-    { id: 'frost', name: 'Ледяная лазурь', price: 180, colors: ['#143e5c', '#236b94', '#3998c9', '#1b5175'] },
-    { id: 'aurora', name: 'Неон-Аврора', price: 260, colors: ['#2e1052', '#5e1f94', '#9b3cd4', '#441578'] }
+    { id: 'classic', name: 'Изумрудная', price: 0, colors: ['#0f522c', '#1f8248', '#2da55e', '#146135'] },
+    { id: 'gold', name: 'Золото', price: 120, colors: ['#5a3e12', '#9c6f1e', '#d4a024', '#7a5515'] },
+    { id: 'frost', name: 'Лазурь', price: 180, colors: ['#143e5c', '#236b94', '#3998c9', '#1b5175'] },
+    { id: 'aurora', name: 'Неон', price: 260, colors: ['#2e1052', '#5e1f94', '#9b3cd4', '#441578'] }
   ];
-
   const LIGHT_MODES = [
     { id: 0, name: 'Плавная' },
     { id: 1, name: 'Бегущая', price: 80 },
     { id: 2, name: 'Радуга', price: 140 },
     { id: 3, name: 'Диско', price: 200 }
   ];
+  const SANTA_SKINS = [
+    { id: 'santa', emoji: '🎅', name: 'Дед Мороз', price: 0 },
+    { id: 'penguin', emoji: '🐧', name: 'Пингвин', price: 90 },
+    { id: 'snowman', emoji: '⛄', name: 'Снеговик', price: 130 },
+    { id: 'robot', emoji: '🤖', name: 'Робо-Санта', price: 200 }
+  ];
+  const SNOW_SKINS = [
+    { id: 'white', emoji: '⚪', name: 'Снежок', price: 0, color: '#ffffff' },
+    { id: 'ice', emoji: '💠', name: 'Ледяной', price: 70, color: '#4cc9f0' },
+    { id: 'gold', emoji: '✨', name: 'Золотой', price: 140, color: '#ffd166' },
+    { id: 'fire', emoji: '🔥', name: 'Огненный', price: 190, color: '#ff7b00' }
+  ];
 
   const ORNAMENT_TYPES = {
-    ball_red: { emoji: '🔴', color: '#ff4d6d', kind: 'ball', baseColor: '#e63946' },
-    ball_gold: { emoji: '🟡', color: '#ffd166', kind: 'ball', baseColor: '#ffca3a' },
-    ball_blue: { emoji: '🔵', color: '#4cc9f0', kind: 'ball', baseColor: '#3a86ff' },
-    bell: { emoji: '🔔', color: '#ffd166', kind: 'bell' },
-    star: { emoji: '⭐', color: '#ffe066', kind: 'star' },
-    candy: { emoji: '🍬', color: '#ff8fa3', kind: 'candy' },
-    gift: { emoji: '🎁', color: '#ff595e', kind: 'gift' }
+    ball_red: { color: '#ff4d6d', baseColor: '#e63946' },
+    ball_gold: { color: '#ffd166', baseColor: '#ffca3a' },
+    ball_blue: { color: '#4cc9f0', baseColor: '#3a86ff' },
+    bell: { color: '#ffd166' },
+    star: { color: '#ffe066' },
+    candy: { color: '#ff8fa3' },
+    gift: { color: '#ff595e' }
   };
 
   let selectedOrnament = 'ball_red';
@@ -901,13 +887,10 @@
   let treeFinished = false;
 
   function layoutTreeSlots() {
-    const cx = W / 2;
-    const topY = H * 0.17;
-    const bottomY = H * 0.77;
+    const cx = W / 2, topY = H * 0.17, bottomY = H * 0.77;
     const height = bottomY - topY;
     const width = Math.min(W * 0.76, 330);
     treeGeom = { cx, topY, bottomY, height, width };
-
     treeSlots = [];
     const levels = 6;
     for (let lvl = 0; lvl < levels; lvl++) {
@@ -918,11 +901,7 @@
       for (let i = 0; i < count; i++) {
         if (treeSlots.length >= TREE_MAX_ORNAMENTS) break;
         const spread = count === 1 ? 0 : (i / (count - 1) - 0.5) * 2;
-        treeSlots.push({
-          x: cx + spread * halfW * 0.82,
-          y: y + (i % 2 === 0 ? -4 : 4),
-          occupied: false
-        });
+        treeSlots.push({ x: cx + spread * halfW * 0.82, y: y + (i % 2 === 0 ? -4 : 4), occupied: false });
       }
     }
   }
@@ -931,18 +910,14 @@
     treeOrnaments = [];
     treeSlots.forEach(s => s.occupied = false);
     treeFinished = false;
-
     if (Array.isArray(save.ornaments) && save.ornaments.length > 0) {
-      save.ornaments.forEach((o, i) => {
+      save.ornaments.forEach(o => {
         const slot = treeSlots[o.slot % treeSlots.length];
         if (slot) {
           slot.occupied = true;
           treeOrnaments.push({
-            slotIndex: o.slot % treeSlots.length,
-            slot,
-            type: o.type,
-            angle: (Math.random() - 0.5) * 0.12,
-            vel: 0
+            slotIndex: o.slot % treeSlots.length, slot, type: o.type,
+            angle: (Math.random() - 0.5) * 0.12, vel: 0
           });
         }
       });
@@ -952,10 +927,7 @@
   }
 
   function saveTreeOrnaments() {
-    save.ornaments = treeOrnaments.map(o => ({
-      slot: o.slotIndex,
-      type: o.type
-    }));
+    save.ornaments = treeOrnaments.map(o => ({ slot: o.slotIndex, type: o.type }));
     persist();
   }
 
@@ -970,26 +942,18 @@
   }
 
   function placeOrnamentOnTree(px, py) {
-    if (treeFinished) {
-      spawnFirework(px, py);
-      return;
-    }
-    // Ищем ближайший свободный слот в радиусе или внутри ёлки
-    let best = null;
-    let bestDist = 80;
+    if (treeFinished) { spawnFirework(px, py); return; }
+    let best = null, bestDist = 80;
     treeSlots.forEach((slot, idx) => {
       if (slot.occupied) return;
       const d = Math.hypot(slot.x - px, slot.y - py);
       if (d < bestDist) { bestDist = d; best = { slot, idx }; }
     });
-
     if (!best) {
-      // Проверяем попадание в силуэт ёлки
       const t = (py - treeGeom.topY) / treeGeom.height;
       if (t < 0 || t > 1.05) return;
       const halfW = treeGeom.width * (0.12 + t * 0.44);
       if (Math.abs(px - treeGeom.cx) > halfW) return;
-
       let fallbackDist = 9999;
       treeSlots.forEach((slot, idx) => {
         if (slot.occupied) return;
@@ -1000,96 +964,94 @@
     if (!best) return;
 
     best.slot.occupied = true;
-    const orn = {
-      slotIndex: best.idx,
-      slot: best.slot,
-      type: selectedOrnament,
-      angle: (px - best.slot.x) * 0.008,
-      vel: (Math.random() - 0.5) * 0.08
-    };
-    treeOrnaments.push(orn);
+    treeOrnaments.push({
+      slotIndex: best.idx, slot: best.slot, type: selectedOrnament,
+      angle: (px - best.slot.x) * 0.008, vel: (Math.random() - 0.5) * 0.08
+    });
     saveTreeOrnaments();
 
     const info = ORNAMENT_TYPES[selectedOrnament] || ORNAMENT_TYPES.ball_red;
     spawnParticles(best.slot.x, best.slot.y, info.color, 12, 2.8, 2.5);
     spawnFloatText(best.slot.x, best.slot.y - 16, '+2 ❄️', '#90e0ef');
     addSnow(2);
+    addXP(5);
+    save.stats.totalOrnamentsPlaced++;
+    save.quests.ornaments++;
+    persist();
     sfxPlace();
     haptic('light');
 
     if (treeOrnaments.length >= TREE_MAX_ORNAMENTS) {
       treeFinished = true;
-      save.stats.treesDone = (save.stats.treesDone || 0) + 1;
+      save.stats.treesDone++;
       unlockAchievement('tree_master');
       addSnow(50);
+      addXP(40);
       sfxWin();
       haptic('success');
       for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-          spawnFirework(
-            W * (0.15 + Math.random() * 0.7),
-            H * (0.16 + Math.random() * 0.32)
-          );
-        }, i * 130);
+        setTimeout(() => spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.16 + Math.random() * 0.32)), i * 130);
       }
-      showResultModal(
-        '🎉 Ёлка наряжена!',
-        'Ты повесил все 20 украшений! Салют в твою честь и +50 ❄️ снежинок!',
-        () => { resetTree(); }
-      );
+      pushGlobalTop();
+      showResultModal('🎉 Ёлка наряжена!', 'Все 20 украшений на месте! +50 ❄️ и +40 XP!', () => resetTree());
     }
     updateHUD();
   }
 
   function shakeTree() {
     treeShakeAmp = 16;
-    save.stats.shakes = (save.stats.shakes || 0) + 1;
+    save.stats.shakes++;
     haptic('medium');
     sfxClick();
     for (let i = 0; i < 18; i++) {
-      spawnParticles(
-        treeGeom.cx + (Math.random() - 0.5) * treeGeom.width,
-        treeGeom.topY + Math.random() * treeGeom.height * 0.8,
-        '#ffffff', 2, 3, 2.2
-      );
+      spawnParticles(treeGeom.cx + (Math.random() - 0.5) * treeGeom.width, treeGeom.topY + Math.random() * treeGeom.height * 0.8, '#ffffff', 2, 3, 2.2);
     }
     const bonus = Math.floor(Math.random() * 4) + 2;
     addSnow(bonus);
+    addXP(3);
     spawnFloatText(treeGeom.cx, treeGeom.topY + 30, `+${bonus} ❄️`, '#90e0ef');
+    persist();
+    updateHUD();
+  }
+
+  function launchFirework() {
+    if (save.snow < 10) { tgAlert('Нужно 10 ❄️ для салюта!'); return; }
+    save.snow -= 10;
+    save.stats.fireworks++;
+    persist();
+    sfxWin();
+    haptic('success');
+    for (let i = 0; i < 5; i++) {
+      setTimeout(() => spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.4)), i * 140);
+    }
+    updateHUD();
   }
 
   function drawTreeMode(t, dt) {
     const theme = THEMES.find(th => th.id === save.theme) || THEMES[0];
-    const { cx, topY, bottomY, height, width } = treeGeom;
+    const { cx, topY, height, width } = treeGeom;
 
-    if (treeShakeAmp > 0.1) treeShakeAmp *= 0.92;
-    else treeShakeAmp = 0;
+    if (treeShakeAmp > 0.1) treeShakeAmp *= 0.92; else treeShakeAmp = 0;
     const swayX = Math.sin(t * 0.012) * 3 + Math.sin(t * 0.04) * treeShakeAmp;
 
     ctx.save();
     ctx.translate(cx + swayX, 0);
-
-    // Подарки под ёлкой
-    drawGiftsUnderTree(topY + height + 10);
+    drawGiftsUnderTree(topY + height + 10, width);
 
     // Ствол
     ctx.fillStyle = '#5c3d2e';
     ctx.fillRect(-16, topY + height - 12, 32, height * 0.16 + 12);
 
-    // Ярусы ёлки
+    // Ярусы
     const tiers = 6;
     for (let i = 0; i < tiers; i++) {
-      const t0 = i / tiers;
-      const t1 = (i + 1.3) / tiers;
-      const yTop = topY + height * t0;
-      const yBot = topY + height * Math.min(1, t1);
+      const t0 = i / tiers, t1 = (i + 1.3) / tiers;
+      const yTop = topY + height * t0, yBot = topY + height * Math.min(1, t1);
       const halfW = width * (0.14 + t0 * 0.42);
-
       const grad = ctx.createLinearGradient(-halfW, yTop, halfW, yBot);
       grad.addColorStop(0, theme.colors[0]);
       grad.addColorStop(0.45, theme.colors[2]);
       grad.addColorStop(1, theme.colors[1]);
-
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.moveTo(0, yTop);
@@ -1098,87 +1060,45 @@
       ctx.quadraticCurveTo(-halfW * 0.4, yBot + 9, -halfW, yBot);
       ctx.closePath();
       ctx.fill();
-
-      // Снежные шапки на краях ветвей
       ctx.strokeStyle = 'rgba(255,255,255,0.78)';
       ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(0, yTop);
-      ctx.lineTo(halfW, yBot);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(0, yTop);
-      ctx.lineTo(-halfW, yBot);
-      ctx.stroke();
-
-      // Снежный блик на ветке
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.beginPath();
-      ctx.ellipse(-halfW * 0.35, yBot - 4, halfW * 0.28, 4, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(halfW, yBot); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(-halfW, yBot); ctx.stroke();
     }
 
-    // Гирлянда-огоньки
     drawTreeLights(t, height, width);
 
-    // Звезда на макушке
+    // Звезда
     const pulse = 1 + Math.sin(t * 0.004) * 0.08;
     ctx.save();
     ctx.translate(0, topY + 4);
     ctx.scale(pulse, pulse);
-    ctx.shadowColor = '#ffd166';
-    ctx.shadowBlur = 26;
-    ctx.font = '38px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 26;
+    ctx.font = '38px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('⭐', 0, 0);
-    // Лучи звезды
-    ctx.strokeStyle = 'rgba(255,230,150,0.35)';
-    ctx.lineWidth = 2;
-    for (let r = 0; r < 8; r++) {
-      const ang = (r * Math.PI) / 4 + t * 0.0008;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(ang) * 18, Math.sin(ang) * 18);
-      ctx.lineTo(Math.cos(ang) * 38, Math.sin(ang) * 38);
-      ctx.stroke();
-    }
     ctx.restore();
 
-    // Игрушки с физикой маятника
+    // Игрушки с физикой
     for (const o of treeOrnaments) {
-      const targetX = o.slot.x - cx;
-      const targetY = o.slot.y;
-
-      // Обновляем угол маятника
+      const targetX = o.slot.x - cx, targetY = o.slot.y;
       const force = -0.025 * Math.sin(o.angle) - treeShakeAmp * 0.002 * Math.cos(o.angle);
-      o.vel += force;
-      o.vel *= 0.97;
+      o.vel = (o.vel + force) * 0.97;
       o.angle += o.vel;
-
-      const hangY = targetY + 12;
       const drawX = targetX + Math.sin(o.angle) * 12;
-      const drawY = hangY + Math.cos(o.angle) * 4;
-
-      // Ниточка
+      const drawY = targetY + 12 + Math.cos(o.angle) * 4;
       ctx.strokeStyle = 'rgba(255,255,255,0.45)';
       ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(targetX, targetY - 6);
-      ctx.lineTo(drawX, drawY - 10);
-      ctx.stroke();
-
+      ctx.beginPath(); ctx.moveTo(targetX, targetY - 6); ctx.lineTo(drawX, drawY - 10); ctx.stroke();
       ctx.save();
       ctx.translate(drawX, drawY);
       ctx.rotate(o.angle * 0.8);
       drawVectorOrnament(o.type, 0, 0, 12);
       ctx.restore();
     }
-
     ctx.restore();
   }
 
-    function drawGiftsUnderTree(baseY) {
-    const w = treeGeom.width;
+  function drawGiftsUnderTree(baseY, w) {
     const gifts = [
       { x: -w * 0.28, y: baseY - 6, w: 36, h: 28, c1: '#e63946', c2: '#ffd166' },
       { x: w * 0.22, y: baseY - 2, w: 42, h: 32, c1: '#2a9d8f', c2: '#ff595e' },
@@ -1194,8 +1114,7 @@
   }
 
   function drawTreeLights(t, height, width) {
-    const count = 18;
-    const mode = save.lightMode;
+    const count = 18, mode = save.lightMode;
     for (let i = 0; i < count; i++) {
       const frac = (i + 0.5) / count;
       const y = treeGeom.topY + height * (0.14 + frac * 0.76);
@@ -1203,9 +1122,7 @@
       const side = i % 2 === 0 ? -1 : 1;
       const x = side * halfW * 0.78 * Math.cos(frac * Math.PI * 2.5);
       const yPos = y + Math.sin(i * 1.3) * 10;
-
-      let color;
-      let alpha = 0.9;
+      let color, alpha = 0.9;
       if (mode === 0) {
         color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'][i % 4];
         alpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.004 + i));
@@ -1214,148 +1131,80 @@
         color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'][i % 4];
         alpha = i === active ? 1 : 0.2;
       } else if (mode === 2) {
-        const hue = (i * 22 + t * 0.06) % 360;
-        color = `hsl(${hue}, 95%, 62%)`;
-        alpha = 0.95;
+        color = `hsl(${(i * 22 + t * 0.06) % 360}, 95%, 62%)`;
       } else {
         color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#b5179e'][Math.floor(t * 0.012 + i) % 4];
         alpha = 0.55 + 0.45 * Math.sin(t * 0.02 + i * 2);
       }
-
       ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(x, yPos, 4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.globalAlpha = alpha; ctx.shadowColor = color; ctx.shadowBlur = 12;
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, yPos, 4, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
   }
 
   function drawVectorOrnament(type, x, y, r) {
-    ctx.save();
-    ctx.translate(x, y);
-    switch (type) {
-      case 'ball_red':
-      case 'ball_gold':
-      case 'ball_blue': {
-        const c = ORNAMENT_TYPES[type].baseColor;
-        const g = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r);
-        g.addColorStop(0, '#ffffff');
-        g.addColorStop(0.25, c);
-        g.addColorStop(1, '#22091a');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#ffd166';
-        ctx.fillRect(-3, -r - 3, 6, 4);
-        break;
+    ctx.save(); ctx.translate(x, y);
+    if (type === 'ball_red' || type === 'ball_gold' || type === 'ball_blue') {
+      const c = ORNAMENT_TYPES[type].baseColor;
+      const g = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r);
+      g.addColorStop(0, '#fff'); g.addColorStop(0.25, c); g.addColorStop(1, '#22091a');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffd166'; ctx.fillRect(-3, -r - 3, 6, 4);
+    } else if (type === 'bell') {
+      ctx.fillStyle = '#ffd166'; ctx.beginPath();
+      ctx.moveTo(-r * 0.7, r * 0.5); ctx.quadraticCurveTo(-r * 0.65, -r * 0.8, 0, -r * 0.9);
+      ctx.quadraticCurveTo(r * 0.65, -r * 0.8, r * 0.7, r * 0.5); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.arc(0, r * 0.65, r * 0.28, 0, Math.PI * 2); ctx.fill();
+    } else if (type === 'star') {
+      ctx.fillStyle = '#ffe066'; ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 10;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const ang = (i * Math.PI) / 5 - Math.PI / 2, rad = i % 2 === 0 ? r : r * 0.45;
+        ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
       }
-      case 'bell': {
-        ctx.fillStyle = '#ffd166';
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.7, r * 0.5);
-        ctx.quadraticCurveTo(-r * 0.65, -r * 0.8, 0, -r * 0.9);
-        ctx.quadraticCurveTo(r * 0.65, -r * 0.8, r * 0.7, r * 0.5);
-        ctx.closePath();
-        ctx.fill();
-        ctx.fillStyle = '#e63946';
-        ctx.beginPath();
-        ctx.arc(0, r * 0.65, r * 0.28, 0, Math.PI * 2);
-        ctx.fill();
-        break;
-      }
-      case 'star': {
-        ctx.fillStyle = '#ffe066';
-        ctx.shadowColor = '#ffd166';
-        ctx.shadowBlur = 10;
-        ctx.beginPath();
-        for (let i = 0; i < 10; i++) {
-          const ang = (i * Math.PI) / 5 - Math.PI / 2;
-          const rad = i % 2 === 0 ? r : r * 0.45;
-          ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-        }
-        ctx.closePath();
-        ctx.fill();
-        break;
-      }
-      case 'candy': {
-        ctx.fillStyle = '#ff8fa3';
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.45, 0.3, 3.5);
-        ctx.stroke();
-        break;
-      }
-      case 'gift': {
-        ctx.fillStyle = '#e63946';
-        ctx.fillRect(-r * 0.8, -r * 0.5, r * 1.6, r * 1.2);
-        ctx.fillStyle = '#ffd166';
-        ctx.fillRect(-r * 0.2, -r * 0.5, r * 0.4, r * 1.2);
-        ctx.fillRect(-r * 0.8, -r * 0.08, r * 1.6, r * 0.3);
-        break;
-      }
-      default: {
-        ctx.fillStyle = '#ff4d6d';
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.closePath(); ctx.fill();
+    } else if (type === 'candy') {
+      ctx.fillStyle = '#ff8fa3'; ctx.beginPath(); ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(0, 0, r * 0.45, 0.3, 3.5); ctx.stroke();
+    } else if (type === 'gift') {
+      ctx.fillStyle = '#e63946'; ctx.fillRect(-r * 0.8, -r * 0.5, r * 1.6, r * 1.2);
+      ctx.fillStyle = '#ffd166'; ctx.fillRect(-r * 0.2, -r * 0.5, r * 0.4, r * 1.2); ctx.fillRect(-r * 0.8, -r * 0.08, r * 1.6, r * 0.3);
+    } else {
+      ctx.fillStyle = '#ff4d6d'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
 
   // ═══════════════════════════════════════════════════════
-  // 8. РЕЖИМ 2: АРКАДА «САНИ ДЕДА МОРОЗА»
+  // 7. АРКАДА
   // ═══════════════════════════════════════════════════════
   const arcade = {
-    active: false,
-    score: 0,
-    lives: 3,
-    timeLeft: 50,
-    combo: 0,
-    playerX: 0,
-    targetX: 0,
-    playerTilt: 0,
-    spawnTimer: 0,
-    items: [],
-    trail: [],
-    powerups: { magnet: 0, shield: 0, double: 0, slow: 0 }
+    active: false, score: 0, lives: 3, timeLeft: 50, combo: 0,
+    playerX: 0, targetX: 0, playerTilt: 0, spawnTimer: 0,
+    items: [], trail: [], powerups: { magnet: 0, shield: 0, double: 0, slow: 0 }
   };
 
   function startArcade() {
-    arcade.active = true;
-    arcade.score = 0;
-    arcade.lives = 3;
-    arcade.timeLeft = 50;
-    arcade.combo = 0;
-    arcade.playerX = W / 2;
-    arcade.targetX = W / 2;
-    arcade.playerTilt = 0;
-    arcade.spawnTimer = 0;
-    arcade.items = [];
-    arcade.trail = [];
+    arcade.active = true; arcade.score = 0; arcade.lives = 3; arcade.timeLeft = 50;
+    arcade.combo = 0; arcade.playerX = W / 2; arcade.targetX = W / 2;
+    arcade.playerTilt = 0; arcade.spawnTimer = 0; arcade.items = []; arcade.trail = [];
     arcade.powerups = { magnet: 0, shield: 0, double: 0, slow: 0 };
-    save.stats.arcadeGames = (save.stats.arcadeGames || 0) + 1;
+    save.stats.arcadeGames++;
+    persist();
     updateHUD();
   }
 
   function endArcade() {
     arcade.active = false;
     const isRecord = arcade.score > save.bestArcade;
-    if (isRecord) save.bestArcade = arcade.score;
+    if (isRecord) { save.bestArcade = arcade.score; unlockAchievement('arcade_150'); }
     addSnow(Math.max(0, Math.floor(arcade.score / 2)));
+    addXP(Math.max(5, Math.floor(arcade.score / 3)));
     persist();
+    pushGlobalTop();
     haptic(arcade.score >= 100 ? 'success' : 'error');
     sfxWin();
-
     showResultModal(
       arcade.lives <= 0 ? '💥 Сани разбились!' : '⏰ Время вышло!',
       `Счёт: ${arcade.score} 🏆\nРекорд: ${save.bestArcade} 🏆\nВ копилку: +${Math.floor(arcade.score / 2)} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
@@ -1366,12 +1215,7 @@
 
   function spawnArcadeItem() {
     const r = Math.random();
-    let type = 'gift';
-    let points = 10;
-    let color = '#ff595e';
-    let emoji = '🎁';
-    let radius = 20;
-
+    let type = 'gift', points = 10, color = '#ff595e', emoji = '🎁';
     if (r > 0.90) { type = 'bomb'; points = -1; color = '#ff4d6d'; emoji = '💣'; }
     else if (r > 0.80) { type = 'grinch'; points = -1; color = '#52b788'; emoji = '👹'; }
     else if (r > 0.72) { type = 'magnet'; points = 5; color = '#4cc9f0'; emoji = '🧲'; }
@@ -1384,124 +1228,81 @@
       const gifts = ['🎁', '🧸', '🍬', '🔔'];
       emoji = gifts[Math.floor(Math.random() * gifts.length)];
     }
-
     arcade.items.push({
-      x: 34 + Math.random() * Math.max(40, W - 68),
-      y: -36,
+      x: 34 + Math.random() * Math.max(40, W - 68), y: -36,
       vy: 125 + Math.random() * 115 + (50 - arcade.timeLeft) * 2.1,
-      emoji,
-      type,
-      points,
-      color,
-      radius,
-      phase: Math.random() * Math.PI * 2
+      emoji, type, points, color, radius: 20, phase: Math.random() * Math.PI * 2
     });
   }
 
   function drawArcadeMode(t, dt) {
     if (!arcade.active) return;
-
     const slowFactor = arcade.powerups.slow > 0 ? 0.55 : 1;
     const gdt = dt * slowFactor;
 
     arcade.timeLeft -= dt;
-    if (arcade.timeLeft <= 0) {
-      arcade.timeLeft = 0;
-      endArcade();
-      return;
-    }
-    for (const k in arcade.powerups) {
-      if (arcade.powerups[k] > 0) arcade.powerups[k] = Math.max(0, arcade.powerups[k] - dt);
-    }
+    if (arcade.timeLeft <= 0) { arcade.timeLeft = 0; endArcade(); return; }
+    for (const k in arcade.powerups) if (arcade.powerups[k] > 0) arcade.powerups[k] = Math.max(0, arcade.powerups[k] - dt);
 
-    // Движение игрока
     const prevX = arcade.playerX;
     arcade.playerX += (arcade.targetX - arcade.playerX) * Math.min(1, dt * 15);
     arcade.playerX = Math.max(36, Math.min(W - 36, arcade.playerX));
     arcade.playerTilt = Math.max(-0.35, Math.min(0.35, (arcade.playerX - prevX) * 0.04));
-
     const py = H * 0.85;
 
-    // Шлейф саней
     arcade.trail.push({ x: arcade.playerX, y: py + 12, life: 0.35 });
     for (let i = arcade.trail.length - 1; i >= 0; i--) {
       arcade.trail[i].life -= dt;
       if (arcade.trail[i].life <= 0) arcade.trail.splice(i, 1);
     }
 
-    // Спавн предметов
     arcade.spawnTimer -= gdt;
     if (arcade.spawnTimer <= 0) {
       spawnArcadeItem();
       arcade.spawnTimer = Math.max(0.26, 0.68 - (50 - arcade.timeLeft) * 0.009);
     }
 
-    // Щит вокруг Деда Мороза
     if (arcade.powerups.shield > 0) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(128,237,153,0.8)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(arcade.playerX, py, 42 + Math.sin(t * 0.01) * 3, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = 'rgba(128,237,153,0.8)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(arcade.playerX, py, 42 + Math.sin(t * 0.01) * 3, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
-
-    // Магнит
     if (arcade.powerups.magnet > 0) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(76,201,240,0.35)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(arcade.playerX, py, 115, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = 'rgba(76,201,240,0.35)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(arcade.playerX, py, 115, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
 
-    // Предметы
     for (let i = arcade.items.length - 1; i >= 0; i--) {
       const it = arcade.items[i];
       it.y += it.vy * gdt;
       it.x += Math.sin(t * 0.003 + it.phase) * 28 * gdt;
-
-      // Притяжение магнитом
       if (arcade.powerups.magnet > 0 && it.type !== 'bomb' && it.type !== 'grinch') {
         it.x += (arcade.playerX - it.x) * Math.min(1, dt * 2.8);
         it.y += (py - it.y) * Math.min(1, dt * 0.9);
       }
-
       ctx.save();
       ctx.translate(it.x, it.y);
-      ctx.shadowColor = it.color;
-      ctx.shadowBlur = 12;
-      ctx.font = '30px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.shadowColor = it.color; ctx.shadowBlur = 12;
+      ctx.font = '30px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(it.emoji, 0, 0);
       ctx.restore();
 
-      // Столкновение
       if (Math.hypot(it.x - arcade.playerX, it.y - py) < 44) {
         if (it.type === 'bomb' || it.type === 'grinch') {
           if (arcade.powerups.shield > 0) {
             arcade.powerups.shield = 0;
             spawnParticles(it.x, it.y, '#80ed99', 18, 4, 3);
             spawnFloatText(it.x, it.y, '🛡️ Щит спас!', '#80ed99');
-            sfxExplode();
-            haptic('warning');
+            sfxExplode(); haptic('warning');
           } else {
-            arcade.lives--;
-            arcade.combo = 0;
-            addScreenShake(10);
+            arcade.lives--; arcade.combo = 0; addScreenShake(10);
             spawnParticles(it.x, it.y, '#ff4d6d', 24, 5, 3.5);
             spawnFloatText(it.x, it.y, '-1 ❤️', '#ff4d6d');
-            sfxExplode();
-            haptic('error');
-            if (arcade.lives <= 0) {
-              arcade.items.splice(i, 1);
-              endArcade();
-              return;
-            }
+            sfxExplode(); haptic('error');
+            if (arcade.lives <= 0) { arcade.items.splice(i, 1); endArcade(); return; }
           }
           arcade.items.splice(i, 1);
         } else {
@@ -1509,101 +1310,83 @@
           if (it.type === 'shield') arcade.powerups.shield = 10;
           if (it.type === 'double') arcade.powerups.double = 8;
           if (it.type === 'slow') arcade.powerups.slow = 6;
-
           const mult = (1 + Math.min(arcade.combo, 6) * 0.5) * (arcade.powerups.double > 0 ? 2 : 1);
           const gain = Math.round(it.points * mult);
-          arcade.score += gain;
-          arcade.combo++;
+          arcade.score += gain; arcade.combo++;
+          if (it.type === 'gift') {
+            save.stats.totalGiftsCaught++;
+            save.quests.gifts++;
+            persist();
+          }
           spawnParticles(it.x, it.y, it.color, 14, 3.5, 2.8);
           spawnFloatText(it.x, it.y, `+${gain}`, it.color);
-          sfxCatch(arcade.combo);
-          haptic('light');
+          sfxCatch(arcade.combo); haptic('light');
           arcade.items.splice(i, 1);
         }
         updateHUD();
         continue;
       }
-
       if (it.y > H + 45) {
         arcade.items.splice(i, 1);
         if (it.type === 'gift' || it.type === 'star') arcade.combo = 0;
       }
     }
 
-    // Шлейф
     for (const tr of arcade.trail) {
       ctx.fillStyle = `rgba(255,209,102,${(tr.life / 0.35 * 0.45).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(tr.x, tr.y, 8 * (tr.life / 0.35), 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(tr.x, tr.y, 8 * (tr.life / 0.35), 0, Math.PI * 2); ctx.fill();
     }
 
-    // Сани / Дед Мороз
+    const skin = SANTA_SKINS.find(s => s.id === save.santaSkin) || SANTA_SKINS[0];
     ctx.save();
     ctx.translate(arcade.playerX, py);
     ctx.rotate(arcade.playerTilt);
-    ctx.shadowColor = '#ffd166';
-    ctx.shadowBlur = 20;
-    ctx.font = '48px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('🎅', 0, 0);
+    ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 20;
+    ctx.font = '48px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(skin.emoji, 0, 0);
     ctx.restore();
 
-    // Комбо на экране
     if (arcade.combo > 1) {
-      ctx.fillStyle = '#ffd166';
-      ctx.font = 'bold 18px sans-serif';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(`🔥 Комбо x${arcade.combo}`, W / 2, H * 0.14);
     }
-    // Активные усилители
     const activePwr = [];
     if (arcade.powerups.magnet > 0) activePwr.push(`🧲 ${Math.ceil(arcade.powerups.magnet)}с`);
     if (arcade.powerups.shield > 0) activePwr.push(`🛡️ ${Math.ceil(arcade.powerups.shield)}с`);
     if (arcade.powerups.double > 0) activePwr.push(`✨x2 ${Math.ceil(arcade.powerups.double)}с`);
     if (arcade.powerups.slow > 0) activePwr.push(`⏳ ${Math.ceil(arcade.powerups.slow)}с`);
     if (activePwr.length > 0) {
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.font = 'bold 13px sans-serif';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(activePwr.join('  ·  '), W / 2, H * 0.18);
     }
   }
 
   // ═══════════════════════════════════════════════════════
-  // 9. РЕЖИМ 3: СНЕЖНЫЙ ТИР
+  // 8. СНЕЖНЫЙ ТИР
   // ═══════════════════════════════════════════════════════
   const sniper = {
-    active: false,
-    score: 0,
-    timeLeft: 35,
-    combo: 0,
-    targets: [],
-    snowballs: [],
-    spawnTimer: 0,
+    active: false, score: 0, timeLeft: 35, combo: 0,
+    targets: [], snowballs: [], spawnTimer: 0,
     crosshair: { x: 0, y: 0, visible: false }
   };
 
   function startSniper() {
-    sniper.active = true;
-    sniper.score = 0;
-    sniper.timeLeft = 35;
-    sniper.combo = 0;
-    sniper.targets = [];
-    sniper.snowballs = [];
-    sniper.spawnTimer = 0;
+    sniper.active = true; sniper.score = 0; sniper.timeLeft = 35; sniper.combo = 0;
+    sniper.targets = []; sniper.snowballs = []; sniper.spawnTimer = 0;
     sniper.crosshair = { x: W / 2, y: H * 0.45, visible: false };
-    save.stats.sniperGames = (save.stats.sniperGames || 0) + 1;
+    save.stats.sniperGames++;
+    persist();
     updateHUD();
   }
 
   function endSniper() {
     sniper.active = false;
     const isRecord = sniper.score > save.bestSniper;
-    if (isRecord) save.bestSniper = sniper.score;
+    if (isRecord) { save.bestSniper = sniper.score; unlockAchievement('sniper_100'); }
     addSnow(Math.max(0, Math.floor(sniper.score / 2)));
+    addXP(Math.max(5, Math.floor(sniper.score / 3)));
     persist();
+    pushGlobalTop();
     haptic(sniper.score >= 80 ? 'success' : 'error');
     sfxWin();
     showResultModal(
@@ -1616,51 +1399,31 @@
 
   function spawnSniperTarget() {
     const r = Math.random();
-    let kind = 'star';
-    let emoji = '⭐';
-    let points = 15;
-    let color = '#ffd166';
-
+    let kind = 'star', emoji = '⭐', points = 15, color = '#ffd166';
     if (r > 0.88) { kind = 'grinch'; emoji = '👹'; points = 25; color = '#52b788'; }
     else if (r > 0.72) { kind = 'deer'; emoji = '🦌'; points = 10; color = '#ffb703'; }
     else if (r > 0.58) { kind = 'snowman'; emoji = '⛄'; points = 12; color = '#90e0ef'; }
     else if (r > 0.44) { kind = 'gift'; emoji = '🎁'; points = 15; color = '#ff595e'; }
-    else { kind = 'star'; emoji = '⭐'; points = 20; color = '#ffd166'; }
-
     const fromLeft = Math.random() < 0.5;
     const yBase = H * (0.22 + Math.random() * 0.42);
     const speed = 95 + Math.random() * 85;
     sniper.targets.push({
-      x: fromLeft ? -40 : W + 40,
-      y: yBase,
-      yBase,
-      vx: fromLeft ? speed : -speed,
-      phase: Math.random() * Math.PI * 2,
-      emoji,
-      kind,
-      points,
-      color,
-      radius: 28,
-      hit: false
+      x: fromLeft ? -40 : W + 40, y: yBase, yBase,
+      vx: fromLeft ? speed : -speed, phase: Math.random() * Math.PI * 2,
+      emoji, kind, points, color, radius: 28
     });
   }
 
   function throwSnowball(x, y) {
     if (!sniper.active) return;
-    const startX = W / 2;
-    const startY = H * 0.86;
-    const dx = x - startX;
-    const dy = y - startY;
+    const startX = W / 2, startY = H * 0.86;
+    const dx = x - startX, dy = y - startY;
     const dist = Math.hypot(dx, dy) || 1;
     const speed = 760;
-
+    const skin = SNOW_SKINS.find(s => s.id === save.snowSkin) || SNOW_SKINS[0];
     sniper.snowballs.push({
-      x: startX,
-      y: startY,
-      vx: (dx / dist) * speed,
-      vy: (dy / dist) * speed,
-      radius: 11,
-      life: 1.4
+      x: startX, y: startY, vx: (dx / dist) * speed, vy: (dy / dist) * speed,
+      radius: skin.id === 'fire' ? 14 : 11, life: 1.4, color: skin.color, skinId: skin.id
     });
     sfxThrow();
     haptic('light');
@@ -1668,13 +1431,8 @@
 
   function drawSniperMode(t, dt) {
     if (!sniper.active) return;
-
     sniper.timeLeft -= dt;
-    if (sniper.timeLeft <= 0) {
-      sniper.timeLeft = 0;
-      endSniper();
-      return;
-    }
+    if (sniper.timeLeft <= 0) { sniper.timeLeft = 0; endSniper(); return; }
 
     sniper.spawnTimer -= dt;
     if (sniper.spawnTimer <= 0) {
@@ -1682,89 +1440,62 @@
       sniper.spawnTimer = Math.max(0.42, 0.95 - (35 - sniper.timeLeft) * 0.012);
     }
 
-    // Цели
     for (let i = sniper.targets.length - 1; i >= 0; i--) {
       const tgItem = sniper.targets[i];
       tgItem.x += tgItem.vx * dt;
       tgItem.y = tgItem.yBase + Math.sin(t * 0.004 + tgItem.phase) * 28;
-
-      if (tgItem.x < -70 || tgItem.x > W + 70) {
-        sniper.targets.splice(i, 1);
-        continue;
-      }
-
+      if (tgItem.x < -70 || tgItem.x > W + 70) { sniper.targets.splice(i, 1); continue; }
       ctx.save();
       ctx.translate(tgItem.x, tgItem.y);
-      ctx.shadowColor = tgItem.color;
-      ctx.shadowBlur = 14;
-      ctx.font = '42px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.shadowColor = tgItem.color; ctx.shadowBlur = 14;
+      ctx.font = '42px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(tgItem.emoji, 0, 0);
       ctx.restore();
     }
 
-    // Снежки
     for (let i = sniper.snowballs.length - 1; i >= 0; i--) {
       const sb = sniper.snowballs[i];
-      sb.x += sb.vx * dt;
-      sb.y += sb.vy * dt;
-      sb.life -= dt;
-
+      sb.x += sb.vx * dt; sb.y += sb.vy * dt; sb.life -= dt;
       ctx.save();
-      ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = '#90e0ef';
-      ctx.shadowBlur = 12;
-      ctx.beginPath();
-      ctx.arc(sb.x, sb.y, sb.radius, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = sb.color; ctx.shadowColor = sb.color; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(sb.x, sb.y, sb.radius, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
       let hit = false;
       for (let j = sniper.targets.length - 1; j >= 0; j--) {
         const tgItem = sniper.targets[j];
         if (Math.hypot(sb.x - tgItem.x, sb.y - tgItem.y) < tgItem.radius + sb.radius) {
-          hit = true;
-          sniper.combo++;
+          hit = true; sniper.combo++;
           const mult = 1 + Math.min(sniper.combo, 6) * 0.4;
           const gain = Math.round(tgItem.points * mult);
           sniper.score += gain;
-          spawnParticles(tgItem.x, tgItem.y, '#ffffff', 20, 4.2, 3);
+          save.stats.totalTargetsHit++;
+          save.quests.targets++;
+          persist();
+          spawnParticles(tgItem.x, tgItem.y, '#fff', 20, 4.2, 3);
           spawnParticles(tgItem.x, tgItem.y, tgItem.color, 12, 3, 2.5);
           spawnFloatText(tgItem.x, tgItem.y - 12, `+${gain}`, tgItem.color);
-          sfxCatch(sniper.combo);
-          haptic('light');
+          sfxCatch(sniper.combo); haptic('light');
           sniper.targets.splice(j, 1);
           updateHUD();
           break;
         }
       }
-      if (hit || sb.life <= 0 || sb.x < -30 || sb.x > W + 30 || sb.y < -30 || sb.y > H + 30) {
-        sniper.snowballs.splice(i, 1);
-      }
+      if (hit || sb.life <= 0 || sb.x < -30 || sb.x > W + 30 || sb.y < -30 || sb.y > H + 30) sniper.snowballs.splice(i, 1);
     }
 
-    // Пушка / Снеговик-стрелок внизу
-    const baseX = W / 2, baseY = H * 0.87;
     ctx.save();
-    ctx.translate(baseX, baseY);
-    ctx.shadowColor = '#90e0ef';
-    ctx.shadowBlur = 16;
-    ctx.font = '46px serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.translate(W / 2, H * 0.87);
+    ctx.shadowColor = '#90e0ef'; ctx.shadowBlur = 16;
+    ctx.font = '46px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('⛄', 0, 0);
     ctx.restore();
 
-    // Прицел
     if (sniper.crosshair.visible) {
       const cx = sniper.crosshair.x, cy = sniper.crosshair.y;
       ctx.save();
-      ctx.strokeStyle = 'rgba(255,209,102,0.85)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 16, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,209,102,0.85)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath();
       ctx.moveTo(cx - 24, cy); ctx.lineTo(cx - 8, cy);
       ctx.moveTo(cx + 8, cy); ctx.lineTo(cx + 24, cy);
@@ -1773,101 +1504,66 @@
       ctx.stroke();
       ctx.restore();
     }
-
     if (sniper.combo > 1) {
-      ctx.fillStyle = '#ffd166';
-      ctx.font = 'bold 18px sans-serif';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(`🔥 Серия x${sniper.combo}`, W / 2, H * 0.14);
     }
   }
 
-  // ═══════════════════════════════════════════════════════
-  // 10. ЧАСТИЦЫ И ВСПЛЫВАЮЩИЕ ТЕКСТЫ
-  // ═══════════════════════════════════════════════════════
   function drawParticlesAndTexts(dt) {
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
-      p.x += p.vx * (dt * 60);
-      p.y += p.vy * (dt * 60);
-      p.vy += p.gravity;
-      p.life -= dt;
+      p.x += p.vx * (dt * 60); p.y += p.vy * (dt * 60); p.vy += p.gravity; p.life -= dt;
       if (p.life <= 0) { particles.splice(i, 1); continue; }
       ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
-
     for (let i = floatTexts.length - 1; i >= 0; i--) {
       const ft = floatTexts[i];
-      ft.y -= 28 * dt;
-      ft.life -= dt;
+      ft.y -= 28 * dt; ft.life -= dt;
       if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
       ctx.globalAlpha = Math.min(1, ft.life * 2);
-      ctx.fillStyle = ft.color;
-      ctx.font = 'bold 16px sans-serif';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = ft.color; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(ft.text, ft.x, ft.y);
     }
     ctx.globalAlpha = 1;
   }
 
-  // ═══════════════════════════════════════════════════════
-  // 11. ГЛАВНЫЙ ЦИКЛ ОТРИСОВКИ
-  // ═══════════════════════════════════════════════════════
   let lastTs = performance.now();
   function loop(ts) {
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts;
-    state.time = ts;
-
-    // Тряска экрана
+    lastTs = ts; state.time = ts;
     if (state.shakeMag > 0.2) {
       state.shakeX = (Math.random() - 0.5) * state.shakeMag * 2;
       state.shakeY = (Math.random() - 0.5) * state.shakeMag * 2;
       state.shakeMag *= 0.88;
-    } else {
-      state.shakeX = state.shakeY = 0;
-      state.shakeMag = 0;
-    }
-
+    } else { state.shakeX = state.shakeY = state.shakeMag = 0; }
     ctx.save();
     ctx.translate(state.shakeX, state.shakeY);
-
     drawDynamicBackground(dt, ts);
-
-    if (state.mode === 'tree') {
-      drawTreeMode(ts, dt);
-    } else if (state.mode === 'arcade') {
-      drawArcadeMode(ts, dt);
-    } else if (state.mode === 'sniper') {
-      drawSniperMode(ts, dt);
-    }
-
+    if (state.mode === 'tree') drawTreeMode(ts, dt);
+    else if (state.mode === 'arcade') drawArcadeMode(ts, dt);
+    else if (state.mode === 'sniper') drawSniperMode(ts, dt);
     drawParticlesAndTexts(dt);
     ctx.restore();
-
     requestAnimationFrame(loop);
   }
 
   // ═══════════════════════════════════════════════════════
-  // 12. ИНТЕРФЕЙС, МАГАЗИН, ДОСТИЖЕНИЯ
+  // 9. UI, МАГАЗИН, ПРОФИЛЬ, ТОП
   // ═══════════════════════════════════════════════════════
   const snowPill = document.getElementById('snowPill');
+  const rankPill = document.getElementById('rankPill');
   const modeStatPill = document.getElementById('modeStatPill');
 
   function updateHUD() {
     snowPill.textContent = `❄️ ${save.snow}`;
-    if (state.mode === 'tree') {
-      modeStatPill.textContent = `🎄 ${treeOrnaments.length}/${TREE_MAX_ORNAMENTS}`;
-    } else if (state.mode === 'arcade') {
-      modeStatPill.textContent = `🏆 ${arcade.score} · ❤️ ${arcade.lives} · ⏱ ${Math.ceil(arcade.timeLeft)}с`;
-    } else {
-      modeStatPill.textContent = `🎯 ${sniper.score} · ⏱ ${Math.ceil(sniper.timeLeft)}с`;
-    }
+    const ri = getRankInfo(save.xp);
+    rankPill.textContent = `${ri.current.name.split(' ')[0]} Ур.${ri.level}`;
+    if (state.mode === 'tree') modeStatPill.textContent = `🎄 ${treeOrnaments.length}/${TREE_MAX_ORNAMENTS}`;
+    else if (state.mode === 'arcade') modeStatPill.textContent = `🏆 ${arcade.score} · ❤️ ${arcade.lives} · ⏱ ${Math.ceil(arcade.timeLeft)}с`;
+    else if (state.mode === 'sniper') modeStatPill.textContent = `🎯 ${sniper.score} · ⏱ ${Math.ceil(sniper.timeLeft)}с`;
   }
 
   function switchMode(newMode) {
@@ -1876,26 +1572,14 @@
     document.getElementById('treePanel').style.display = newMode === 'tree' ? 'flex' : 'none';
     document.getElementById('arcadePanel').style.display = newMode === 'arcade' ? 'flex' : 'none';
     document.getElementById('sniperPanel').style.display = newMode === 'sniper' ? 'flex' : 'none';
-
-    if (newMode === 'tree') {
-      document.getElementById('tabTree').classList.add('active');
-      arcade.active = false;
-      sniper.active = false;
-    } else if (newMode === 'arcade') {
-      document.getElementById('tabArcade').classList.add('active');
-      sniper.active = false;
-      startArcade();
-    } else if (newMode === 'sniper') {
-      document.getElementById('tabSniper').classList.add('active');
-      arcade.active = false;
-      startSniper();
-    }
+    if (newMode === 'tree') { document.getElementById('tabTree').classList.add('active'); arcade.active = sniper.active = false; }
+    else if (newMode === 'arcade') { document.getElementById('tabArcade').classList.add('active'); sniper.active = false; startArcade(); }
+    else if (newMode === 'sniper') { document.getElementById('tabSniper').classList.add('active'); arcade.active = false; startSniper(); }
     updateHUD();
   }
 
-  // Достижения
   const ACHIEVEMENTS = [
-    { id: 'tree_master', title: '🎄 Мастер ёлки', desc: 'Наряди 20 украшений' },
+    { id: 'tree_master', title: '🎄 Мастер ёлки', desc: 'Наряди все 20 игрушек' },
     { id: 'first_arcade', title: '🎁 Первый полёт', desc: 'Сыграй в Аркаду' },
     { id: 'arcade_150', title: '🚀 Супер-сани', desc: 'Набери 150 очков в Аркаде' },
     { id: 'first_sniper', title: '⛄ Меткий снежок', desc: 'Сыграй в Снежный тир' },
@@ -1911,158 +1595,172 @@
     const ach = ACHIEVEMENTS.find(a => a.id === id);
     if (ach) {
       spawnFloatText(W / 2, H * 0.25, `🏅 ${ach.title}!`, '#ffd166');
+      showToast(`🏅 Достижение: ${ach.title}`);
       sfxWin();
     }
     persist();
   }
 
+  // Магазин
   function renderShop() {
-    const themesEl = document.getElementById('shopThemes');
-    themesEl.innerHTML = '';
-    THEMES.forEach(th => {
-      const owned = save.ownedThemes.includes(th.id);
-      const equipped = save.theme === th.id;
-      const div = document.createElement('div');
-      div.className = `shop-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}`;
-      div.innerHTML = `
-        <div class="title">${th.name}</div>
-        <div class="price">${equipped ? '✅ Выбрано' : owned ? 'Нажми, чтобы надеть' : `❄️ ${th.price}`}</div>
-      `;
-      div.onclick = () => {
-        initAudio();
-        if (owned) {
-          save.theme = th.id;
-          sfxClick();
-          persist();
-          renderShop();
-        } else if (save.snow >= th.price) {
-          save.snow -= th.price;
-          save.ownedThemes.push(th.id);
-          save.theme = th.id;
-          unlockAchievement('collector');
-          sfxWin();
-          haptic('success');
-          persist();
-          updateHUD();
-          renderShop();
-        } else {
-          haptic('error');
-          tgAlert(`Не хватает ❄️! Нужно ${th.price}, у тебя ${save.snow}. Играй в Аркаду и Тир!`);
-        }
-      };
-      themesEl.appendChild(div);
+    function makeGrid(containerId, items, ownedArr, equippedId, onSelect, priceKey = 'price') {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      items.forEach(it => {
+        const owned = ownedArr.includes(it.id);
+        const equipped = equippedId === it.id;
+        const div = document.createElement('div');
+        div.className = `shop-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}`;
+        div.innerHTML = `<div class="title">${it.emoji ? it.emoji + ' ' : ''}${it.name}</div>
+                         <div class="price">${equipped ? '✅ Выбрано' : owned ? 'Надеть' : `❄️ ${it[priceKey]}`}</div>`;
+        div.onclick = () => onSelect(it);
+        el.appendChild(div);
+      });
+    }
+
+    makeGrid('shopThemes', THEMES, save.ownedThemes, save.theme, (th) => {
+      initAudio();
+      if (save.ownedThemes.includes(th.id)) { save.theme = th.id; sfxClick(); persist(); renderShop(); }
+      else if (save.snow >= th.price) {
+        save.snow -= th.price; save.ownedThemes.push(th.id); save.theme = th.id;
+        unlockAchievement('collector'); sfxWin(); haptic('success'); persist(); updateHUD(); renderShop();
+      } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${th.price}, у тебя ${save.snow}.`); }
     });
 
-    const lightsEl = document.getElementById('shopLights');
-    lightsEl.innerHTML = '';
-    LIGHT_MODES.forEach(lm => {
-      const owned = save.ownedLights.includes(lm.id);
-      const equipped = save.lightMode === lm.id;
-      const div = document.createElement('div');
-      div.className = `shop-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}`;
-      div.innerHTML = `
-        <div class="title">💡 ${lm.name}</div>
-        <div class="price">${equipped ? '✅ Выбрано' : owned ? 'Нажми, чтобы включить' : `❄️ ${lm.price}`}</div>
-      `;
-      div.onclick = () => {
-        initAudio();
-        if (owned) {
-          save.lightMode = lm.id;
-          sfxClick();
-          persist();
-          renderShop();
-          updateHUD();
-        } else if (save.snow >= lm.price) {
-          save.snow -= lm.price;
-          save.ownedLights.push(lm.id);
-          save.lightMode = lm.id;
-          sfxWin();
-          haptic('success');
-          persist();
-          updateHUD();
-          renderShop();
-        } else {
-          haptic('error');
-          tgAlert(`Не хватает ❄️! Нужно ${lm.price}, у тебя ${save.snow}.`);
-        }
-      };
-      lightsEl.appendChild(div);
+    makeGrid('shopLights', LIGHT_MODES, save.ownedLights, save.lightMode, (lm) => {
+      initAudio();
+      if (save.ownedLights.includes(lm.id)) { save.lightMode = lm.id; sfxClick(); persist(); renderShop(); }
+      else if (save.snow >= lm.price) {
+        save.snow -= lm.price; save.ownedLights.push(lm.id); save.lightMode = lm.id;
+        sfxWin(); haptic('success'); persist(); updateHUD(); renderShop();
+      } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${lm.price}, у тебя ${save.snow}.`); }
+    });
+
+    makeGrid('shopSantaSkins', SANTA_SKINS, save.ownedSanta, save.santaSkin, (sk) => {
+      initAudio();
+      if (save.ownedSanta.includes(sk.id)) { save.santaSkin = sk.id; sfxClick(); persist(); renderShop(); }
+      else if (save.snow >= sk.price) {
+        save.snow -= sk.price; save.ownedSanta.push(sk.id); save.santaSkin = sk.id;
+        sfxWin(); haptic('success'); persist(); updateHUD(); renderShop();
+      } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${sk.price}.`); }
+    });
+
+    makeGrid('shopSnowSkins', SNOW_SKINS, save.ownedSnow, save.snowSkin, (sk) => {
+      initAudio();
+      if (save.ownedSnow.includes(sk.id)) { save.snowSkin = sk.id; sfxClick(); persist(); renderShop(); }
+      else if (save.snow >= sk.price) {
+        save.snow -= sk.price; save.ownedSnow.push(sk.id); save.snowSkin = sk.id;
+        sfxWin(); haptic('success'); persist(); updateHUD(); renderShop();
+      } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${sk.price}.`); }
     });
   }
 
+  // Профиль и квесты
+  const QUESTS = [
+    { key: 'gifts', title: '🎁 Поймай 10 подарков в Аркаде', target: 10, reward: 50 },
+    { key: 'targets', title: '🎯 Сбей 10 целей в Тире', target: 10, reward: 50 },
+    { key: 'ornaments', title: '🎄 Повесь 8 игрушек на ёлку', target: 8, reward: 40 },
+    { key: 'daily', title: '📅 Забери ежедневный бонус', target: 1, reward: 30 }
+  ];
+
   function renderProfile() {
+    const ri = getRankInfo(save.xp);
+    document.getElementById('profileRank').innerHTML = `<b>${ri.current.name}</b> · Уровень ${ri.level}`;
+    document.getElementById('xpBar').style.width = `${Math.round(ri.prog * 100)}%`;
     document.getElementById('profileStats').innerHTML =
-      `❄️ Снежинок: <b>${save.snow}</b><br>` +
-      `🏆 Рекорд Аркады: <b>${save.bestArcade}</b><br>` +
-      `🎯 Рекорд Тира: <b>${save.bestSniper}</b><br>` +
-      `🎄 Ёлок наряжено: <b>${save.stats.treesDone || 0}</b>`;
+      `XP: <b>${save.xp}</b> / ${ri.target}<br>` +
+      `❄️ Снежинок: <b>${save.snow}</b> · 🏆 Аркада: <b>${save.bestArcade}</b> · 🎯 Тир: <b>${save.bestSniper}</b>`;
+    document.getElementById('nickInput').value = save.name || '';
+
+    const qEl = document.getElementById('questsList');
+    qEl.innerHTML = '';
+    QUESTS.forEach(q => {
+      let cur = 0, done = false;
+      if (q.key === 'daily') {
+        done = save.dailyDate === todayStr();
+        cur = done ? 1 : 0;
+      } else {
+        cur = save.quests[q.key] || 0;
+        done = save.quests.claimed.includes(q.key);
+      }
+      const ready = q.key === 'daily' ? !done : (cur >= q.target && !done);
+      const row = document.createElement('div');
+      row.className = 'quest-row';
+      row.innerHTML = `<div>${q.title}<br><span style="color:#90e0ef;font-weight:700">${Math.min(cur, q.target)}/${q.target} · +${q.reward}❄️</span></div>`;
+      const btn = document.createElement('button');
+      btn.className = 'quest-btn';
+      btn.textContent = done ? '✅' : (ready ? 'Забрать' : 'В процессе');
+      btn.disabled = done || !ready;
+      btn.onclick = () => {
+        if (q.key === 'daily') {
+          save.dailyDate = todayStr();
+          save.dailyStreak++;
+          addSnow(q.reward);
+          addXP(15);
+          sfxWin(); haptic('success');
+          showToast(`🎁 Ежедневный бонус: +${q.reward} ❄️!`);
+        } else {
+          save.quests.claimed.push(q.key);
+          addSnow(q.reward);
+          addXP(20);
+          sfxWin(); haptic('success');
+          showToast(`✅ Квест выполнен: +${q.reward} ❄️!`);
+        }
+        persist();
+        updateHUD();
+        renderProfile();
+      };
+      row.appendChild(btn);
+      qEl.appendChild(row);
+    });
+
     const list = document.getElementById('achievementsList');
     list.innerHTML = '';
     ACHIEVEMENTS.forEach(a => {
-      const done = save.achievements.includes(a.id);
+      const ok = save.achievements.includes(a.id);
       const row = document.createElement('div');
-      row.className = `ach-row ${done ? 'done' : ''}`;
-      row.innerHTML = `<div><b>${done ? '🏅' : '🔒'} ${a.title}</b><br><span style="font-size:11px;color:#9fb8d6">${a.desc}</span></div><div>${done ? '✅' : '—'}</div>`;
+      row.className = 'quest-row';
+      row.innerHTML = `<div><b>${ok ? '🏅' : '🔒'} ${a.title}</b><br><span style="font-size:11px;color:#9fb8d6">${a.desc}</span></div><div>${ok ? '✅' : '—'}</div>`;
       list.appendChild(row);
     });
   }
 
   // Модалка результата
   const resultModal = document.getElementById('resultModal');
-  let resultAgainCallback = null;
+  let resultAgainCb = null;
   function showResultModal(title, text, onAgain) {
     document.getElementById('resTitle').textContent = title;
     document.getElementById('resText').innerHTML = String(text).replace(/\n/g, '<br>');
-    resultAgainCallback = onAgain;
+    resultAgainCb = onAgain;
     resultModal.classList.add('show');
   }
-  document.getElementById('resCloseBtn').onclick = () => {
-    resultModal.classList.remove('show');
-    updateHUD();
-  };
-  document.getElementById('resAgainBtn').onclick = () => {
-    resultModal.classList.remove('show');
-    if (resultAgainCallback) resultAgainCallback();
+  document.getElementById('resCloseBtn').onclick = () => { resultModal.classList.remove('show'); updateHUD(); };
+  document.getElementById('resAgainBtn').onclick = () => { resultModal.classList.remove('show'); if (resultAgainCb) resultAgainCb(); };
+  document.getElementById('resShareBtn').onclick = () => {
+    shareText(`🎄 Я в «Мастерской Нового Года»! ❄️ Снежинок: ${save.snow}, 🏆 Аркада: ${save.bestArcade}, 🎯 Тир: ${save.bestSniper}. Побей мой рекорд!`);
   };
 
-  // ═══════════════════════════════════════════════════════
-  // 13. ОБРАБОТЧИКИ ВВОДА
-  // ═══════════════════════════════════════════════════════
+  // Ввод
   function getPointer(evt) {
     const rect = canvas.getBoundingClientRect();
     const touch = evt.touches && evt.touches[0] ? evt.touches[0] : evt;
-    return {
-      x: touch.clientX - rect.left,
-      y: touch.clientY - rect.top
-    };
+    return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
   }
-
   canvas.addEventListener('pointerdown', (evt) => {
     initAudio();
     const p = getPointer(evt);
-    if (state.mode === 'tree') {
-      placeOrnamentOnTree(p.x, p.y);
-    } else if (state.mode === 'arcade' && arcade.active) {
-      arcade.targetX = p.x;
-    } else if (state.mode === 'sniper' && sniper.active) {
+    if (state.mode === 'tree') placeOrnamentOnTree(p.x, p.y);
+    else if (state.mode === 'arcade' && arcade.active) arcade.targetX = p.x;
+    else if (state.mode === 'sniper' && sniper.active) {
       throwSnowball(p.x, p.y);
-      sniper.crosshair.x = p.x;
-      sniper.crosshair.y = p.y;
-      sniper.crosshair.visible = true;
+      sniper.crosshair = { x: p.x, y: p.y, visible: true };
     }
   });
-
   canvas.addEventListener('pointermove', (evt) => {
     const p = getPointer(evt);
-    if (state.mode === 'arcade' && arcade.active) {
-      arcade.targetX = p.x;
-    } else if (state.mode === 'sniper' && sniper.active) {
-      sniper.crosshair.x = p.x;
-      sniper.crosshair.y = p.y;
-      sniper.crosshair.visible = true;
-    }
+    if (state.mode === 'arcade' && arcade.active) arcade.targetX = p.x;
+    else if (state.mode === 'sniper' && sniper.active) sniper.crosshair = { x: p.x, y: p.y, visible: true };
   });
-
   window.addEventListener('keydown', (evt) => {
     if (state.mode === 'arcade' && arcade.active) {
       const step = 44;
@@ -2072,84 +1770,79 @@
     }
   });
 
-  // Кнопки украшений
+  // Кнопки ёлки/аркады/тира
   document.querySelectorAll('.orn-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.onclick = () => {
       initAudio();
       document.querySelectorAll('.orn-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       selectedOrnament = btn.dataset.orn;
       sfxClick();
-    });
+    };
   });
-
-  document.getElementById('btnShakeTree').onclick = () => {
-    initAudio();
-    shakeTree();
-  };
+  document.getElementById('btnShakeTree').onclick = () => { initAudio(); shakeTree(); };
   document.getElementById('btnLightMode').onclick = () => {
     initAudio();
-    save.lightMode = (save.lightMode + 1) % LIGHT_MODES.length;
-    if (!save.ownedLights.includes(save.lightMode)) {
-      save.lightMode = 0;
-      tgAlert('Этот режим гирлянды ещё не куплен! Открой 🛍️ Магазин.');
-    }
-    persist();
-    sfxClick();
-    updateHUD();
+    const next = (save.lightMode + 1) % LIGHT_MODES.length;
+    if (!save.ownedLights.includes(next)) { tgAlert('Этот режим гирлянды не куплен! Загляни в 🛍️ Лавку.'); return; }
+    save.lightMode = next; persist(); sfxClick(); updateHUD();
   };
-  document.getElementById('btnTreeTheme').onclick = () => {
-    initAudio();
-    document.getElementById('shopModal').classList.add('show');
-    renderShop();
-    sfxClick();
-  };
-
+  document.getElementById('btnTreeTheme').onclick = () => { initAudio(); renderShop(); document.getElementById('shopModal').classList.add('show'); sfxClick(); };
+  document.getElementById('btnFirework').onclick = () => { initAudio(); launchFirework(); };
   document.getElementById('btnArcadeRestart').onclick = () => { initAudio(); startArcade(); };
   document.getElementById('btnSniperRestart').onclick = () => { initAudio(); startSniper(); };
-
-  document.getElementById('btnArcadeShare').onclick = () => {
-    shareScore(`🎅 Я набрал ${arcade.score} очков в Новогодней Аркаде! 🎁 Попробуй побить рекорд!`);
-  };
-  document.getElementById('btnSniperShare').onclick = () => {
-    shareScore(`⛄ Я набрал ${sniper.score} очков в Снежном Тире! 🎯 Попробуй побить рекорд!`);
-  };
+  document.getElementById('btnArcadeShare').onclick = () => shareText(`🎅 Я набрал ${arcade.score} очков в Аркаде! Попробуй побить рекорд!`);
+  document.getElementById('btnSniperShare').onclick = () => shareText(`⛄ Я набрал ${sniper.score} очков в Снежном Тире! Попробуй побить!`);
 
   // Нижний док
   document.getElementById('tabTree').onclick = () => { initAudio(); switchMode('tree'); };
-  document.getElementById('tabArcade').onclick = () => {
-    initAudio();
-    switchMode('arcade');
-    unlockAchievement('first_arcade');
-  };
-  document.getElementById('tabSniper').onclick = () => {
-    initAudio();
-    switchMode('sniper');
-    unlockAchievement('first_sniper');
+  document.getElementById('tabArcade').onclick = () => { initAudio(); switchMode('arcade'); unlockAchievement('first_arcade'); };
+  document.getElementById('tabSniper').onclick = () => { initAudio(); switchMode('sniper'); unlockAchievement('first_sniper'); };
+  document.getElementById('tabTop').onclick = () => {
+    initAudio(); sfxClick();
+    document.getElementById('topModal').classList.add('show');
+    fetchGlobalTop(false);
   };
   document.getElementById('tabShop').onclick = () => {
-    initAudio();
+    initAudio(); sfxClick();
     renderShop();
     document.getElementById('shopModal').classList.add('show');
-    sfxClick();
   };
   document.getElementById('tabProfile').onclick = () => {
-    initAudio();
+    initAudio(); sfxClick();
     renderProfile();
     document.getElementById('profileModal').classList.add('show');
-    sfxClick();
   };
 
-  document.getElementById('closeShopBtn').onclick = () => {
-    document.getElementById('shopModal').classList.remove('show');
+  document.getElementById('closeTopBtn').onclick = () => { document.getElementById('topModal').classList.remove('show'); sfxClick(); };
+  document.getElementById('refreshTopBtn').onclick = () => { initAudio(); sfxClick(); fetchGlobalTop(false); };
+  document.getElementById('closeShopBtn').onclick = () => { document.getElementById('shopModal').classList.remove('show'); sfxClick(); };
+  document.getElementById('closeProfileBtn').onclick = () => { document.getElementById('profileModal').classList.remove('show'); sfxClick(); };
+
+  document.getElementById('saveNickBtn').onclick = () => {
+    const v = document.getElementById('nickInput').value.trim().slice(0, 16);
+    if (!v) return;
+    save.name = v;
+    persist();
+    globalPlayers = mergeLocalIntoGlobal(globalPlayers);
+    pushGlobalTop();
     sfxClick();
-  };
-  document.getElementById('closeProfileBtn').onclick = () => {
-    document.getElementById('profileModal').classList.remove('show');
-    sfxClick();
+    showToast('✅ Ник сохранён!');
+    renderProfile();
   };
 
-  // Музыка и звук
+  // Переключение вкладок ТОПа
+  document.querySelectorAll('#topTabs .tab-mini').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#topTabs .tab-mini').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      topCategory = btn.dataset.cat;
+      sfxClick();
+      renderTopList();
+    };
+  });
+
+  // Звук
   const musicBtn = document.getElementById('musicBtn');
   const sfxBtn = document.getElementById('sfxBtn');
   function syncAudioButtons() {
@@ -2158,37 +1851,26 @@
     sfxBtn.textContent = save.sfxOn ? '🔊' : '🔕';
     sfxBtn.classList.toggle('off', !save.sfxOn);
   }
-  musicBtn.onclick = () => {
-    initAudio();
-    save.musicOn = !save.musicOn;
-    persist();
-    syncAudioButtons();
-    sfxClick();
-  };
-  sfxBtn.onclick = () => {
-    initAudio();
-    save.sfxOn = !save.sfxOn;
-    persist();
-    syncAudioButtons();
-    sfxClick();
-  };
+  musicBtn.onclick = () => { initAudio(); save.musicOn = !save.musicOn; persist(); syncAudioButtons(); sfxClick(); };
+  sfxBtn.onclick = () => { initAudio(); save.sfxOn = !save.sfxOn; persist(); syncAudioButtons(); sfxClick(); };
 
-  // Проверка рекордов для ачивок
+  // Периодическая проверка ачивок
   setInterval(() => {
     if (arcade.score >= 150) unlockAchievement('arcade_150');
     if (sniper.score >= 100) unlockAchievement('sniper_100');
     if (save.snow >= 500) unlockAchievement('rich_500');
     if ((save.stats.shakes || 0) >= 5) unlockAchievement('shaker');
-  }, 1000);
+  }, 1500);
 
   // ═══════════════════════════════════════════════════════
-  // 14. СТАРТ
+  // 10. СТАРТ
   // ═══════════════════════════════════════════════════════
   resize();
   rebuildOrnamentsFromSave();
   syncAudioButtons();
   switchMode('tree');
   startMusicLoop();
+  fetchGlobalTop(true);
   requestAnimationFrame(loop);
 })();
 </script>
