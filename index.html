@@ -29,6 +29,7 @@
   #app { position: relative; width: 100vw; height: 100dvh; overflow: hidden; }
   canvas#game { display: block; width: 100%; height: 100%; }
 
+  /* HUD */
   #hudTop {
     position: absolute; top: calc(8px + var(--safe-top)); left: 10px; right: 10px;
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -37,7 +38,7 @@
   .hud-group { display: flex; gap: 5px; align-items: center; pointer-events: auto; }
   .pill {
     background: var(--panel); border: 1px solid var(--panel-border); border-radius: 999px;
-    padding: 6px 11px; font-size: 12px; font-weight: 800;
+    padding: 6px 10px; font-size: 12px; font-weight: 800;
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     display: flex; align-items: center; gap: 4px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.35); white-space: nowrap;
@@ -53,6 +54,7 @@
   .icon-btn:active { transform: scale(0.9); }
   .icon-btn.off { opacity: 0.5; }
 
+  /* Контекстные панели */
   #modeControls {
     position: absolute; bottom: calc(68px + var(--safe-bottom)); left: 8px; right: 8px;
     z-index: 14; display: flex; flex-direction: column; gap: 7px; pointer-events: none;
@@ -76,6 +78,7 @@
     box-shadow: 0 0 14px rgba(255,209,102,0.7);
   }
 
+  /* Нижний док */
   #bottomDock {
     position: absolute; bottom: calc(8px + var(--safe-bottom)); left: 8px; right: 8px;
     display: flex; justify-content: center; gap: 5px; z-index: 16;
@@ -94,8 +97,9 @@
     box-shadow: 0 6px 18px rgba(230,57,70,0.4); transform: translateY(-2px);
   }
 
+  /* Модалки */
   .modal-backdrop {
-    position: absolute; inset: 0; background: rgba(3, 8, 18, 0.80);
+    position: absolute; inset: 0; background: rgba(3, 8, 18, 0.82);
     backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     display: none; align-items: center; justify-content: center; padding: 14px; z-index: 30;
   }
@@ -136,8 +140,8 @@
     background: rgba(255,255,255,0.05); border-radius: 12px; padding: 8px 11px;
     margin-bottom: 5px; font-size: 13px; text-align: left;
   }
-  .top-row.me { border: 1px solid var(--accent); background: rgba(255,209,102,0.12); }
-  .top-row .medal { font-size: 16px; margin-right: 6px; font-weight: 800; }
+  .top-row.me { border: 1px solid var(--accent); background: rgba(255,209,102,0.14); }
+  .top-row .medal { font-size: 15px; margin-right: 6px; font-weight: 800; }
   .quest-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     background: rgba(255,255,255,0.05); border-radius: 12px; padding: 8px 10px;
@@ -162,18 +166,11 @@
     background: rgba(76, 201, 240, 0.08);
     border: 1px solid rgba(76, 201, 240, 0.28);
     border-radius: 14px;
-    padding: 10px;
+    padding: 9px 11px;
     margin-bottom: 10px;
     text-align: left;
-    font-size: 12px;
-  }
-  .cloud-box code {
-    background: rgba(0,0,0,0.35);
-    padding: 2px 6px;
-    border-radius: 6px;
-    color: #ffd166;
-    font-size: 12px;
-    word-break: break-all;
+    font-size: 11.5px;
+    color: #cfe3ff;
   }
   .progress-wrap { height: 8px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; margin: 6px 0; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, #4cc9f0, #ffd166); border-radius: 99px; transition: width .3s; }
@@ -192,6 +189,7 @@
   <canvas id="game"></canvas>
   <div id="toast"></div>
 
+  <!-- HUD -->
   <div id="hudTop">
     <div class="hud-group">
       <div class="pill snow" id="snowPill">❄️ 100</div>
@@ -204,6 +202,7 @@
     </div>
   </div>
 
+  <!-- Панели управления -->
   <div id="modeControls">
     <div id="treePanel" style="display:flex; flex-direction:column; gap:6px;">
       <div class="control-row" id="ornamentRow">
@@ -218,7 +217,7 @@
       <div class="control-row">
         <button class="chip" id="btnShakeTree">❄️ Тряхнуть</button>
         <button class="chip" id="btnLightMode">💡 Гирлянда</button>
-        <button class="chip" id="btnTreeTheme">🎨 Тема</button>
+        <button class="chip" id="btnTreeTheme">🎨 Лавка</button>
         <button class="chip" id="btnFirework">🎆 Салют (10❄️)</button>
       </div>
     </div>
@@ -236,6 +235,7 @@
     </div>
   </div>
 
+  <!-- Нижний док -->
   <div id="bottomDock">
     <button class="dock-btn active" id="tabTree"><span class="ico">🎄</span>Ёлка</button>
     <button class="dock-btn" id="tabArcade"><span class="ico">🎁</span>Аркада</button>
@@ -248,9 +248,8 @@
   <!-- Модалка ТОП -->
   <div class="modal-backdrop" id="topModal">
     <div class="modal-card">
-      <h2>🏆 Зал Славы</h2>
-      <p id="topStatus" style="font-size:11.5px; color:#9fb8d6;">Проверка облака...</p>
-
+      <h2>🏆 Зал Славы — Общий ТОП</h2>
+      <p id="topStatus" style="font-size:11.5px; color:#9fb8d6;">Подключение к облаку...</p>
       <div class="cloud-box" id="cloudBox"></div>
 
       <div class="tabs-mini" id="topTabs">
@@ -258,8 +257,9 @@
         <button class="tab-mini" data-cat="arcade">🎁 Аркада</button>
         <button class="tab-mini" data-cat="sniper">⛄ Тир</button>
         <button class="tab-mini" data-cat="snow">❄️ Снежинки</button>
+        <button class="tab-mini" data-cat="xp">⚡ XP</button>
       </div>
-      <div id="topList" style="min-height:110px;"></div>
+      <div id="topList" style="min-height:120px;"></div>
 
       <div class="modal-actions">
         <button class="btn btn-secondary" id="refreshTopBtn">🔄 Обновить</button>
@@ -272,7 +272,7 @@
   <div class="modal-backdrop" id="shopModal">
     <div class="modal-card">
       <h2>🛍️ Лавка Деда Мороза</h2>
-      <p>Трать ❄️ снежинки на темы, гирлянды и скины!</p>
+      <p>Трать ❄️ снежинки на темы, скины и прокачку!</p>
       <div class="section-title">🎄 Темы ёлки</div>
       <div class="shop-grid" id="shopThemes"></div>
       <div class="section-title">💡 Режимы гирлянды</div>
@@ -281,6 +281,10 @@
       <div class="shop-grid" id="shopSantaSkins"></div>
       <div class="section-title">⚪ Скины снежков в Тире</div>
       <div class="shop-grid" id="shopSnowSkins"></div>
+      <div class="section-title">🌌 Атмосфера / Фон</div>
+      <div class="shop-grid" id="shopBgModes"></div>
+      <div class="section-title">⚡ Прокачка (бустеры)</div>
+      <div class="shop-grid" id="shopUpgrades"></div>
       <div class="modal-actions">
         <button class="btn btn-secondary" id="closeShopBtn">Закрыть</button>
       </div>
@@ -332,7 +336,21 @@
   'use strict';
 
   // ═══════════════════════════════════════════════════════
-  // 1. TELEGRAM & УТИЛИТЫ
+  // 1. НАСТРОЙКА ОБЩЕГО ТОПА (ВСТАВЬ СВОЙ ID!)
+  // ═══════════════════════════════════════════════════════
+  // 1) Открой https://extendsclass.com/json-storage.html
+  // 2) В поле JSON data вставь: {"players":{}}
+  // 3) Нажми Save bin -> скопируй ID из ссылки (после /bin/)
+  // 4) Вставь ID сюда вместо текста ниже:
+  const SHARED_CLOUD_ID = "d91e62eb78a5";
+
+  const TOP_BASE_URL = "https://json.extendsclass.com/bin/";
+  let cloudId = (SHARED_CLOUD_ID && SHARED_CLOUD_ID !== "ВСТАВЬ_СЮДА_ID_ИЗ_EXTENDSCLASS")
+    ? SHARED_CLOUD_ID.trim()
+    : "";
+
+  // ═══════════════════════════════════════════════════════
+  // 2. TELEGRAM & УТИЛИТЫ
   // ═══════════════════════════════════════════════════════
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   if (tg) {
@@ -369,27 +387,6 @@
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
-  async function copyToClipboard(text) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        showToast('📋 Скопировано!');
-        return true;
-      }
-    } catch (e) {}
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('📋 Скопировано!');
-      return true;
-    } catch (e) {}
-    tgAlert(text);
-    return false;
-  }
   function shareText(text) {
     if (tg) {
       try {
@@ -403,14 +400,15 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 2. СОХРАНЕНИЕ, РАНГИ, ИГРОК
+  // 3. СОХРАНЕНИЕ, РАНГИ, ИГРОК
   // ═══════════════════════════════════════════════════════
   const RANKS = [
     { xp: 0, name: '☃️ Снеговик-новичок' },
     { xp: 120, name: '🧝 Эльф-помощник' },
     { xp: 300, name: '🎄 Хранитель Ёлки' },
     { xp: 600, name: '❄️ Повелитель Метели' },
-    { xp: 1000, name: '🎅 Легенда Нового Года' }
+    { xp: 1000, name: '🎅 Легенда Нового Года' },
+    { xp: 1600, name: '👑 Император Зимы' }
   ];
 
   const PLAYER_ID = tgUser && tgUser.id ? String(tgUser.id) : (() => {
@@ -438,6 +436,8 @@
     ownedLights: [0],
     ownedSanta: ['santa'],
     ownedSnow: ['white'],
+    ownedBg: [0, 1, 2, 3],
+    upgrades: { timer: 0, magnet: 0, shield: 0, income: 0 },
     ornaments: [],
     stats: {
       treesDone: 0, arcadeGames: 0, sniperGames: 0, shakes: 0,
@@ -454,16 +454,18 @@
   let save = loadSave();
   function loadSave() {
     try {
-      const raw = localStorage.getItem('ny_pro_save_v2') || localStorage.getItem('ny_pro_save_v1');
+      const raw = localStorage.getItem('ny_pro_save_v3') || localStorage.getItem('ny_pro_save_v2');
       if (raw) {
         const p = JSON.parse(raw);
         const merged = Object.assign({}, DEFAULT_SAVE, p, {
           stats: Object.assign({}, DEFAULT_SAVE.stats, p.stats || {}),
           quests: Object.assign({}, DEFAULT_SAVE.quests, p.quests || {}),
+          upgrades: Object.assign({}, DEFAULT_SAVE.upgrades, p.upgrades || {}),
           ownedThemes: p.ownedThemes || ['classic'],
           ownedLights: p.ownedLights || [0],
           ownedSanta: p.ownedSanta || ['santa'],
           ownedSnow: p.ownedSnow || ['white'],
+          ownedBg: p.ownedBg || [0, 1, 2, 3],
           ornaments: p.ornaments || [],
           achievements: p.achievements || []
         });
@@ -489,14 +491,17 @@
   ensureDailyQuests();
 
   function persist() {
-    try {
-      localStorage.setItem('ny_pro_save_v2', JSON.stringify(save));
-    } catch (e) {}
+    try { localStorage.setItem('ny_pro_save_v3', JSON.stringify(save)); } catch (e) {}
   }
-  function addSnow(n) {
-    save.snow = Math.max(0, save.snow + n);
+  function getIncomeMult() {
+    return 1 + (save.upgrades.income || 0) * 0.25;
+  }
+  function addSnow(base) {
+    const gained = Math.round(base * (base > 0 ? getIncomeMult() : 1));
+    save.snow = Math.max(0, save.snow + gained);
     persist();
     updateHUD();
+    return gained;
   }
   function addXP(n) {
     save.xp += n;
@@ -504,8 +509,7 @@
     updateHUD();
   }
   function getRankInfo(xp) {
-    let current = RANKS[0];
-    let next = RANKS[1];
+    let current = RANKS[0], next = RANKS[1];
     for (let i = 0; i < RANKS.length; i++) {
       if (xp >= RANKS[i].xp) {
         current = RANKS[i];
@@ -514,13 +518,13 @@
     }
     const level = RANKS.indexOf(current) + 1;
     const base = current.xp;
-    const target = next ? next.xp : base + 500;
+    const target = next ? next.xp : base + 600;
     const prog = Math.min(1, (xp - base) / Math.max(1, target - base));
     return { current, next, level, prog, base, target };
   }
 
   // ═══════════════════════════════════════════════════════
-  // 3. ЗВУК
+  // 4. ЗВУК
   // ═══════════════════════════════════════════════════════
   let audioCtx = null;
   let musicTimer = null;
@@ -585,161 +589,16 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 4. ОБЛАЧНЫЙ ТОП (JSONBlob + резерв KVdb)
+  // 5. ОБЩИЙ ОБЛАЧНЫЙ ТОП (EXTENDSCLASS)
   // ═══════════════════════════════════════════════════════
-  let cloudProvider = localStorage.getItem('ny_cloud_provider') || '';
-  let cloudId = localStorage.getItem('ny_cloud_id') || '';
-  let globalPlayers = {}; // uid -> { name, arcade, sniper, snow, xp }
+  let globalPlayers = {}; // uid -> { name, arcade, sniper, snow, xp, updatedAt }
   let topCategory = 'total';
   let cloudBusy = false;
-
-  // Поддержка ссылки ?top=...
-  (function initTopFromUrl() {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const topParam = params.get('top');
-      if (topParam) {
-        const parsed = parseCloudCode(topParam);
-        if (parsed) {
-          cloudProvider = parsed.provider;
-          cloudId = parsed.id;
-          localStorage.setItem('ny_cloud_provider', cloudProvider);
-          localStorage.setItem('ny_cloud_id', cloudId);
-        }
-      }
-    } catch (e) {}
-  })();
-
-  function parseCloudCode(raw) {
-    if (!raw) return null;
-    let s = String(raw).trim();
-    if (s.startsWith('http')) {
-      try {
-        const u = new URL(s);
-        const topQ = u.searchParams.get('top');
-        if (topQ) return parseCloudCode(topQ);
-        const mJ = s.match(/jsonBlob\/(\d+)/);
-        if (mJ) return { provider: 'jsonblob', id: mJ[1] };
-        const mK = s.match(/kvdb\.io\/([^\/\?]+)/);
-        if (mK) return { provider: 'kvdb', id: mK[1] };
-      } catch (e) {}
-    }
-    if (s.startsWith('kv:')) return { provider: 'kvdb', id: s.slice(3).trim() };
-    if (/^\d{8,25}$/.test(s)) return { provider: 'jsonblob', id: s };
-    if (/^[A-Za-z0-9_-]{8,40}$/.test(s)) return { provider: 'kvdb', id: s };
-    return null;
-  }
-
-  function getCloudShareUrl() {
-    if (!cloudId) return '';
-    const code = cloudProvider === 'kvdb' ? ('kv:' + cloudId) : cloudId;
-    return `${window.location.origin}${window.location.pathname}?top=${encodeURIComponent(code)}`;
-  }
+  let cloudOnline = false;
 
   function getCloudEndpoint() {
     if (!cloudId) return '';
-    if (cloudProvider === 'kvdb') return `https://kvdb.io/${cloudId}/top`;
-    return `https://jsonblob.com/api/jsonBlob/${cloudId}`;
-  }
-
-  function setCloudSettings(provider, id) {
-    cloudProvider = provider;
-    cloudId = id;
-    localStorage.setItem('ny_cloud_provider', provider);
-    localStorage.setItem('ny_cloud_id', id);
-    renderCloudBox();
-  }
-
-  function clearCloudSettings() {
-    cloudProvider = '';
-    cloudId = '';
-    localStorage.removeItem('ny_cloud_provider');
-    localStorage.removeItem('ny_cloud_id');
-    renderCloudBox();
-  }
-
-  async function createCloudTop() {
-    if (cloudBusy) return;
-    cloudBusy = true;
-    const st = document.getElementById('topStatus');
-    if (st) st.textContent = '☁️ Создание общего ТОПа...';
-    try {
-      // 1) Пробуем JSONBlob
-      try {
-        const res = await fetch('https://jsonblob.com/api/jsonBlob', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ players: {} })
-        });
-        if (res.ok) {
-          let loc = res.headers.get('Location') || res.headers.get('location') || res.headers.get('X-jsonblob') || '';
-          let id = '';
-          if (loc) {
-            const m = loc.match(/jsonBlob\/(\d+)/);
-            if (m) id = m[1];
-            else if (/^\d+$/.test(loc.trim())) id = loc.trim();
-          }
-          if (!id) {
-            try {
-              const txt = await res.text();
-              const m2 = txt.match(/jsonBlob\/(\d+)/) || txt.match(/(\d{8,25})/);
-              if (m2) id = m2[1];
-            } catch (e) {}
-          }
-          if (id) {
-            setCloudSettings('jsonblob', id);
-            await syncCloudTop(false);
-            showToast('☁️ Общий ТОП создан!');
-            haptic('success');
-            cloudBusy = false;
-            return;
-          }
-        }
-      } catch (e) {}
-
-      // 2) Резерв KVdb
-      try {
-        const res2 = await fetch('https://kvdb.io/', { method: 'POST' });
-        if (res2.ok) {
-          const bucket = (await res2.text()).trim();
-          if (bucket) {
-            setCloudSettings('kvdb', bucket);
-            await syncCloudTop(false);
-            showToast('☁️ Общий ТОП создан!');
-            haptic('success');
-            cloudBusy = false;
-            return;
-          }
-        }
-      } catch (e) {}
-
-      if (st) st.textContent = '⚠️ Не удалось создать облако. Проверь интернет.';
-      tgAlert('Не удалось создать общий ТОП. Проверь интернет или попробуй позже.');
-    } finally {
-      cloudBusy = false;
-    }
-  }
-
-  async function cloudGet() {
-    const url = getCloudEndpoint();
-    if (!url) return null;
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (data && data.players && typeof data.players === 'object') return data;
-    if (data && typeof data === 'object') return { players: data };
-    return { players: {} };
-  }
-
-  async function cloudPut(payload) {
-    const url = getCloudEndpoint();
-    if (!url) return;
-    const res = await fetch(url, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (!res.ok) throw new Error('PUT HTTP ' + res.status);
+    return TOP_BASE_URL + encodeURIComponent(cloudId);
   }
 
   function buildMyEntry() {
@@ -753,23 +612,63 @@
     };
   }
 
+  function mergeMyEntry(playersObj) {
+    const out = Object.assign({}, playersObj || {});
+    out[PLAYER_ID] = buildMyEntry();
+    return out;
+  }
+
+  async function cloudGet() {
+    const url = getCloudEndpoint();
+    if (!url) return null;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('GET HTTP ' + res.status);
+    const data = await res.json();
+    if (data && data.players && typeof data.players === 'object') return data.players;
+    if (data && typeof data === 'object' && !Array.isArray(data)) {
+      // На случай если в бине лежит напрямую словарь игроков
+      if (Object.keys(data).length > 0 && data[Object.keys(data)[0]] && typeof data[Object.keys(data)[0]] === 'object' && 'arcade' in data[Object.keys(data)[0]]) {
+        return data;
+      }
+    }
+    return {};
+  }
+
+  async function cloudPut(playersObj) {
+    const url = getCloudEndpoint();
+    if (!url) return;
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ players: playersObj })
+    });
+    if (!res.ok) throw new Error('PUT HTTP ' + res.status);
+  }
+
   async function syncCloudTop(showStatus = true) {
     if (!cloudId || cloudBusy) return;
     const st = document.getElementById('topStatus');
-    if (showStatus && st) st.textContent = '☁️ Синхронизация с облаком...';
+    if (showStatus && st) st.textContent = '☁️ Синхронизация с общим ТОПом...';
     cloudBusy = true;
     try {
-      let remote = { players: {} };
-      try { remote = await cloudGet(); } catch (e) {}
-      const players = Object.assign({}, remote.players || {});
-      players[PLAYER_ID] = buildMyEntry();
-      globalPlayers = players;
-      try { await cloudPut({ players, updatedAt: Date.now() }); } catch (e) {}
-      if (st) st.textContent = '✅ Синхронизировано · код: ' + (cloudProvider === 'kvdb' ? 'kv:' + cloudId : cloudId);
+      let remotePlayers = {};
+      try { remotePlayers = await cloudGet(); } catch (e) {}
+      const merged = mergeMyEntry(remotePlayers);
+      globalPlayers = merged;
+      cloudOnline = true;
+
+      // Отправляем обратно, чтобы зафиксировать себя и не потерять других
+      try { await cloudPut(merged); } catch (e) {}
+
+      if (st) st.textContent = '✅ Общий ТОП активен · Игроков: ' + Object.keys(merged).length;
+      renderCloudBox();
       renderTopList();
+      updateHUD();
     } catch (e) {
-      if (st) st.textContent = '⚠️ Ошибка облака, показан локальный список';
-      globalPlayers = { [PLAYER_ID]: buildMyEntry() };
+      cloudOnline = false;
+      if (st) st.textContent = '⚠️ Ошибка облака — показан локальный список';
+      globalPlayers = mergeMyEntry(globalPlayers);
+      renderCloudBox();
       renderTopList();
     } finally {
       cloudBusy = false;
@@ -780,89 +679,82 @@
   function scheduleCloudPush() {
     if (!cloudId) return;
     if (pushTimer) clearTimeout(pushTimer);
-    pushTimer = setTimeout(() => { syncCloudTop(false); }, 900);
-  }
-
-  function renderTopList() {
-    const listEl = document.getElementById('topList');
-    if (!listEl) return;
-    const entries = Object.entries(globalPlayers).map(([uid, v]) => {
-      const arcade = v.arcade || 0;
-      const sniper = v.sniper || 0;
-      const snow = v.snow || 0;
-      const xp = v.xp || 0;
-      const total = arcade + sniper + xp;
-      return { uid, name: v.name || 'Игрок', arcade, sniper, snow, xp, total };
-    });
-    entries.sort((a, b) => (b[topCategory] || 0) - (a[topCategory] || 0));
-    const medals = ['🥇', '🥈', '🥉'];
-    listEl.innerHTML = '';
-    if (entries.length === 0) {
-      listEl.innerHTML = '<p style="color:#9fb8d6;margin:18px 0;">Пока пусто — сыграй и попади в ТОП!</p>';
-      return;
-    }
-    entries.slice(0, 15).forEach((e, idx) => {
-      const row = document.createElement('div');
-      row.className = 'top-row ' + (e.uid === PLAYER_ID ? 'me' : '');
-      const val = topCategory === 'arcade' ? `🎁 ${e.arcade}` :
-                  topCategory === 'sniper' ? `⛄ ${e.sniper}` :
-                  topCategory === 'snow' ? `❄️ ${e.snow}` : `⭐ ${e.total}`;
-      row.innerHTML = `
-        <div><span class="medal">${medals[idx] || (idx + 1) + '.'}</span><b>${escapeHtml(e.name)}</b>${e.uid === PLAYER_ID ? ' <span style="color:#ffd166">(ты)</span>' : ''}</div>
-        <div style="font-weight:800;color:#ffd166">${val}</div>
-      `;
-      listEl.appendChild(row);
-    });
+    pushTimer = setTimeout(() => { syncCloudTop(false); }, 800);
   }
 
   function renderCloudBox() {
     const box = document.getElementById('cloudBox');
     if (!box) return;
-    if (cloudId) {
-      const codeDisplay = cloudProvider === 'kvdb' ? 'kv:' + cloudId : cloudId;
+    if (!cloudId) {
       box.innerHTML = `
-        <div style="margin-bottom:6px;">☁️ <b>Общий ТОП подключён</b></div>
-        <div>Код: <code>${escapeHtml(codeDisplay)}</code></div>
-        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:8px;">
-          <button class="btn btn-secondary" style="padding:6px 9px;font-size:11.5px;" id="btnCopyTopCode">📋 Код</button>
-          <button class="btn btn-secondary" style="padding:6px 9px;font-size:11.5px;" id="btnCopyTopLink">🔗 Ссылка</button>
-          <button class="btn btn-secondary" style="padding:6px 9px;font-size:11.5px;" id="btnDisconnectTop">🔌 Отключить</button>
-        </div>
+        <b>⚠️ ID общего ТОПа не настроен</b><br>
+        Создай бин на <b>extendsclass.com/json-storage.html</b> с данными <code>{"players":{}}</code>,
+        скопируй ID из ссылки и вставь в переменную <code>SHARED_CLOUD_ID</code> в коде игры.
       `;
-      document.getElementById('btnCopyTopCode').onclick = () => copyToClipboard(codeDisplay);
-      document.getElementById('btnCopyTopLink').onclick = () => copyToClipboard(getCloudShareUrl());
-      document.getElementById('btnDisconnectTop').onclick = () => {
-        clearCloudSettings();
-        globalPlayers = { [PLAYER_ID]: buildMyEntry() };
-        document.getElementById('topStatus').textContent = 'Локальный режим';
-        renderTopList();
-        sfxClick();
-      };
-    } else {
-      box.innerHTML = `
-        <div style="margin-bottom:6px;">⚠️ <b>Локальный ТОП</b> (виден только этот аккаунт)</div>
-        <div style="margin-bottom:6px; color:#9fb8d6; font-size:11.5px;">Создай общий ТОП на одном аккаунте и вставь код на другом.</div>
-        <div style="display:flex; gap:5px; margin-bottom:6px;">
-          <input class="nick-input" id="topCodeInput" placeholder="Код общего ТОПа..." style="padding:7px 9px; font-size:12px;">
-          <button class="btn btn-primary" id="btnConnectTop" style="padding:7px 10px; font-size:12px;">Войти</button>
-        </div>
-        <button class="btn btn-primary" id="btnCreateTop" style="width:100%; padding:8px; font-size:12px;">☁️ Создать общий ТОП</button>
+      return;
+    }
+    box.innerHTML = `
+      ☁️ <b>Единый облачный ТОП подключён</b><br>
+      ID: <code>${escapeHtml(cloudId)}</code> · Статус: ${cloudOnline ? '🟢 онлайн' : '🟡 ожидание'}
+    `;
+  }
+
+  function renderTopList() {
+    const listEl = document.getElementById('topList');
+    if (!listEl) return;
+
+    const entries = Object.entries(globalPlayers).map(([uid, v]) => {
+      const arcade = Number(v.arcade) || 0;
+      const sniper = Number(v.sniper) || 0;
+      const snow = Number(v.snow) || 0;
+      const xp = Number(v.xp) || 0;
+      const total = arcade + sniper + xp;
+      return { uid, name: v.name || 'Игрок', arcade, sniper, snow, xp, total };
+    });
+
+    entries.sort((a, b) => {
+      const key = topCategory === 'total' ? 'total' : topCategory;
+      return (b[key] || 0) - (a[key] || 0);
+    });
+
+    const medals = ['🥇', '🥈', '🥉'];
+    listEl.innerHTML = '';
+
+    if (entries.length === 0) {
+      listEl.innerHTML = '<p style="color:#9fb8d6;margin:18px 0;">Пока пусто — сыграй и попади в ТОП!</p>';
+      return;
+    }
+
+    const myIndex = entries.findIndex(e => e.uid === PLAYER_ID);
+    const topSlice = entries.slice(0, 20);
+
+    function makeRow(e, idx) {
+      const row = document.createElement('div');
+      row.className = 'top-row ' + (e.uid === PLAYER_ID ? 'me' : '');
+      const val = topCategory === 'arcade' ? `🎁 ${e.arcade}` :
+                  topCategory === 'sniper' ? `⛄ ${e.sniper}` :
+                  topCategory === 'snow' ? `❄️ ${e.snow}` :
+                  topCategory === 'xp' ? `⚡ ${e.xp}` : `⭐ ${e.total}`;
+      row.innerHTML = `
+        <div><span class="medal">${medals[idx] || (idx + 1) + '.'}</span><b>${escapeHtml(e.name)}</b>${e.uid === PLAYER_ID ? ' <span style="color:#ffd166">(ты)</span>' : ''}</div>
+        <div style="font-weight:800;color:#ffd166">${val}</div>
       `;
-      document.getElementById('btnCreateTop').onclick = () => createCloudTop();
-      document.getElementById('btnConnectTop').onclick = async () => {
-        const raw = document.getElementById('topCodeInput').value;
-        const parsed = parseCloudCode(raw);
-        if (!parsed) { tgAlert('Неверный код! Скопируй код или ссылку из первого аккаунта.'); return; }
-        setCloudSettings(parsed.provider, parsed.id);
-        await syncCloudTop(true);
-        showToast('🔗 Подключено к общему ТОПу!');
-        haptic('success');
-      };
+      return row;
+    }
+
+    topSlice.forEach((e, idx) => listEl.appendChild(makeRow(e, idx)));
+
+    if (myIndex >= 20) {
+      const sep = document.createElement('div');
+      sep.style.cssText = 'color:#9fb8d6;font-size:12px;margin:6px 0;';
+      sep.textContent = '• • •';
+      listEl.appendChild(sep);
+      listEl.appendChild(makeRow(entries[myIndex], myIndex));
     }
   }
 
   // ═══════════════════════════════════════════════════════
-  // 5. CANVAS & ФОН
+  // 6. CANVAS & ФОН
   // ═══════════════════════════════════════════════════════
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
@@ -889,6 +781,7 @@
   const state = { mode: 'tree', time: 0, shakeX: 0, shakeY: 0, shakeMag: 0 };
   const particles = [];
   const floatTexts = [];
+  const shootingStars = [];
 
   function spawnParticles(x, y, color, count = 12, speed = 3.5, size = 3) {
     for (let i = 0; i < count; i++) {
@@ -915,7 +808,7 @@
   }
 
   const stars = [];
-  for (let i = 0; i < 85; i++) {
+  for (let i = 0; i < 95; i++) {
     stars.push({ x: Math.random(), y: Math.random() * 0.55, r: 0.6 + Math.random() * 1.7, phase: Math.random() * Math.PI * 2, speed: 1 + Math.random() * 2.5 });
   }
   const snowLayers = [
@@ -941,13 +834,16 @@
     if (save.bgMode === 1) {
       sky.addColorStop(0, '#1a0b2e'); sky.addColorStop(0.45, '#4a1c5c'); sky.addColorStop(0.8, '#9e3d5c'); sky.addColorStop(1, '#d97b6c');
     } else if (save.bgMode === 2) {
-      sky.addColorStop(0, '#0a1622'); sky.addColorStop(0.5, '#1c3144'); sky.addColorStop(1, '#3b5870');
+      sky.addColorStop(0, '#08131e'); sky.addColorStop(0.5, '#1a2c3d'); sky.addColorStop(1, '#324c63');
+    } else if (save.bgMode === 3) {
+      sky.addColorStop(0, '#031526'); sky.addColorStop(0.5, '#083b5c'); sky.addColorStop(1, '#1d6f8a');
     } else {
       sky.addColorStop(0, '#040d1a'); sky.addColorStop(0.45, '#0a213a'); sky.addColorStop(0.78, '#143654'); sky.addColorStop(1, '#1e4b6e');
     }
     c.fillStyle = sky;
     c.fillRect(0, 0, W, H);
 
+    // Луна
     const mx = W * 0.82, my = H * 0.14;
     const mg = c.createRadialGradient(mx, my, 8, mx, my, 90);
     mg.addColorStop(0, 'rgba(255,250,220,0.95)');
@@ -971,6 +867,7 @@
     drawMountainLayer(H * 0.64, 85, save.bgMode === 1 ? '#3a1c4a' : '#1b3a59', save.bgMode === 1 ? '#1a0b2e' : '#0d2238', 0.4);
     drawMountainLayer(H * 0.73, 58, save.bgMode === 1 ? '#5b285e' : '#274e73', save.bgMode === 1 ? '#241136' : '#122b44', 1.7);
 
+    // Деревня
     const villageY = H * 0.75;
     for (let i = 0; i < 5; i++) {
       const hx = W * (0.12 + i * 0.19) + Math.sin(i * 3.1) * 18;
@@ -984,6 +881,7 @@
       c.fillRect(hx + hw * 0.6, villageY - hh * 0.68, 8, 10);
     }
 
+    // Сугробы
     const snowGrad = c.createLinearGradient(0, H * 0.78, 0, H);
     snowGrad.addColorStop(0, '#eaf5ff'); snowGrad.addColorStop(1, '#b7d3eb');
     c.fillStyle = snowGrad; c.beginPath(); c.moveTo(0, H); c.lineTo(0, H * 0.82);
@@ -994,12 +892,42 @@
 
   function drawDynamicBackground(dt, t) {
     ctx.drawImage(bgCache, 0, 0, W, H);
+
+    // Звёзды
     for (const st of stars) {
       const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 * st.speed + st.phase));
       ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
       ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2); ctx.fill();
     }
-    if (save.bgMode === 0 || save.bgMode === 2) {
+
+    // Падающие звёзды
+    if (Math.random() < dt * 0.35 && shootingStars.length < 3) {
+      shootingStars.push({
+        x: W * (0.1 + Math.random() * 0.8),
+        y: H * (0.04 + Math.random() * 0.22),
+        vx: -180 - Math.random() * 120,
+        vy: 90 + Math.random() * 70,
+        life: 0.9
+      });
+    }
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+      const ss = shootingStars[i];
+      ss.x += ss.vx * dt;
+      ss.y += ss.vy * dt;
+      ss.life -= dt;
+      if (ss.life <= 0) { shootingStars.splice(i, 1); continue; }
+      ctx.save();
+      ctx.strokeStyle = `rgba(255,240,190,${ss.life})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(ss.x, ss.y);
+      ctx.lineTo(ss.x - ss.vx * 0.08, ss.y - ss.vy * 0.08);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Аврора
+    if (save.bgMode === 0 || save.bgMode === 2 || save.bgMode === 3) {
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
       for (let band = 0; band < 3; band++) {
@@ -1011,7 +939,11 @@
           ctx.lineTo(x, y);
         }
         const grad = ctx.createLinearGradient(0, yBase - 30, 0, yBase + 110);
-        const cols = [
+        const cols = save.bgMode === 3 ? [
+          ['rgba(144,224,239,0.22)', 'rgba(76,201,240,0)'],
+          ['rgba(255,209,102,0.14)', 'rgba(144,224,239,0)'],
+          ['rgba(76,201,240,0.18)', 'rgba(0,0,0,0)']
+        ] : [
           ['rgba(76,201,240,0.16)', 'rgba(46,196,182,0)'],
           ['rgba(114,9,183,0.12)', 'rgba(76,201,240,0)'],
           ['rgba(82,183,136,0.12)', 'rgba(114,9,183,0)']
@@ -1021,6 +953,8 @@
       }
       ctx.restore();
     }
+
+    // Снег
     const wind = save.bgMode === 2 ? 2.2 : 1;
     for (const fl of snowflakes) {
       const layer = snowLayers[fl.layer];
@@ -1035,7 +969,7 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 6. ЁЛКА
+  // 7. МАГАЗИН: ТЕМЫ, СКИНЫ, ФОН, ПРОКАЧКА
   // ═══════════════════════════════════════════════════════
   const THEMES = [
     { id: 'classic', name: 'Изумрудная', price: 0, colors: ['#0f522c', '#1f8248', '#2da55e', '#146135'] },
@@ -1061,6 +995,19 @@
     { id: 'gold', emoji: '✨', name: 'Золотой', price: 140, color: '#ffd166' },
     { id: 'fire', emoji: '🔥', name: 'Огненный', price: 190, color: '#ff7b00' }
   ];
+  const BG_MODES = [
+    { id: 0, emoji: '🌌', name: 'Ночь-Аврора', price: 0 },
+    { id: 1, emoji: '🌅', name: 'Закат', price: 0 },
+    { id: 2, emoji: '🌪️', name: 'Метель', price: 0 },
+    { id: 3, emoji: '💎', name: 'Ледяное сияние', price: 0 }
+  ];
+  const UPGRADES = [
+    { id: 'timer', emoji: '⏱️', name: 'Таймер +', desc: '+5 сек к раунду', max: 3, basePrice: 70 },
+    { id: 'magnet', emoji: '🧲', name: 'Магнит +', desc: '+15% радиус', max: 3, basePrice: 80 },
+    { id: 'shield', emoji: '🛡️', name: 'Щит +', desc: '+2 сек щита', max: 3, basePrice: 80 },
+    { id: 'income', emoji: '💰', name: 'Доход +', desc: '+25% снежинок', max: 3, basePrice: 100 }
+  ];
+
   const ORNAMENT_TYPES = {
     ball_red: { color: '#ff4d6d', baseColor: '#e63946' },
     ball_gold: { color: '#ffd166', baseColor: '#ffca3a' },
@@ -1165,8 +1112,8 @@
 
     const info = ORNAMENT_TYPES[selectedOrnament] || ORNAMENT_TYPES.ball_red;
     spawnParticles(best.slot.x, best.slot.y, info.color, 12, 2.8, 2.5);
-    spawnFloatText(best.slot.x, best.slot.y - 16, '+2 ❄️', '#90e0ef');
-    addSnow(2);
+    const gained = addSnow(2);
+    spawnFloatText(best.slot.x, best.slot.y - 16, `+${gained} ❄️`, '#90e0ef');
     addXP(5);
     save.stats.totalOrnamentsPlaced++;
     save.quests.ornaments++;
@@ -1178,7 +1125,7 @@
       treeFinished = true;
       save.stats.treesDone++;
       unlockAchievement('tree_master');
-      addSnow(50);
+      const bonus = addSnow(50);
       addXP(40);
       sfxWin();
       haptic('success');
@@ -1186,7 +1133,7 @@
         setTimeout(() => spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.16 + Math.random() * 0.32)), i * 130);
       }
       scheduleCloudPush();
-      showResultModal('🎉 Ёлка наряжена!', 'Все 20 украшений на месте! +50 ❄️ и +40 XP!', () => resetTree());
+      showResultModal('🎉 Ёлка наряжена!', `Все 20 украшений на месте! +${bonus} ❄️ и +40 XP!`, () => resetTree());
     }
     updateHUD();
   }
@@ -1199,8 +1146,7 @@
     for (let i = 0; i < 18; i++) {
       spawnParticles(treeGeom.cx + (Math.random() - 0.5) * treeGeom.width, treeGeom.topY + Math.random() * treeGeom.height * 0.8, '#ffffff', 2, 3, 2.2);
     }
-    const bonus = Math.floor(Math.random() * 4) + 2;
-    addSnow(bonus);
+    const bonus = addSnow(Math.floor(Math.random() * 4) + 2);
     addXP(3);
     spawnFloatText(treeGeom.cx, treeGeom.topY + 30, `+${bonus} ❄️`, '#90e0ef');
     persist();
@@ -1231,9 +1177,11 @@
     ctx.translate(cx + swayX, 0);
     drawGiftsUnderTree(topY + height + 10, width);
 
+    // Ствол
     ctx.fillStyle = '#5c3d2e';
     ctx.fillRect(-16, topY + height - 12, 32, height * 0.16 + 12);
 
+    // Ярусы
     const tiers = 6;
     for (let i = 0; i < tiers; i++) {
       const t0 = i / tiers, t1 = (i + 1.3) / tiers;
@@ -1259,6 +1207,7 @@
 
     drawTreeLights(t, height, width);
 
+    // Звезда
     const pulse = 1 + Math.sin(t * 0.004) * 0.08;
     ctx.save();
     ctx.translate(0, topY + 4);
@@ -1268,6 +1217,7 @@
     ctx.fillText('⭐', 0, 0);
     ctx.restore();
 
+    // Игрушки
     for (const o of treeOrnaments) {
       const targetX = o.slot.x - cx, targetY = o.slot.y;
       const force = -0.025 * Math.sin(o.angle) - treeShakeAmp * 0.002 * Math.cos(o.angle);
@@ -1303,14 +1253,29 @@
   }
 
   function drawTreeLights(t, height, width) {
-    const count = 18, mode = save.lightMode;
+    const count = 20, mode = save.lightMode;
+
+    // Провод гирлянды-спирали
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const frac = i / 40;
+      const y = treeGeom.topY + height * (0.13 + frac * 0.77);
+      const halfW = width * (0.08 + frac * 0.40);
+      const x = Math.sin(frac * Math.PI * 6) * halfW * 0.82;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+
     for (let i = 0; i < count; i++) {
       const frac = (i + 0.5) / count;
-      const y = treeGeom.topY + height * (0.14 + frac * 0.76);
-      const halfW = width * (0.08 + frac * 0.38);
-      const side = i % 2 === 0 ? -1 : 1;
-      const x = side * halfW * 0.78 * Math.cos(frac * Math.PI * 2.5);
-      const yPos = y + Math.sin(i * 1.3) * 10;
+      const y = treeGeom.topY + height * (0.13 + frac * 0.77);
+      const halfW = width * (0.08 + frac * 0.40);
+      const x = Math.sin(frac * Math.PI * 6) * halfW * 0.82;
       let color, alpha = 0.9;
       if (mode === 0) {
         color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'][i % 4];
@@ -1320,14 +1285,14 @@
         color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'][i % 4];
         alpha = i === active ? 1 : 0.2;
       } else if (mode === 2) {
-        color = `hsl(${(i * 22 + t * 0.06) % 360}, 95%, 62%)`;
+        color = `hsl(${(i * 20 + t * 0.06) % 360}, 95%, 62%)`;
       } else {
         color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#b5179e'][Math.floor(t * 0.012 + i) % 4];
         alpha = 0.55 + 0.45 * Math.sin(t * 0.02 + i * 2);
       }
       ctx.save();
       ctx.globalAlpha = alpha; ctx.shadowColor = color; ctx.shadowBlur = 12;
-      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, yPos, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
   }
@@ -1366,7 +1331,7 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 7. АРКАДА
+  // 8. АРКАДА
   // ═══════════════════════════════════════════════════════
   const arcade = {
     active: false, score: 0, lives: 3, timeLeft: 50, combo: 0,
@@ -1375,7 +1340,8 @@
   };
 
   function startArcade() {
-    arcade.active = true; arcade.score = 0; arcade.lives = 3; arcade.timeLeft = 50;
+    const bonusTime = (save.upgrades.timer || 0) * 5;
+    arcade.active = true; arcade.score = 0; arcade.lives = 3; arcade.timeLeft = 50 + bonusTime;
     arcade.combo = 0; arcade.playerX = W / 2; arcade.targetX = W / 2;
     arcade.playerTilt = 0; arcade.spawnTimer = 0; arcade.items = []; arcade.trail = [];
     arcade.powerups = { magnet: 0, shield: 0, double: 0, slow: 0 };
@@ -1388,7 +1354,7 @@
     arcade.active = false;
     const isRecord = arcade.score > save.bestArcade;
     if (isRecord) { save.bestArcade = arcade.score; unlockAchievement('arcade_150'); }
-    addSnow(Math.max(0, Math.floor(arcade.score / 2)));
+    const snowGain = addSnow(Math.max(0, Math.floor(arcade.score / 2)));
     addXP(Math.max(5, Math.floor(arcade.score / 3)));
     persist();
     syncCloudTop(false);
@@ -1396,7 +1362,7 @@
     sfxWin();
     showResultModal(
       arcade.lives <= 0 ? '💥 Сани разбились!' : '⏰ Время вышло!',
-      `Счёт: ${arcade.score} 🏆\nРекорд: ${save.bestArcade} 🏆\nВ копилку: +${Math.floor(arcade.score / 2)} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
+      `Счёт: ${arcade.score} 🏆\nРекорд: ${save.bestArcade} 🏆\nВ копилку: +${snowGain} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
       () => startArcade()
     );
     updateHUD();
@@ -1417,9 +1383,10 @@
       const gifts = ['🎁', '🧸', '🍬', '🔔'];
       emoji = gifts[Math.floor(Math.random() * gifts.length)];
     }
+    const totalTime = 50 + (save.upgrades.timer || 0) * 5;
     arcade.items.push({
       x: 34 + Math.random() * Math.max(40, W - 68), y: -36,
-      vy: 125 + Math.random() * 115 + (50 - arcade.timeLeft) * 2.1,
+      vy: 125 + Math.random() * 115 + (totalTime - arcade.timeLeft) * 2.1,
       emoji, type, points, color, radius: 20, phase: Math.random() * Math.PI * 2
     });
   }
@@ -1428,6 +1395,7 @@
     if (!arcade.active) return;
     const slowFactor = arcade.powerups.slow > 0 ? 0.55 : 1;
     const gdt = dt * slowFactor;
+    const totalTime = 50 + (save.upgrades.timer || 0) * 5;
 
     arcade.timeLeft -= dt;
     if (arcade.timeLeft <= 0) { arcade.timeLeft = 0; endArcade(); return; }
@@ -1448,9 +1416,10 @@
     arcade.spawnTimer -= gdt;
     if (arcade.spawnTimer <= 0) {
       spawnArcadeItem();
-      arcade.spawnTimer = Math.max(0.26, 0.68 - (50 - arcade.timeLeft) * 0.009);
+      arcade.spawnTimer = Math.max(0.26, 0.68 - (totalTime - arcade.timeLeft) * 0.009);
     }
 
+    const magnetRadius = 115 + (save.upgrades.magnet || 0) * 18;
     if (arcade.powerups.shield > 0) {
       ctx.save();
       ctx.strokeStyle = 'rgba(128,237,153,0.8)'; ctx.lineWidth = 3;
@@ -1460,7 +1429,7 @@
     if (arcade.powerups.magnet > 0) {
       ctx.save();
       ctx.strokeStyle = 'rgba(76,201,240,0.35)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(arcade.playerX, py, 115, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(arcade.playerX, py, magnetRadius, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
 
@@ -1495,8 +1464,9 @@
           }
           arcade.items.splice(i, 1);
         } else {
-          if (it.type === 'magnet') arcade.powerups.magnet = 7;
-          if (it.type === 'shield') arcade.powerups.shield = 10;
+          const shieldBonus = (save.upgrades.shield || 0) * 2;
+          if (it.type === 'magnet') arcade.powerups.magnet = 7 + (save.upgrades.magnet || 0);
+          if (it.type === 'shield') arcade.powerups.shield = 10 + shieldBonus;
           if (it.type === 'double') arcade.powerups.double = 8;
           if (it.type === 'slow') arcade.powerups.slow = 6;
           const mult = (1 + Math.min(arcade.combo, 6) * 0.5) * (arcade.powerups.double > 0 ? 2 : 1);
@@ -1533,6 +1503,10 @@
     ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 20;
     ctx.font = '48px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(skin.emoji, 0, 0);
+    // Сани и олень
+    ctx.font = '26px serif';
+    ctx.fillText('🛷', 26, 14);
+    ctx.fillText('🦌', -28, 10);
     ctx.restore();
 
     if (arcade.combo > 1) {
@@ -1551,17 +1525,18 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 8. ТИР
+  // 9. ТИР
   // ═══════════════════════════════════════════════════════
   const sniper = {
     active: false, score: 0, timeLeft: 35, combo: 0,
-    targets: [], snowballs: [], spawnTimer: 0,
+    targets: [], snowballs: [], spawnTimer: 0, recoil: 0,
     crosshair: { x: 0, y: 0, visible: false }
   };
 
   function startSniper() {
-    sniper.active = true; sniper.score = 0; sniper.timeLeft = 35; sniper.combo = 0;
-    sniper.targets = []; sniper.snowballs = []; sniper.spawnTimer = 0;
+    const bonusTime = (save.upgrades.timer || 0) * 5;
+    sniper.active = true; sniper.score = 0; sniper.timeLeft = 35 + bonusTime; sniper.combo = 0;
+    sniper.targets = []; sniper.snowballs = []; sniper.spawnTimer = 0; sniper.recoil = 0;
     sniper.crosshair = { x: W / 2, y: H * 0.45, visible: false };
     save.stats.sniperGames++;
     persist();
@@ -1572,7 +1547,7 @@
     sniper.active = false;
     const isRecord = sniper.score > save.bestSniper;
     if (isRecord) { save.bestSniper = sniper.score; unlockAchievement('sniper_100'); }
-    addSnow(Math.max(0, Math.floor(sniper.score / 2)));
+    const snowGain = addSnow(Math.max(0, Math.floor(sniper.score / 2)));
     addXP(Math.max(5, Math.floor(sniper.score / 3)));
     persist();
     syncCloudTop(false);
@@ -1580,7 +1555,7 @@
     sfxWin();
     showResultModal(
       '⛄ Смена окончена!',
-      `Счёт: ${sniper.score} 🎯\nРекорд: ${save.bestSniper} 🎯\nВ копилку: +${Math.floor(sniper.score / 2)} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
+      `Счёт: ${sniper.score} 🎯\nРекорд: ${save.bestSniper} 🎯\nВ копилку: +${snowGain} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
       () => startSniper()
     );
     updateHUD();
@@ -1589,10 +1564,12 @@
   function spawnSniperTarget() {
     const r = Math.random();
     let kind = 'star', emoji = '⭐', points = 15, color = '#ffd166';
-    if (r > 0.88) { kind = 'grinch'; emoji = '👹'; points = 25; color = '#52b788'; }
-    else if (r > 0.72) { kind = 'deer'; emoji = '🦌'; points = 10; color = '#ffb703'; }
-    else if (r > 0.58) { kind = 'snowman'; emoji = '⛄'; points = 12; color = '#90e0ef'; }
-    else if (r > 0.44) { kind = 'gift'; emoji = '🎁'; points = 15; color = '#ff595e'; }
+    if (r > 0.90) { kind = 'bomb'; emoji = '💣'; points = -10; color = '#ff4d6d'; }
+    else if (r > 0.80) { kind = 'friend'; emoji = '🐧'; points = -10; color = '#4cc9f0'; }
+    else if (r > 0.68) { kind = 'grinch'; emoji = '👹'; points = 25; color = '#52b788'; }
+    else if (r > 0.54) { kind = 'deer'; emoji = '🦌'; points = 10; color = '#ffb703'; }
+    else if (r > 0.40) { kind = 'snowman'; emoji = '⛄'; points = 12; color = '#90e0ef'; }
+    else if (r > 0.26) { kind = 'gift'; emoji = '🎁'; points = 15; color = '#ff595e'; }
     const fromLeft = Math.random() < 0.5;
     const yBase = H * (0.22 + Math.random() * 0.42);
     const speed = 95 + Math.random() * 85;
@@ -1612,21 +1589,24 @@
     const skin = SNOW_SKINS.find(s => s.id === save.snowSkin) || SNOW_SKINS[0];
     sniper.snowballs.push({
       x: startX, y: startY, vx: (dx / dist) * speed, vy: (dy / dist) * speed,
-      radius: skin.id === 'fire' ? 14 : 11, life: 1.4, color: skin.color, skinId: skin.id
+      radius: skin.id === 'fire' ? 14 : 11, life: 1.4, color: skin.color
     });
+    sniper.recoil = 10;
     sfxThrow();
     haptic('light');
   }
 
   function drawSniperMode(t, dt) {
     if (!sniper.active) return;
+    const totalTime = 35 + (save.upgrades.timer || 0) * 5;
     sniper.timeLeft -= dt;
     if (sniper.timeLeft <= 0) { sniper.timeLeft = 0; endSniper(); return; }
+    if (sniper.recoil > 0) sniper.recoil = Math.max(0, sniper.recoil - dt * 40);
 
     sniper.spawnTimer -= dt;
     if (sniper.spawnTimer <= 0) {
       spawnSniperTarget();
-      sniper.spawnTimer = Math.max(0.42, 0.95 - (35 - sniper.timeLeft) * 0.012);
+      sniper.spawnTimer = Math.max(0.42, 0.95 - (totalTime - sniper.timeLeft) * 0.012);
     }
 
     for (let i = sniper.targets.length - 1; i >= 0; i--) {
@@ -1654,17 +1634,27 @@
       for (let j = sniper.targets.length - 1; j >= 0; j--) {
         const tgItem = sniper.targets[j];
         if (Math.hypot(sb.x - tgItem.x, sb.y - tgItem.y) < tgItem.radius + sb.radius) {
-          hit = true; sniper.combo++;
-          const mult = 1 + Math.min(sniper.combo, 6) * 0.4;
-          const gain = Math.round(tgItem.points * mult);
-          sniper.score += gain;
-          save.stats.totalTargetsHit++;
-          save.quests.targets++;
-          persist();
-          spawnParticles(tgItem.x, tgItem.y, '#fff', 20, 4.2, 3);
-          spawnParticles(tgItem.x, tgItem.y, tgItem.color, 12, 3, 2.5);
-          spawnFloatText(tgItem.x, tgItem.y - 12, `+${gain}`, tgItem.color);
-          sfxCatch(sniper.combo); haptic('light');
+          hit = true;
+          if (tgItem.points < 0) {
+            sniper.combo = 0;
+            const pen = Math.max(-20, Math.round(tgItem.points * (1 + Math.min(sniper.combo, 4) * 0.2)));
+            sniper.score = Math.max(0, sniper.score + pen);
+            spawnParticles(tgItem.x, tgItem.y, '#ff4d6d', 16, 4, 3);
+            spawnFloatText(tgItem.x, tgItem.y - 12, `${pen}`, '#ff4d6d');
+            sfxExplode(); haptic('error');
+          } else {
+            sniper.combo++;
+            const mult = 1 + Math.min(sniper.combo, 6) * 0.4;
+            const gain = Math.round(tgItem.points * mult);
+            sniper.score += gain;
+            save.stats.totalTargetsHit++;
+            save.quests.targets++;
+            persist();
+            spawnParticles(tgItem.x, tgItem.y, '#fff', 20, 4.2, 3);
+            spawnParticles(tgItem.x, tgItem.y, tgItem.color, 12, 3, 2.5);
+            spawnFloatText(tgItem.x, tgItem.y - 12, `+${gain}`, tgItem.color);
+            sfxCatch(sniper.combo); haptic('light');
+          }
           sniper.targets.splice(j, 1);
           updateHUD();
           break;
@@ -1674,7 +1664,7 @@
     }
 
     ctx.save();
-    ctx.translate(W / 2, H * 0.87);
+    ctx.translate(W / 2, H * 0.87 + sniper.recoil * 0.3);
     ctx.shadowColor = '#90e0ef'; ctx.shadowBlur = 16;
     ctx.font = '46px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('⛄', 0, 0);
@@ -1740,7 +1730,7 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 9. UI
+  // 10. UI, МАГАЗИН, ПРОФИЛЬ
   // ═══════════════════════════════════════════════════════
   const snowPill = document.getElementById('snowPill');
   const rankPill = document.getElementById('rankPill');
@@ -1775,7 +1765,8 @@
     { id: 'sniper_100', title: '🎯 Снайпер зимы', desc: 'Набери 100 очков в Тире' },
     { id: 'rich_500', title: '💎 Снежный магнат', desc: 'Накопи 500 ❄️' },
     { id: 'shaker', title: '🌨️ Метельщик', desc: 'Тряхни ёлку 5 раз' },
-    { id: 'collector', title: '🎨 Модник', desc: 'Купи любую тему ёлки' }
+    { id: 'collector', title: '🎨 Модник', desc: 'Купи любую тему ёлки' },
+    { id: 'upgrader', title: '⚡ Техномаг', desc: 'Купи любой бустер' }
   ];
 
   function unlockAchievement(id) {
@@ -1840,6 +1831,43 @@
         save.snow -= sk.price; save.ownedSnow.push(sk.id); save.snowSkin = sk.id;
         sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush();
       } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${sk.price}.`); }
+    });
+
+    makeGrid('shopBgModes', BG_MODES, save.ownedBg, save.bgMode, (bg) => {
+      initAudio();
+      save.bgMode = bg.id;
+      renderStaticBackground();
+      sfxClick();
+      persist();
+      renderShop();
+    });
+
+    // Прокачка
+    const upEl = document.getElementById('shopUpgrades');
+    upEl.innerHTML = '';
+    UPGRADES.forEach(u => {
+      const lvl = save.upgrades[u.id] || 0;
+      const maxed = lvl >= u.max;
+      const price = u.basePrice + lvl * 60;
+      const div = document.createElement('div');
+      div.className = `shop-item ${maxed ? 'equipped' : ''}`;
+      div.innerHTML = `
+        <div class="title">${u.emoji} ${u.name} (${lvl}/${u.max})</div>
+        <div class="price">${maxed ? '✅ Максимум' : `❄️ ${price} · ${u.desc}`}</div>
+      `;
+      div.onclick = () => {
+        initAudio();
+        if (maxed) return;
+        if (save.snow >= price) {
+          save.snow -= price;
+          save.upgrades[u.id] = lvl + 1;
+          unlockAchievement('upgrader');
+          sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush();
+        } else {
+          haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${price}.`);
+        }
+      };
+      upEl.appendChild(div);
     });
   }
 
@@ -1988,8 +2016,8 @@
     renderCloudBox();
     if (cloudId) syncCloudTop(true);
     else {
-      globalPlayers = { [PLAYER_ID]: buildMyEntry() };
-      document.getElementById('topStatus').textContent = '⚠️ Локальный режим (виден только этот аккаунт)';
+      globalPlayers = mergeMyEntry(globalPlayers);
+      document.getElementById('topStatus').textContent = '⚠️ Вставь SHARED_CLOUD_ID в код игры для общего ТОПа';
       renderTopList();
     }
   };
@@ -2052,23 +2080,26 @@
     if ((save.stats.shakes || 0) >= 5) unlockAchievement('shaker');
   }, 1500);
 
-  // Авто-синхронизация раз в 15 секунд, если облако подключено
+  // Автосинхронизация общего ТОПа каждые 10 сек при открытом окне ТОПа
   setInterval(() => {
-    if (cloudId && !cloudBusy) syncCloudTop(false);
-  }, 15000);
+    const topOpen = document.getElementById('topModal').classList.contains('show');
+    if (topOpen && cloudId && !cloudBusy) syncCloudTop(false);
+  }, 10000);
 
   // ═══════════════════════════════════════════════════════
-  // 10. СТАРТ
+  // 11. СТАРТ
   // ═══════════════════════════════════════════════════════
   resize();
   rebuildOrnamentsFromSave();
   syncAudioButtons();
   switchMode('tree');
   startMusicLoop();
+  renderCloudBox();
+
   if (cloudId) {
     syncCloudTop(false);
   } else {
-    globalPlayers = { [PLAYER_ID]: buildMyEntry() };
+    globalPlayers = mergeMyEntry(globalPlayers);
   }
   requestAnimationFrame(loop);
 })();
