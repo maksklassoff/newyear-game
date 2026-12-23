@@ -333,28 +333,26 @@
   'use strict';
 
   // ═══════════════════════════════════════════════════════
-  // 1. НАСТРОЙКА ОБЩЕГО ТОПА (KVdb.io — БЕЗ API-КЛЮЧА)
+  // 1. НАСТРОЙКА ОБЩЕГО ТОПА (LITEDB — БЕЗ РЕГИСТРАЦИИ)
   // ═══════════════════════════════════════════════════════
-  // 1) Открой игру, зайди в 🏆 ТОП -> нажми «⚡ Создать общий ТОП».
-  // 2) Скопируй полученный ID вида kv:AbCdEf123456.
-  // 3) Вставь его сюда вместо текста ниже и сохрани файл в GitHub.
-  const SHARED_CLOUD_ID = "ВСТАВЬ_СЮДА_ID_ВИДА_kv:xxxxxx";
+  // ⚠️ ВАЖНО: Придумай и вставь сюда уникальный ID (латиница, цифры, _)
+  // Пример: "newyear_top_2026_xyz"
+  // Этот ID должен быть ОДИНАКОВЫМ для всех игроков!
+  const SHARED_CLOUD_ID = "ВСТАВЬ_СЮДА_СВОЙ_УНИКАЛЬНЫЙ_ID";
 
-  // Поддержка ссылки вида ?top=kv:xxxxxx
+  const LITEDB_BASE_URL = "https://litedb.vercel.app/db";
+
+  // Поддержка ссылки вида ?top=МОЙ_ID
   let cloudId = "";
   (function initCloudFromConfigOrUrl() {
     try {
       const params = new URLSearchParams(window.location.search);
       const fromUrl = params.get('top');
-      if (fromUrl) {
-        cloudId = fromUrl.trim();
-        return;
-      }
+      if (fromUrl) { cloudId = fromUrl.trim(); return; }
     } catch (e) {}
-    const saved = localStorage.getItem('ny_shared_cloud_id') || '';
     const cfg = SHARED_CLOUD_ID && !SHARED_CLOUD_ID.startsWith('ВСТАВЬ')
       ? SHARED_CLOUD_ID.trim() : '';
-    cloudId = cfg || saved || '';
+    cloudId = cfg || localStorage.getItem('ny_shared_cloud_id') || '';
   })();
 
   // ═══════════════════════════════════════════════════════
@@ -618,50 +616,13 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 5. ОБЩИЙ ОБЛАЧНЫЙ ТОП (KVdb.io + резерв JSONBlob)
+  // 5. ОБЩИЙ ОБЛАЧНЫЙ ТОП (LITEDB)
   // ═══════════════════════════════════════════════════════
   let globalPlayers = {};
   let topCategory = 'total';
   let cloudBusy = false;
   let cloudOnline = false;
   let lastCloudError = '';
-
-  function parseCloudId(raw) {
-    if (!raw) return null;
-    let s = String(raw).trim();
-    if (s.startsWith('http')) {
-      try {
-        const u = new URL(s);
-        const topQ = u.searchParams.get('top');
-        if (topQ) return parseCloudId(topQ);
-        const mKv = s.match(/kvdb\.io\/([^\/]+)/);
-        if (mKv) return { provider: 'kvdb', id: mKv[1] };
-        const mJb = s.match(/jsonBlob\/(\d+)/);
-        if (mJb) return { provider: 'jsonblob', id: mJb[1] };
-      } catch (e) {}
-    }
-    if (s.startsWith('kv:')) return { provider: 'kvdb', id: s.slice(3).trim() };
-    if (/^\d{10,25}$/.test(s)) return { provider: 'jsonblob', id: s };
-    if (/^[A-Za-z0-9_-]{6,40}$/.test(s)) return { provider: 'kvdb', id: s };
-    return null;
-  }
-
-  function getEndpointInfo() {
-    const parsed = parseCloudId(cloudId);
-    if (!parsed) return null;
-    if (parsed.provider === 'kvdb') {
-      return {
-        provider: 'kvdb',
-        url: `https://kvdb.io/${encodeURIComponent(parsed.id)}/players`,
-        code: 'kv:' + parsed.id
-      };
-    }
-    return {
-      provider: 'jsonblob',
-      url: `https://jsonblob.com/api/jsonBlob/${encodeURIComponent(parsed.id)}`,
-      code: parsed.id
-    };
-  }
 
   function buildMyEntry() {
     return {
@@ -680,36 +641,10 @@
     return out;
   }
 
-  async function createSharedTopOneClick() {
-    if (cloudBusy) return;
-    cloudBusy = true;
-    const st = document.getElementById('topStatus');
-    if (st) st.textContent = '⚡ Создаю общий ТОП...';
-    try {
-      const res = await fetch('https://kvdb.io/', { method: 'POST' });
-      if (!res.ok) throw new Error('KVdb POST HTTP ' + res.status);
-      const bucket = (await res.text()).trim();
-      if (!bucket) throw new Error('Пустой ответ от KVdb');
-      cloudId = 'kv:' + bucket;
-      localStorage.setItem('ny_shared_cloud_id', cloudId);
-      cloudOnline = true;
-      await syncCloudTop(false);
-      showToast('✅ Общий ТОП создан! ID скопирован.');
-      haptic('success');
-      renderCloudBox();
-    } catch (err) {
-      lastCloudError = String(err.message || err);
-      if (st) st.textContent = '❌ Не удалось создать: ' + lastCloudError;
-      tgAlert('Не удалось создать ТОП: ' + lastCloudError);
-    } finally {
-      cloudBusy = false;
-    }
-  }
-
   async function cloudGet() {
-    const info = getEndpointInfo();
-    if (!info) return {};
-    const res = await fetch(info.url, { cache: 'no-store' });
+    if (!cloudId) return {};
+    const url = `${LITEDB_BASE_URL}?id=${encodeURIComponent(cloudId)}`;
+    const res = await fetch(url, { cache: 'no-store' });
     if (res.status === 404) return {};
     if (!res.ok) throw new Error('GET ' + res.status);
     const text = await res.text();
@@ -717,37 +652,27 @@
     let data;
     try { data = JSON.parse(text); } catch (e) { return {}; }
     if (data && data.players && typeof data.players === 'object') return data.players;
-    if (data && typeof data === 'object' && !Array.isArray(data)) {
-      const keys = Object.keys(data);
-      if (keys.length === 0) return {};
-      const first = data[keys[0]];
-      if (first && typeof first === 'object' && ('arcade' in first || 'snow' in first || 'xp' in first)) {
-        return data;
-      }
-    }
     return {};
   }
 
   async function cloudPut(playersObj) {
-    const info = getEndpointInfo();
-    if (!info) return;
-    const body = JSON.stringify({ players: playersObj, updatedAt: Date.now() });
-    const res = await fetch(info.url, {
-      method: 'PUT',
+    if (!cloudId) return;
+    const body = JSON.stringify({
+      id: cloudId,
+      players: playersObj,
+      updatedAt: Date.now()
+    });
+    const res = await fetch(LITEDB_BASE_URL, {
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body
     });
-    if (!res.ok) throw new Error('PUT ' + res.status);
+    if (!res.ok) throw new Error('POST ' + res.status);
   }
 
   async function syncCloudTop(showStatus = true) {
     if (!cloudId || cloudBusy) return;
     const st = document.getElementById('topStatus');
-    const info = getEndpointInfo();
-    if (!info) {
-      if (st) st.textContent = '⚠️ Неверный ID облака: ' + cloudId;
-      return;
-    }
     if (showStatus && st) st.textContent = '☁️ Синхронизация с общим ТОПом...';
     cloudBusy = true;
     try {
@@ -790,56 +715,23 @@
   function renderCloudBox() {
     const box = document.getElementById('cloudBox');
     if (!box) return;
-    const info = getEndpointInfo();
 
-    if (!info) {
+    if (!cloudId) {
       box.innerHTML = `
-        <b>⚠️ Общий ТОП ещё не создан</b><br>
-        Нажми кнопку ниже — игра сама сделает облако (без регистрации и API-ключей) и выдаст ID.
-        <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
-          <button class="btn btn-primary" id="btnCreateCloudTop" style="width:100%; padding:9px;">⚡ Создать общий ТОП в 1 клик</button>
-        </div>
-        <div style="margin-top:8px; color:#9fb8d6;">Или вставь готовый ID (kv:xxxx):</div>
-        <div style="display:flex; gap:6px; margin-top:5px;">
-          <input class="nick-input" id="manualTopInput" placeholder="kv:AbCdEf123456" style="padding:7px 8px; font-size:12px;">
-          <button class="btn btn-secondary" id="btnManualConnect" style="padding:7px 10px; font-size:12px;">Войти</button>
-        </div>
+        <b>⚠️ Общий ТОП не настроен</b><br>
+        Придумай уникальный ID (латиница, цифры) и вставь его в переменную <code>SHARED_CLOUD_ID</code> в коде игры.
       `;
-      document.getElementById('btnCreateCloudTop').onclick = () => createSharedTopOneClick();
-      document.getElementById('btnManualConnect').onclick = async () => {
-        const raw = document.getElementById('manualTopInput').value;
-        const parsed = parseCloudId(raw);
-        if (!parsed) { tgAlert('Неверный ID. Пример: kv:AbCdEf123456'); return; }
-        cloudId = parsed.provider === 'kvdb' ? 'kv:' + parsed.id : parsed.id;
-        localStorage.setItem('ny_shared_cloud_id', cloudId);
-        await syncCloudTop(true);
-        renderCloudBox();
-        showToast('✅ Подключено к общему ТОПу!');
-      };
       return;
     }
 
     box.innerHTML = `
-      ☁️ <b>Общий ТОП подключён</b><br>
-      ID: <code>${escapeHtml(info.code)}</code> · ${cloudOnline ? '🟢 онлайн' : '🟡 нет связи'}
+      ☁️ <b>Общий ТОП подключён (LiteDB)</b><br>
+      ID: <code>${escapeHtml(cloudId)}</code> · ${cloudOnline ? '🟢 онлайн' : '🟡 нет связи'}
       ${lastCloudError ? `<br><span style="color:#ff9f9f">Ошибка: ${escapeHtml(lastCloudError)}</span>` : ''}
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-        <button class="btn btn-secondary" id="btnCopyCloudId" style="padding:6px 9px; font-size:11.5px;">📋 Скопировать ID</button>
-        <button class="btn btn-secondary" id="btnResetCloud" style="padding:6px 9px; font-size:11.5px;">🔌 Сменить</button>
-      </div>
       <div style="margin-top:6px; font-size:10.5px; color:#9fb8d6;">
-        Чтобы ТОП был общим для всех без ввода ID — вставь <code>${escapeHtml(info.code)}</code> в переменную <b>SHARED_CLOUD_ID</b> в коде index.html.
+        Этот ID можно вставить в код игры, чтобы он стал единым для всех.
       </div>
     `;
-    document.getElementById('btnCopyCloudId').onclick = () => copyToClipboard(info.code);
-    document.getElementById('btnResetCloud').onclick = () => {
-      cloudId = '';
-      localStorage.removeItem('ny_shared_cloud_id');
-      globalPlayers = mergeMyEntry({});
-      renderCloudBox();
-      renderTopList();
-      sfxClick();
-    };
   }
 
   function renderTopList() {
@@ -2143,7 +2035,7 @@
     if (cloudId) syncCloudTop(true);
     else {
       globalPlayers = mergeMyEntry(globalPlayers);
-      document.getElementById('topStatus').textContent = '⚠️ Нажми «Создать общий ТОП» ниже';
+      document.getElementById('topStatus').textContent = '⚠️ Вставь SHARED_CLOUD_ID в код игры';
       renderTopList();
     }
   };
