@@ -11,9 +11,6 @@
     --panel: rgba(10, 24, 44, 0.84);
     --panel-border: rgba(255, 255, 255, 0.16);
     --accent: #ffd166;
-    --accent2: #ff595e;
-    --cyan: #4cc9f0;
-    --green: #52b788;
     --text: #f1f7ff;
     --muted: #9fb8d6;
     --safe-top: env(safe-area-inset-top, 0px);
@@ -38,8 +35,7 @@
   .pill {
     background: var(--panel); border: 1px solid var(--panel-border); border-radius: 999px;
     padding: 6px 10px; font-size: 12px; font-weight: 800;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    display: flex; align-items: center; gap: 4px;
+    backdrop-filter: blur(10px); display: flex; align-items: center; gap: 4px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.35); white-space: nowrap;
   }
   .pill.snow { color: #bde0fe; border-color: rgba(144, 224, 239, 0.35); }
@@ -48,7 +44,7 @@
     width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid var(--panel-border); background: var(--panel); color: var(--text);
     font-size: 15px; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; backdrop-filter: blur(10px); transition: transform .12s;
+    cursor: pointer; transition: transform .12s;
   }
   .icon-btn:active { transform: scale(0.9); }
   .icon-btn.off { opacity: 0.5; }
@@ -61,7 +57,7 @@
   .chip {
     background: var(--panel); border: 1px solid var(--panel-border); color: var(--text);
     padding: 7px 11px; border-radius: 12px; font-size: 12px; font-weight: 700;
-    cursor: pointer; backdrop-filter: blur(8px); transition: transform .12s, border-color .2s;
+    cursor: pointer; transition: transform .12s;
     display: flex; align-items: center; gap: 4px;
   }
   .chip:active { transform: scale(0.93); }
@@ -84,7 +80,7 @@
     flex: 1; max-width: 96px; background: var(--panel); border: 1px solid var(--panel-border);
     color: var(--muted); border-radius: 15px; padding: 8px 2px;
     font-size: 11px; font-weight: 800; display: flex; flex-direction: column;
-    align-items: center; gap: 2px; cursor: pointer; backdrop-filter: blur(10px);
+    align-items: center; gap: 2px; cursor: pointer;
     transition: transform .12s, background .2s, color .2s, border-color .2s;
   }
   .dock-btn .ico { font-size: 17px; line-height: 1; }
@@ -96,7 +92,7 @@
 
   .modal-backdrop {
     position: absolute; inset: 0; background: rgba(3, 8, 18, 0.82);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     display: none; align-items: center; justify-content: center; padding: 14px; z-index: 30;
   }
   .modal-backdrop.show { display: flex; }
@@ -121,7 +117,6 @@
   .shop-item.owned { border-color: rgba(82,183,136,0.6); }
   .shop-item.equipped {
     border-color: var(--accent); background: rgba(255,209,102,0.14);
-    box-shadow: 0 0 10px rgba(255,209,102,0.25);
   }
   .shop-item .title { font-size: 12.5px; font-weight: 800; }
   .shop-item .price { font-size: 11.5px; color: #90e0ef; font-weight: 700; }
@@ -147,11 +142,9 @@
     background: linear-gradient(135deg, #2a9d8f, #52b788); border: none; color: #fff;
     border-radius: 9px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
   }
-  .quest-btn:disabled { opacity: 0.45; cursor: default; }
+  .quest-btn:disabled { opacity: 0.45; }
   .modal-actions { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
-  .btn {
-    border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
-  }
+  .btn { border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .btn-primary { background: linear-gradient(135deg, #e63946, #f77f00); color: #fff; }
   .btn-secondary { background: rgba(255,255,255,0.12); color: #fff; }
   .nick-input {
@@ -159,27 +152,21 @@
     background: rgba(0,0,0,0.3); color: #fff; font-size: 13px; outline: none;
   }
   .cloud-box {
-    background: rgba(76, 201, 240, 0.08);
-    border: 1px solid rgba(76, 201, 240, 0.28);
-    border-radius: 14px;
-    padding: 9px 11px;
-    margin-bottom: 10px;
-    text-align: left;
-    font-size: 11.5px;
-    color: #cfe3ff;
+    background: rgba(76, 201, 240, 0.08); border: 1px solid rgba(76, 201, 240, 0.28);
+    border-radius: 14px; padding: 9px 11px; margin-bottom: 10px; text-align: left; font-size: 11.5px;
   }
   .cloud-box code {
     background: rgba(0,0,0,0.35); padding: 2px 5px; border-radius: 6px;
     color: #ffd166; font-size: 11.5px; word-break: break-all;
   }
   .progress-wrap { height: 8px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; margin: 6px 0; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, #4cc9f0, #ffd166); border-radius: 99px; transition: width .3s; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #4cc9f0, #ffd166); border-radius: 99px; }
   #toast {
     position: absolute; top: calc(56px + var(--safe-top)); left: 50%; transform: translateX(-50%) translateY(-10px);
     background: rgba(10, 24, 44, 0.95); border: 1px solid var(--accent); color: #fff;
     padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 40;
-    white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    white-space: nowrap;
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -196,8 +183,8 @@
       <div class="pill" id="modeStatPill">🎄 0/20</div>
     </div>
     <div class="hud-group">
-      <button class="icon-btn" id="musicBtn" title="Музыка">🎵</button>
-      <button class="icon-btn" id="sfxBtn" title="Звуки">🔊</button>
+      <button class="icon-btn" id="musicBtn">🎵</button>
+      <button class="icon-btn" id="sfxBtn">🔊</button>
     </div>
   </div>
 
@@ -242,7 +229,6 @@
     <button class="dock-btn" id="tabProfile"><span class="ico">👤</span>Профиль</button>
   </div>
 
-  <!-- Модалка ТОП -->
   <div class="modal-backdrop" id="topModal">
     <div class="modal-card">
       <h2>🏆 Зал Славы — Общий ТОП</h2>
@@ -265,7 +251,6 @@
     </div>
   </div>
 
-  <!-- Магазин -->
   <div class="modal-backdrop" id="shopModal">
     <div class="modal-card">
       <h2>🛍️ Лавка Деда Мороза</h2>
@@ -288,7 +273,6 @@
     </div>
   </div>
 
-  <!-- Профиль -->
   <div class="modal-backdrop" id="profileModal">
     <div class="modal-card">
       <h2>👤 Профиль и Квесты</h2>
@@ -314,7 +298,6 @@
     </div>
   </div>
 
-  <!-- Результат -->
   <div class="modal-backdrop" id="resultModal">
     <div class="modal-card">
       <h2 id="resTitle">🎉 Победа!</h2>
@@ -333,26 +316,24 @@
   'use strict';
 
   // ═══════════════════════════════════════════════════════
-  // 1. НАСТРОЙКА ОБЩЕГО ТОПА (LITEDB — БЕЗ РЕГИСТРАЦИИ)
+  // 1. ВСТАВЬ СЮДА ID ПОСЛЕ НАЖАТИЯ КНОПКИ В ИГРЕ
   // ═══════════════════════════════════════════════════════
-  // ⚠️ ВАЖНО: Придумай и вставь сюда уникальный ID (латиница, цифры, _)
-  // Пример: "newyear_top_2026_xyz"
-  // Этот ID должен быть ОДИНАКОВЫМ для всех игроков!
-  const SHARED_CLOUD_ID = "happynewyear";
+  // Инструкция:
+  // 1) Сохрани этот код на GitHub.
+  // 2) Зайди в игру -> 🏆 ТОП -> нажми "🌍 Создать общий ТОП".
+  // 3) Скопируй полученный ID (вида js:xxxx или 1234567890).
+  // 4) Вставь его ниже вместо текста и сохрани GitHub ещё раз.
+  const SHARED_TOP_ID = "js:550e8400-e29b...";
 
-  const LITEDB_BASE_URL = "https://litedb.vercel.app/db";
-
-  // Поддержка ссылки вида ?top=МОЙ_ID
   let cloudId = "";
-  (function initCloudFromConfigOrUrl() {
+  (function initCloud() {
     try {
       const params = new URLSearchParams(window.location.search);
       const fromUrl = params.get('top');
       if (fromUrl) { cloudId = fromUrl.trim(); return; }
     } catch (e) {}
-    const cfg = SHARED_CLOUD_ID && !SHARED_CLOUD_ID.startsWith('ВСТАВЬ')
-      ? SHARED_CLOUD_ID.trim() : '';
-    cloudId = cfg || localStorage.getItem('ny_shared_cloud_id') || '';
+    const cfg = SHARED_TOP_ID && !SHARED_TOP_ID.startsWith('ВСТАВЬ') ? SHARED_TOP_ID.trim() : '';
+    cloudId = cfg || localStorage.getItem('ny_top_id_v4') || '';
   })();
 
   // ═══════════════════════════════════════════════════════
@@ -360,12 +341,7 @@
   // ═══════════════════════════════════════════════════════
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   if (tg) {
-    try {
-      tg.ready();
-      tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor('#061322');
-      if (tg.setBackgroundColor) tg.setBackgroundColor('#061322');
-    } catch (e) {}
+    try { tg.ready(); tg.expand(); if (tg.setHeaderColor) tg.setHeaderColor('#061322'); } catch (e) {}
   }
   const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
 
@@ -374,7 +350,6 @@
     try {
       if (kind === 'success') tg.HapticFeedback.notificationOccurred('success');
       else if (kind === 'error') tg.HapticFeedback.notificationOccurred('error');
-      else if (kind === 'warning') tg.HapticFeedback.notificationOccurred('warning');
       else tg.HapticFeedback.impactOccurred(kind);
     } catch (e) {}
   }
@@ -393,12 +368,12 @@
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
   }
-  async function copyToClipboard(text) {
+  async function copyText(text) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
         showToast('📋 Скопировано!');
-        return true;
+        return;
       }
     } catch (e) {}
     try {
@@ -409,10 +384,7 @@
       document.execCommand('copy');
       document.body.removeChild(ta);
       showToast('📋 Скопировано!');
-      return true;
-    } catch (e) {}
-    tgAlert(text);
-    return false;
+    } catch (e) { tgAlert(text); }
   }
   function shareText(text) {
     if (tg) {
@@ -427,7 +399,7 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 3. СОХРАНЕНИЕ, РАНГИ, ИГРОК
+  // 3. СОХРАНЕНИЕ И РАНГИ
   // ═══════════════════════════════════════════════════════
   const RANKS = [
     { xp: 0, name: '☃️ Снеговик-новичок' },
@@ -466,10 +438,7 @@
     ownedBg: [0, 1, 2, 3],
     upgrades: { timer: 0, magnet: 0, shield: 0, income: 0 },
     ornaments: [],
-    stats: {
-      treesDone: 0, arcadeGames: 0, sniperGames: 0, shakes: 0,
-      totalGiftsCaught: 0, totalTargetsHit: 0, totalOrnamentsPlaced: 0, fireworks: 0
-    },
+    stats: { treesDone: 0, arcadeGames: 0, sniperGames: 0, shakes: 0, totalGiftsCaught: 0, totalTargetsHit: 0, totalOrnamentsPlaced: 0, fireworks: 0 },
     achievements: [],
     quests: { date: '', gifts: 0, targets: 0, ornaments: 0, claimed: [] },
     dailyDate: '',
@@ -503,49 +472,30 @@
     } catch (e) {}
     return JSON.parse(JSON.stringify(DEFAULT_SAVE));
   }
-
   function todayStr() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
-  function ensureDailyQuests() {
-    const t = todayStr();
-    if (save.quests.date !== t) {
-      save.quests = { date: t, gifts: 0, targets: 0, ornaments: 0, claimed: [] };
-      persist();
-    }
+  if (save.quests.date !== todayStr()) {
+    save.quests = { date: todayStr(), gifts: 0, targets: 0, ornaments: 0, claimed: [] };
   }
-  ensureDailyQuests();
-
   function persist() {
     try { localStorage.setItem('ny_pro_save_v3', JSON.stringify(save)); } catch (e) {}
   }
-  function getIncomeMult() {
-    return 1 + (save.upgrades.income || 0) * 0.25;
-  }
+  function getIncomeMult() { return 1 + (save.upgrades.income || 0) * 0.25; }
   function addSnow(base) {
     const gained = Math.round(base * (base > 0 ? getIncomeMult() : 1));
     save.snow = Math.max(0, save.snow + gained);
-    persist();
-    updateHUD();
-    return gained;
+    persist(); updateHUD(); return gained;
   }
-  function addXP(n) {
-    save.xp += n;
-    persist();
-    updateHUD();
-  }
+  function addXP(n) { save.xp += n; persist(); updateHUD(); }
   function getRankInfo(xp) {
     let current = RANKS[0], next = RANKS[1];
     for (let i = 0; i < RANKS.length; i++) {
-      if (xp >= RANKS[i].xp) {
-        current = RANKS[i];
-        next = RANKS[i + 1] || null;
-      }
+      if (xp >= RANKS[i].xp) { current = RANKS[i]; next = RANKS[i + 1] || null; }
     }
     const level = RANKS.indexOf(current) + 1;
-    const base = current.xp;
-    const target = next ? next.xp : base + 600;
+    const base = current.xp, target = next ? next.xp : base + 600;
     const prog = Math.min(1, (xp - base) / Math.max(1, target - base));
     return { current, next, level, prog, base, target };
   }
@@ -553,10 +503,7 @@
   // ═══════════════════════════════════════════════════════
   // 4. ЗВУК
   // ═══════════════════════════════════════════════════════
-  let audioCtx = null;
-  let musicTimer = null;
-  let musicStep = 0;
-
+  let audioCtx = null, musicTimer = null, musicStep = 0;
   function initAudio() {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -568,36 +515,18 @@
     if (!save.sfxOn || !audioCtx) return;
     try {
       const t0 = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, t0);
+      const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, t0);
       g.gain.setValueAtTime(vol, t0);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
       osc.connect(g).connect(audioCtx.destination);
-      osc.start(t0);
-      osc.stop(t0 + dur);
+      osc.start(t0); osc.stop(t0 + dur);
     } catch (e) {}
   }
   function sfxClick() { playTone(520, 0.07, 'triangle', 0.06); }
   function sfxPlace() { playTone(784, 0.12, 'triangle', 0.08); playTone(1046, 0.16, 'sine', 0.07, 0.06); }
-  function sfxCatch(combo = 1) { playTone(600 + Math.min(combo, 8) * 55, 0.09, 'sine', 0.07); }
-  function sfxExplode() {
-    if (!save.sfxOn || !audioCtx) return;
-    try {
-      const t0 = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(180, t0);
-      osc.frequency.exponentialRampToValueAtTime(45, t0 + 0.25);
-      g.gain.setValueAtTime(0.12, t0);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
-      osc.connect(g).connect(audioCtx.destination);
-      osc.start(t0);
-      osc.stop(t0 + 0.28);
-    } catch (e) {}
-  }
+  function sfxCatch(c = 1) { playTone(600 + Math.min(c, 8) * 55, 0.09, 'sine', 0.07); }
+  function sfxExplode() { playTone(140, 0.24, 'sawtooth', 0.11); }
   function sfxThrow() { playTone(340, 0.08, 'triangle', 0.07); }
   function sfxWin() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.09, i * 0.09)); }
 
@@ -616,7 +545,7 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 5. ОБЩИЙ ОБЛАЧНЫЙ ТОП (LITEDB)
+  // 5. ОБЩИЙ ТОП (JSONSTORAGE.NET / JSONBLOB.COM)
   // ═══════════════════════════════════════════════════════
   let globalPlayers = {};
   let topCategory = 'total';
@@ -634,17 +563,31 @@
       updatedAt: Date.now()
     };
   }
-
   function mergeMyEntry(playersObj) {
     const out = Object.assign({}, playersObj || {});
     out[PLAYER_ID] = buildMyEntry();
     return out;
   }
 
+  function getCloudUrls(id) {
+    if (!id) return null;
+    if (id.startsWith('js:')) {
+      const uuid = id.slice(3);
+      return {
+        get: `https://jsonstorage.net/api/items/${encodeURIComponent(uuid)}`,
+        put: `https://jsonstorage.net/api/items/${encodeURIComponent(uuid)}`
+      };
+    }
+    return {
+      get: `https://jsonblob.com/api/jsonBlob/${encodeURIComponent(id)}`,
+      put: `https://jsonblob.com/api/jsonBlob/${encodeURIComponent(id)}`
+    };
+  }
+
   async function cloudGet() {
-    if (!cloudId) return {};
-    const url = `${LITEDB_BASE_URL}?id=${encodeURIComponent(cloudId)}`;
-    const res = await fetch(url, { cache: 'no-store' });
+    const urls = getCloudUrls(cloudId);
+    if (!urls) return {};
+    const res = await fetch(urls.get, { cache: 'no-store' });
     if (res.status === 404) return {};
     if (!res.ok) throw new Error('GET ' + res.status);
     const text = await res.text();
@@ -656,18 +599,74 @@
   }
 
   async function cloudPut(playersObj) {
-    if (!cloudId) return;
-    const body = JSON.stringify({
-      id: cloudId,
-      players: playersObj,
-      updatedAt: Date.now()
-    });
-    const res = await fetch(LITEDB_BASE_URL, {
-      method: 'POST',
+    const urls = getCloudUrls(cloudId);
+    if (!urls) return;
+    const body = JSON.stringify({ players: playersObj, updatedAt: Date.now() });
+    const res = await fetch(urls.put, {
+      method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body
     });
-    if (!res.ok) throw new Error('POST ' + res.status);
+    if (!res.ok) throw new Error('PUT ' + res.status);
+  }
+
+  async function createSharedTop() {
+    if (cloudBusy) return;
+    cloudBusy = true;
+    const st = document.getElementById('topStatus');
+    if (st) st.textContent = '🌍 Создаю общий ТОП...';
+
+    // 1) Пробуем jsonstorage.net
+    try {
+      const r = await fetch('https://jsonstorage.net/api/items', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ players: {} })
+      });
+      if (r.ok) {
+        const data = await r.json();
+        if (data && data.uri) {
+          const uuid = data.uri.split('/').pop();
+          cloudId = 'js:' + uuid;
+          localStorage.setItem('ny_top_id_v4', cloudId);
+          cloudOnline = true;
+          await syncCloudTop(false);
+          await copyText(cloudId);
+          haptic('success');
+          tgAlert(`✅ Общий ТОП создан!\n\nID: ${cloudId}\n\nОн уже скопирован. Вставь его в index.html в строку SHARED_TOP_ID и сохрани GitHub — тогда ТОП станет общим для всех!`);
+          cloudBusy = false;
+          return;
+        }
+      }
+    } catch (e) {}
+
+    // 2) Резерв: jsonblob.com
+    try {
+      const r = await fetch('https://jsonblob.com/api/jsonBlob', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ players: {} })
+      });
+      if (r.ok) {
+        const loc = r.headers.get('Location') || r.headers.get('X-jsonblob') || r.headers.get('x-jsonblob') || '';
+        const m = loc.match(/(\d{8,25})/);
+        if (m) {
+          cloudId = m[1];
+          localStorage.setItem('ny_top_id_v4', cloudId);
+          cloudOnline = true;
+          await syncCloudTop(false);
+          await copyText(cloudId);
+          haptic('success');
+          tgAlert(`✅ Общий ТОП создан!\n\nID: ${cloudId}\n\nОн уже скопирован. Вставь его в index.html в строку SHARED_TOP_ID и сохрани GitHub!`);
+          cloudBusy = false;
+          return;
+        }
+      }
+    } catch (e) {}
+
+    cloudBusy = false;
+    if (st) st.textContent = '❌ Не удалось создать ТОП. Попробуй ещё раз.';
+    tgAlert('Не удалось создать ТОП. Проверь интернет и попробуй ещё раз.');
   }
 
   async function syncCloudTop(showStatus = true) {
@@ -676,27 +675,20 @@
     if (showStatus && st) st.textContent = '☁️ Синхронизация с общим ТОПом...';
     cloudBusy = true;
     try {
-      let remotePlayers = {};
-      try { remotePlayers = await cloudGet(); } catch (e) { lastCloudError = String(e.message || e); }
-
-      const merged = mergeMyEntry(remotePlayers);
+      let remote = {};
+      try { remote = await cloudGet(); } catch (e) { lastCloudError = String(e.message || e); }
+      const merged = mergeMyEntry(remote);
       globalPlayers = merged;
       cloudOnline = true;
-
-      try {
-        await cloudPut(merged);
-      } catch (e) {
-        lastCloudError = String(e.message || e);
-      }
-
-      if (st) st.textContent = `✅ Общий ТОП · Игроков: ${Object.keys(merged).length}` + (lastCloudError ? ` · (запись: ${lastCloudError})` : '');
+      try { await cloudPut(merged); } catch (e) { lastCloudError = String(e.message || e); }
+      if (st) st.textContent = `✅ Общий ТОП · Игроков: ${Object.keys(merged).length}`;
       renderCloudBox();
       renderTopList();
       updateHUD();
     } catch (e) {
       cloudOnline = false;
       lastCloudError = String(e.message || e);
-      if (st) st.textContent = '⚠️ Ошибка облака: ' + lastCloudError;
+      if (st) st.textContent = '⚠️ Ошибка: ' + lastCloudError;
       globalPlayers = mergeMyEntry(globalPlayers);
       renderCloudBox();
       renderTopList();
@@ -718,26 +710,40 @@
 
     if (!cloudId) {
       box.innerHTML = `
-        <b>⚠️ Общий ТОП не настроен</b><br>
-        Придумай уникальный ID (латиница, цифры) и вставь его в переменную <code>SHARED_CLOUD_ID</code> в коде игры.
+        <b>🌍 Общий ТОП ещё не создан</b><br>
+        Нажми кнопку ниже — игра сама создаст его за 1 секунду (без регистраций).
+        <div style="margin-top:8px;">
+          <button class="btn btn-primary" id="btnCreateTopNow" style="width:100%; padding:10px;">🌍 Создать общий ТОП (1 клик)</button>
+        </div>
       `;
+      document.getElementById('btnCreateTopNow').onclick = () => { initAudio(); createSharedTop(); };
       return;
     }
 
     box.innerHTML = `
-      ☁️ <b>Общий ТОП подключён (LiteDB)</b><br>
+      ☁️ <b>Общий ТОП активен</b><br>
       ID: <code>${escapeHtml(cloudId)}</code> · ${cloudOnline ? '🟢 онлайн' : '🟡 нет связи'}
-      ${lastCloudError ? `<br><span style="color:#ff9f9f">Ошибка: ${escapeHtml(lastCloudError)}</span>` : ''}
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+        <button class="btn btn-secondary" id="btnCopyTopId" style="padding:6px 9px; font-size:11.5px;">📋 Копировать ID</button>
+        <button class="btn btn-secondary" id="btnResetTop" style="padding:6px 9px; font-size:11.5px;">🔌 Сбросить</button>
+      </div>
       <div style="margin-top:6px; font-size:10.5px; color:#9fb8d6;">
-        Этот ID можно вставить в код игры, чтобы он стал единым для всех.
+        Чтобы этот ТОП был у всех игроков, вставь этот ID в переменную <b>SHARED_TOP_ID</b> в начале кода index.html.
       </div>
     `;
+    document.getElementById('btnCopyTopId').onclick = () => copyText(cloudId);
+    document.getElementById('btnResetTop').onclick = () => {
+      cloudId = '';
+      localStorage.removeItem('ny_top_id_v4');
+      globalPlayers = mergeMyEntry({});
+      renderCloudBox();
+      renderTopList();
+    };
   }
 
   function renderTopList() {
     const listEl = document.getElementById('topList');
     if (!listEl) return;
-
     const entries = Object.entries(globalPlayers).map(([uid, v]) => {
       const arcade = Number(v.arcade) || 0;
       const sniper = Number(v.sniper) || 0;
@@ -746,23 +752,18 @@
       const total = arcade + sniper + xp;
       return { uid, name: v.name || 'Игрок', arcade, sniper, snow, xp, total };
     });
-
     entries.sort((a, b) => {
       const key = topCategory === 'total' ? 'total' : topCategory;
       return (b[key] || 0) - (a[key] || 0);
     });
-
     const medals = ['🥇', '🥈', '🥉'];
     listEl.innerHTML = '';
-
     if (entries.length === 0) {
       listEl.innerHTML = '<p style="color:#9fb8d6;margin:18px 0;">Пока пусто — сыграй и попади в ТОП!</p>';
       return;
     }
-
     const myIndex = entries.findIndex(e => e.uid === PLAYER_ID);
     const topSlice = entries.slice(0, 20);
-
     function makeRow(e, idx) {
       const row = document.createElement('div');
       row.className = 'top-row ' + (e.uid === PLAYER_ID ? 'me' : '');
@@ -776,9 +777,7 @@
       `;
       return row;
     }
-
     topSlice.forEach((e, idx) => listEl.appendChild(makeRow(e, idx)));
-
     if (myIndex >= 20) {
       const sep = document.createElement('div');
       sep.style.cssText = 'color:#9fb8d6;font-size:12px;margin:6px 0;';
@@ -789,7 +788,7 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // 6. CANVAS & ФОН
+  // 6. CANVAS И ИГРОВОЙ МИР (БЕЗ ИЗМЕНЕНИЙ)
   // ═══════════════════════════════════════════════════════
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
@@ -799,13 +798,10 @@
 
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = Math.floor(W * DPR);
-    canvas.height = Math.floor(H * DPR);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    bgCache.width = Math.floor(W * DPR);
-    bgCache.height = Math.floor(H * DPR);
+    bgCache.width = Math.floor(W * DPR); bgCache.height = Math.floor(H * DPR);
     bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
     renderStaticBackground();
     layoutTreeSlots();
@@ -814,75 +810,48 @@
   window.addEventListener('resize', resize);
 
   const state = { mode: 'tree', time: 0, shakeX: 0, shakeY: 0, shakeMag: 0 };
-  const particles = [];
-  const floatTexts = [];
-  const shootingStars = [];
+  const particles = [], floatTexts = [], shootingStars = [];
 
   function spawnParticles(x, y, color, count = 12, speed = 3.5, size = 3) {
     for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const sp = 0.5 + Math.random() * speed;
-      particles.push({
-        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8,
-        life: 0.45 + Math.random() * 0.5, maxLife: 1, color,
-        size: size * (0.6 + Math.random() * 0.8), gravity: 0.09
-      });
+      const a = Math.random() * Math.PI * 2, sp = 0.5 + Math.random() * speed;
+      particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8, life: 0.45 + Math.random() * 0.5, maxLife: 1, color, size: size * (0.6 + Math.random() * 0.8), gravity: 0.09 });
     }
   }
-  function spawnFloatText(x, y, text, color = '#ffd166') {
-    floatTexts.push({ x, y, text, color, life: 0.95, maxLife: 1 });
-  }
+  function spawnFloatText(x, y, text, color = '#ffd166') { floatTexts.push({ x, y, text, color, life: 0.95, maxLife: 1 }); }
   function addScreenShake(mag = 6) { state.shakeMag = Math.max(state.shakeMag, mag); }
   function spawnFirework(x, y) {
     const palette = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ffd166', '#4cc9f0'];
-    const c1 = palette[Math.floor(Math.random() * palette.length)];
-    const c2 = palette[Math.floor(Math.random() * palette.length)];
-    spawnParticles(x, y, c1, 26, 5.5, 3.5);
-    spawnParticles(x, y, c2, 18, 3.8, 2.5);
+    spawnParticles(x, y, palette[Math.floor(Math.random() * palette.length)], 26, 5.5, 3.5);
+    spawnParticles(x, y, palette[Math.floor(Math.random() * palette.length)], 18, 3.8, 2.5);
     playTone(660 + Math.random() * 400, 0.2, 'triangle', 0.06);
   }
 
   const stars = [];
-  for (let i = 0; i < 95; i++) {
-    stars.push({ x: Math.random(), y: Math.random() * 0.55, r: 0.6 + Math.random() * 1.7, phase: Math.random() * Math.PI * 2, speed: 1 + Math.random() * 2.5 });
-  }
+  for (let i = 0; i < 95; i++) stars.push({ x: Math.random(), y: Math.random() * 0.55, r: 0.6 + Math.random() * 1.7, phase: Math.random() * Math.PI * 2, speed: 1 + Math.random() * 2.5 });
   const snowLayers = [
     { count: 35, speed: 0.4, rMin: 1.0, rMax: 1.8, alpha: 0.45, drift: 0.15 },
     { count: 30, speed: 0.9, rMin: 1.6, rMax: 2.7, alpha: 0.7, drift: 0.25 },
     { count: 18, speed: 1.6, rMin: 2.6, rMax: 4.2, alpha: 0.9, drift: 0.4 }
   ];
   const snowflakes = [];
-  function initSnow() {
-    snowflakes.length = 0;
-    snowLayers.forEach((layer, li) => {
-      for (let i = 0; i < layer.count; i++) {
-        snowflakes.push({ layer: li, x: Math.random() * 1000, y: Math.random() * 1000, r: layer.rMin + Math.random() * (layer.rMax - layer.rMin), phase: Math.random() * Math.PI * 2 });
-      }
-    });
-  }
-  initSnow();
+  snowLayers.forEach((layer, li) => {
+    for (let i = 0; i < layer.count; i++) snowflakes.push({ layer: li, x: Math.random() * 1000, y: Math.random() * 1000, r: layer.rMin + Math.random() * (layer.rMax - layer.rMin), phase: Math.random() * Math.PI * 2 });
+  });
 
   function renderStaticBackground() {
     const c = bgCtx;
     c.clearRect(0, 0, W, H);
     const sky = c.createLinearGradient(0, 0, 0, H);
-    if (save.bgMode === 1) {
-      sky.addColorStop(0, '#1a0b2e'); sky.addColorStop(0.45, '#4a1c5c'); sky.addColorStop(0.8, '#9e3d5c'); sky.addColorStop(1, '#d97b6c');
-    } else if (save.bgMode === 2) {
-      sky.addColorStop(0, '#08131e'); sky.addColorStop(0.5, '#1a2c3d'); sky.addColorStop(1, '#324c63');
-    } else if (save.bgMode === 3) {
-      sky.addColorStop(0, '#031526'); sky.addColorStop(0.5, '#083b5c'); sky.addColorStop(1, '#1d6f8a');
-    } else {
-      sky.addColorStop(0, '#040d1a'); sky.addColorStop(0.45, '#0a213a'); sky.addColorStop(0.78, '#143654'); sky.addColorStop(1, '#1e4b6e');
-    }
-    c.fillStyle = sky;
-    c.fillRect(0, 0, W, H);
+    if (save.bgMode === 1) { sky.addColorStop(0, '#1a0b2e'); sky.addColorStop(0.45, '#4a1c5c'); sky.addColorStop(0.8, '#9e3d5c'); sky.addColorStop(1, '#d97b6c'); }
+    else if (save.bgMode === 2) { sky.addColorStop(0, '#08131e'); sky.addColorStop(0.5, '#1a2c3d'); sky.addColorStop(1, '#324c63'); }
+    else if (save.bgMode === 3) { sky.addColorStop(0, '#031526'); sky.addColorStop(0.5, '#083b5c'); sky.addColorStop(1, '#1d6f8a'); }
+    else { sky.addColorStop(0, '#040d1a'); sky.addColorStop(0.45, '#0a213a'); sky.addColorStop(0.78, '#143654'); sky.addColorStop(1, '#1e4b6e'); }
+    c.fillStyle = sky; c.fillRect(0, 0, W, H);
 
     const mx = W * 0.82, my = H * 0.14;
     const mg = c.createRadialGradient(mx, my, 8, mx, my, 90);
-    mg.addColorStop(0, 'rgba(255,250,220,0.95)');
-    mg.addColorStop(0.25, 'rgba(255,240,180,0.45)');
-    mg.addColorStop(1, 'rgba(255,240,180,0)');
+    mg.addColorStop(0, 'rgba(255,250,220,0.95)'); mg.addColorStop(0.25, 'rgba(255,240,180,0.45)'); mg.addColorStop(1, 'rgba(255,240,180,0)');
     c.fillStyle = mg; c.beginPath(); c.arc(mx, my, 90, 0, Math.PI * 2); c.fill();
     c.fillStyle = '#fff8dc'; c.beginPath(); c.arc(mx, my, 24, 0, Math.PI * 2); c.fill();
 
@@ -904,16 +873,12 @@
     const villageY = H * 0.75;
     for (let i = 0; i < 5; i++) {
       const hx = W * (0.12 + i * 0.19) + Math.sin(i * 3.1) * 18;
-      const hw = 44 + (i % 2) * 14;
-      const hh = 34 + (i % 3) * 8;
+      const hw = 44 + (i % 2) * 14, hh = 34 + (i % 3) * 8;
       c.fillStyle = '#162436'; c.fillRect(hx, villageY - hh, hw, hh);
       c.fillStyle = '#e8f4ff'; c.beginPath();
       c.moveTo(hx - 6, villageY - hh); c.lineTo(hx + hw / 2, villageY - hh - 18); c.lineTo(hx + hw + 6, villageY - hh); c.closePath(); c.fill();
-      c.fillStyle = '#ffd166';
-      c.fillRect(hx + hw * 0.25, villageY - hh * 0.68, 8, 10);
-      c.fillRect(hx + hw * 0.6, villageY - hh * 0.68, 8, 10);
+      c.fillStyle = '#ffd166'; c.fillRect(hx + hw * 0.25, villageY - hh * 0.68, 8, 10); c.fillRect(hx + hw * 0.6, villageY - hh * 0.68, 8, 10);
     }
-
     const snowGrad = c.createLinearGradient(0, H * 0.78, 0, H);
     snowGrad.addColorStop(0, '#eaf5ff'); snowGrad.addColorStop(1, '#b7d3eb');
     c.fillStyle = snowGrad; c.beginPath(); c.moveTo(0, H); c.lineTo(0, H * 0.82);
@@ -924,63 +889,35 @@
 
   function drawDynamicBackground(dt, t) {
     ctx.drawImage(bgCache, 0, 0, W, H);
-
     for (const st of stars) {
       const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.002 * st.speed + st.phase));
       ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
       ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2); ctx.fill();
     }
-
     if (Math.random() < dt * 0.35 && shootingStars.length < 3) {
-      shootingStars.push({
-        x: W * (0.1 + Math.random() * 0.8),
-        y: H * (0.04 + Math.random() * 0.22),
-        vx: -180 - Math.random() * 120,
-        vy: 90 + Math.random() * 70,
-        life: 0.9
-      });
+      shootingStars.push({ x: W * (0.1 + Math.random() * 0.8), y: H * (0.04 + Math.random() * 0.22), vx: -180 - Math.random() * 120, vy: 90 + Math.random() * 70, life: 0.9 });
     }
     for (let i = shootingStars.length - 1; i >= 0; i--) {
-      const ss = shootingStars[i];
-      ss.x += ss.vx * dt; ss.y += ss.vy * dt; ss.life -= dt;
+      const ss = shootingStars[i]; ss.x += ss.vx * dt; ss.y += ss.vy * dt; ss.life -= dt;
       if (ss.life <= 0) { shootingStars.splice(i, 1); continue; }
-      ctx.save();
-      ctx.strokeStyle = `rgba(255,240,190,${ss.life})`;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(ss.x, ss.y);
-      ctx.lineTo(ss.x - ss.vx * 0.08, ss.y - ss.vy * 0.08);
-      ctx.stroke();
-      ctx.restore();
+      ctx.strokeStyle = `rgba(255,240,190,${ss.life})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(ss.x, ss.y); ctx.lineTo(ss.x - ss.vx * 0.08, ss.y - ss.vy * 0.08); ctx.stroke();
     }
-
     if (save.bgMode === 0 || save.bgMode === 2 || save.bgMode === 3) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
       for (let band = 0; band < 3; band++) {
         ctx.beginPath();
-        const yBase = H * (0.16 + band * 0.055);
-        ctx.moveTo(0, yBase);
-        for (let x = 0; x <= W; x += 24) {
-          const y = yBase + Math.sin(x * 0.008 + t * 0.0008 + band * 2.1) * 24 + Math.cos(x * 0.015 - t * 0.0006) * 12;
-          ctx.lineTo(x, y);
-        }
+        const yBase = H * (0.16 + band * 0.055); ctx.moveTo(0, yBase);
+        for (let x = 0; x <= W; x += 24) ctx.lineTo(x, yBase + Math.sin(x * 0.008 + t * 0.0008 + band * 2.1) * 24 + Math.cos(x * 0.015 - t * 0.0006) * 12);
         const grad = ctx.createLinearGradient(0, yBase - 30, 0, yBase + 110);
-        const cols = save.bgMode === 3 ? [
-          ['rgba(144,224,239,0.22)', 'rgba(76,201,240,0)'],
-          ['rgba(255,209,102,0.14)', 'rgba(144,224,239,0)'],
-          ['rgba(76,201,240,0.18)', 'rgba(0,0,0,0)']
-        ] : [
-          ['rgba(76,201,240,0.16)', 'rgba(46,196,182,0)'],
-          ['rgba(114,9,183,0.12)', 'rgba(76,201,240,0)'],
-          ['rgba(82,183,136,0.12)', 'rgba(114,9,183,0)']
-        ];
+        const cols = save.bgMode === 3
+          ? [['rgba(144,224,239,0.22)','rgba(76,201,240,0)'],['rgba(255,209,102,0.14)','rgba(144,224,239,0)'],['rgba(76,201,240,0.18)','rgba(0,0,0,0)']]
+          : [['rgba(76,201,240,0.16)','rgba(46,196,182,0)'],['rgba(114,9,183,0.12)','rgba(76,201,240,0)'],['rgba(82,183,136,0.12)','rgba(114,9,183,0)']];
         grad.addColorStop(0, cols[band][0]); grad.addColorStop(1, cols[band][1]);
         ctx.strokeStyle = grad; ctx.lineWidth = 42; ctx.lineCap = 'round'; ctx.stroke();
       }
       ctx.restore();
     }
-
     const wind = save.bgMode === 2 ? 2.2 : 1;
     for (const fl of snowflakes) {
       const layer = snowLayers[fl.layer];
@@ -994,75 +931,33 @@
     }
   }
 
-  // ═══════════════════════════════════════════════════════
-  // 7. МАГАЗИН
-  // ═══════════════════════════════════════════════════════
+  // Магазин / контент
   const THEMES = [
     { id: 'classic', name: 'Изумрудная', price: 0, colors: ['#0f522c', '#1f8248', '#2da55e', '#146135'] },
     { id: 'gold', name: 'Золото', price: 120, colors: ['#5a3e12', '#9c6f1e', '#d4a024', '#7a5515'] },
     { id: 'frost', name: 'Лазурь', price: 180, colors: ['#143e5c', '#236b94', '#3998c9', '#1b5175'] },
     { id: 'aurora', name: 'Неон', price: 260, colors: ['#2e1052', '#5e1f94', '#9b3cd4', '#441578'] }
   ];
-  const LIGHT_MODES = [
-    { id: 0, name: 'Плавная' },
-    { id: 1, name: 'Бегущая', price: 80 },
-    { id: 2, name: 'Радуга', price: 140 },
-    { id: 3, name: 'Диско', price: 200 }
-  ];
-  const SANTA_SKINS = [
-    { id: 'santa', emoji: '🎅', name: 'Дед Мороз', price: 0 },
-    { id: 'penguin', emoji: '🐧', name: 'Пингвин', price: 90 },
-    { id: 'snowman', emoji: '⛄', name: 'Снеговик', price: 130 },
-    { id: 'robot', emoji: '🤖', name: 'Робо-Санта', price: 200 }
-  ];
-  const SNOW_SKINS = [
-    { id: 'white', emoji: '⚪', name: 'Снежок', price: 0, color: '#ffffff' },
-    { id: 'ice', emoji: '💠', name: 'Ледяной', price: 70, color: '#4cc9f0' },
-    { id: 'gold', emoji: '✨', name: 'Золотой', price: 140, color: '#ffd166' },
-    { id: 'fire', emoji: '🔥', name: 'Огненный', price: 190, color: '#ff7b00' }
-  ];
-  const BG_MODES = [
-    { id: 0, emoji: '🌌', name: 'Ночь-Аврора', price: 0 },
-    { id: 1, emoji: '🌅', name: 'Закат', price: 0 },
-    { id: 2, emoji: '🌪️', name: 'Метель', price: 0 },
-    { id: 3, emoji: '💎', name: 'Ледяное сияние', price: 0 }
-  ];
-  const UPGRADES = [
-    { id: 'timer', emoji: '⏱️', name: 'Таймер +', desc: '+5 сек к раунду', max: 3, basePrice: 70 },
-    { id: 'magnet', emoji: '🧲', name: 'Магнит +', desc: '+15% радиус', max: 3, basePrice: 80 },
-    { id: 'shield', emoji: '🛡️', name: 'Щит +', desc: '+2 сек щита', max: 3, basePrice: 80 },
-    { id: 'income', emoji: '💰', name: 'Доход +', desc: '+25% снежинок', max: 3, basePrice: 100 }
-  ];
-
-  const ORNAMENT_TYPES = {
-    ball_red: { color: '#ff4d6d', baseColor: '#e63946' },
-    ball_gold: { color: '#ffd166', baseColor: '#ffca3a' },
-    ball_blue: { color: '#4cc9f0', baseColor: '#3a86ff' },
-    bell: { color: '#ffd166' },
-    star: { color: '#ffe066' },
-    candy: { color: '#ff8fa3' },
-    gift: { color: '#ff595e' }
-  };
+  const LIGHT_MODES = [{ id: 0, name: 'Плавная' }, { id: 1, name: 'Бегущая', price: 80 }, { id: 2, name: 'Радуга', price: 140 }, { id: 3, name: 'Диско', price: 200 }];
+  const SANTA_SKINS = [{ id: 'santa', emoji: '🎅', name: 'Дед Мороз', price: 0 }, { id: 'penguin', emoji: '🐧', name: 'Пингвин', price: 90 }, { id: 'snowman', emoji: '⛄', name: 'Снеговик', price: 130 }, { id: 'robot', emoji: '🤖', name: 'Робо-Санта', price: 200 }];
+  const SNOW_SKINS = [{ id: 'white', emoji: '⚪', name: 'Снежок', price: 0, color: '#ffffff' }, { id: 'ice', emoji: '💠', name: 'Ледяной', price: 70, color: '#4cc9f0' }, { id: 'gold', emoji: '✨', name: 'Золотой', price: 140, color: '#ffd166' }, { id: 'fire', emoji: '🔥', name: 'Огненный', price: 190, color: '#ff7b00' }];
+  const BG_MODES = [{ id: 0, emoji: '🌌', name: 'Ночь-Аврора', price: 0 }, { id: 1, emoji: '🌅', name: 'Закат', price: 0 }, { id: 2, emoji: '🌪️', name: 'Метель', price: 0 }, { id: 3, emoji: '💎', name: 'Ледяное сияние', price: 0 }];
+  const UPGRADES = [{ id: 'timer', emoji: '⏱️', name: 'Таймер +', desc: '+5 сек к раунду', max: 3, basePrice: 70 }, { id: 'magnet', emoji: '🧲', name: 'Магнит +', desc: '+15% радиус', max: 3, basePrice: 80 }, { id: 'shield', emoji: '🛡️', name: 'Щит +', desc: '+2 сек щита', max: 3, basePrice: 80 }, { id: 'income', emoji: '💰', name: 'Доход +', desc: '+25% снежинок', max: 3, basePrice: 100 }];
+  const ORNAMENT_TYPES = { ball_red: { color: '#ff4d6d', baseColor: '#e63946' }, ball_gold: { color: '#ffd166', baseColor: '#ffca3a' }, ball_blue: { color: '#4cc9f0', baseColor: '#3a86ff' }, bell: { color: '#ffd166' }, star: { color: '#ffe066' }, candy: { color: '#ff8fa3' }, gift: { color: '#ff595e' } };
 
   let selectedOrnament = 'ball_red';
   const TREE_MAX_ORNAMENTS = 20;
-  let treeSlots = [];
+  let treeSlots = [], treeOrnaments = [], treeShakeAmp = 0, treeFinished = false;
   let treeGeom = { cx: 0, topY: 0, bottomY: 0, height: 0, width: 0 };
-  let treeOrnaments = [];
-  let treeShakeAmp = 0;
-  let treeFinished = false;
 
   function layoutTreeSlots() {
     const cx = W / 2, topY = H * 0.17, bottomY = H * 0.77;
-    const height = bottomY - topY;
-    const width = Math.min(W * 0.76, 330);
+    const height = bottomY - topY, width = Math.min(W * 0.76, 330);
     treeGeom = { cx, topY, bottomY, height, width };
     treeSlots = [];
     const levels = 6;
     for (let lvl = 0; lvl < levels; lvl++) {
-      const t = lvl / (levels - 1);
-      const y = topY + height * (0.17 + t * 0.70);
-      const halfW = width * (0.10 + t * 0.39);
+      const t = lvl / (levels - 1), y = topY + height * (0.17 + t * 0.70), halfW = width * (0.10 + t * 0.39);
       const count = lvl === 0 ? 2 : lvl + 1;
       for (let i = 0; i < count; i++) {
         if (treeSlots.length >= TREE_MAX_ORNAMENTS) break;
@@ -1071,41 +966,22 @@
       }
     }
   }
-
   function rebuildOrnamentsFromSave() {
-    treeOrnaments = [];
-    treeSlots.forEach(s => s.occupied = false);
-    treeFinished = false;
-    if (Array.isArray(save.ornaments) && save.ornaments.length > 0) {
+    treeOrnaments = []; treeSlots.forEach(s => s.occupied = false); treeFinished = false;
+    if (Array.isArray(save.ornaments)) {
       save.ornaments.forEach(o => {
         const slot = treeSlots[o.slot % treeSlots.length];
         if (slot) {
           slot.occupied = true;
-          treeOrnaments.push({
-            slotIndex: o.slot % treeSlots.length, slot, type: o.type,
-            angle: (Math.random() - 0.5) * 0.12, vel: 0
-          });
+          treeOrnaments.push({ slotIndex: o.slot % treeSlots.length, slot, type: o.type, angle: (Math.random() - 0.5) * 0.12, vel: 0 });
         }
       });
       if (treeOrnaments.length >= TREE_MAX_ORNAMENTS) treeFinished = true;
     }
     updateHUD();
   }
-
-  function saveTreeOrnaments() {
-    save.ornaments = treeOrnaments.map(o => ({ slot: o.slotIndex, type: o.type }));
-    persist();
-  }
-
-  function resetTree() {
-    treeOrnaments = [];
-    treeSlots.forEach(s => s.occupied = false);
-    treeFinished = false;
-    save.ornaments = [];
-    persist();
-    updateHUD();
-    sfxClick();
-  }
+  function saveTreeOrnaments() { save.ornaments = treeOrnaments.map(o => ({ slot: o.slotIndex, type: o.type })); persist(); }
+  function resetTree() { treeOrnaments = []; treeSlots.forEach(s => s.occupied = false); treeFinished = false; save.ornaments = []; persist(); updateHUD(); sfxClick(); }
 
   function placeOrnamentOnTree(px, py) {
     if (treeFinished) { spawnFirework(px, py); return; }
@@ -1118,46 +994,24 @@
     if (!best) {
       const t = (py - treeGeom.topY) / treeGeom.height;
       if (t < 0 || t > 1.05) return;
-      const halfW = treeGeom.width * (0.12 + t * 0.44);
-      if (Math.abs(px - treeGeom.cx) > halfW) return;
-      let fallbackDist = 9999;
-      treeSlots.forEach((slot, idx) => {
-        if (slot.occupied) return;
-        const d = Math.hypot(slot.x - px, slot.y - py);
-        if (d < fallbackDist) { fallbackDist = d; best = { slot, idx }; }
-      });
+      if (Math.abs(px - treeGeom.cx) > treeGeom.width * (0.12 + t * 0.44)) return;
+      let fb = 9999;
+      treeSlots.forEach((slot, idx) => { if (!slot.occupied) { const d = Math.hypot(slot.x - px, slot.y - py); if (d < fb) { fb = d; best = { slot, idx }; } } });
     }
     if (!best) return;
-
     best.slot.occupied = true;
-    treeOrnaments.push({
-      slotIndex: best.idx, slot: best.slot, type: selectedOrnament,
-      angle: (px - best.slot.x) * 0.008, vel: (Math.random() - 0.5) * 0.08
-    });
+    treeOrnaments.push({ slotIndex: best.idx, slot: best.slot, type: selectedOrnament, angle: (px - best.slot.x) * 0.008, vel: (Math.random() - 0.5) * 0.08 });
     saveTreeOrnaments();
-
     const info = ORNAMENT_TYPES[selectedOrnament] || ORNAMENT_TYPES.ball_red;
     spawnParticles(best.slot.x, best.slot.y, info.color, 12, 2.8, 2.5);
     const gained = addSnow(2);
     spawnFloatText(best.slot.x, best.slot.y - 16, `+${gained} ❄️`, '#90e0ef');
-    addXP(5);
-    save.stats.totalOrnamentsPlaced++;
-    save.quests.ornaments++;
-    persist();
-    sfxPlace();
-    haptic('light');
-
+    addXP(5); save.stats.totalOrnamentsPlaced++; save.quests.ornaments++; persist();
+    sfxPlace(); haptic('light');
     if (treeOrnaments.length >= TREE_MAX_ORNAMENTS) {
-      treeFinished = true;
-      save.stats.treesDone++;
-      unlockAchievement('tree_master');
-      const bonus = addSnow(50);
-      addXP(40);
-      sfxWin();
-      haptic('success');
-      for (let i = 0; i < 6; i++) {
-        setTimeout(() => spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.16 + Math.random() * 0.32)), i * 130);
-      }
+      treeFinished = true; save.stats.treesDone++; unlockAchievement('tree_master');
+      const bonus = addSnow(50); addXP(40); sfxWin(); haptic('success');
+      for (let i = 0; i < 6; i++) setTimeout(() => spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.16 + Math.random() * 0.32)), i * 130);
       scheduleCloudPush();
       showResultModal('🎉 Ёлка наряжена!', `Все 20 украшений на месте! +${bonus} ❄️ и +40 XP!`, () => resetTree());
     }
@@ -1165,96 +1019,56 @@
   }
 
   function shakeTree() {
-    treeShakeAmp = 16;
-    save.stats.shakes++;
-    haptic('medium');
-    sfxClick();
-    for (let i = 0; i < 18; i++) {
-      spawnParticles(treeGeom.cx + (Math.random() - 0.5) * treeGeom.width, treeGeom.topY + Math.random() * treeGeom.height * 0.8, '#ffffff', 2, 3, 2.2);
-    }
-    const bonus = addSnow(Math.floor(Math.random() * 4) + 2);
-    addXP(3);
+    treeShakeAmp = 16; save.stats.shakes++; haptic('medium'); sfxClick();
+    for (let i = 0; i < 18; i++) spawnParticles(treeGeom.cx + (Math.random() - 0.5) * treeGeom.width, treeGeom.topY + Math.random() * treeGeom.height * 0.8, '#ffffff', 2, 3, 2.2);
+    const bonus = addSnow(Math.floor(Math.random() * 4) + 2); addXP(3);
     spawnFloatText(treeGeom.cx, treeGeom.topY + 30, `+${bonus} ❄️`, '#90e0ef');
-    persist();
-    updateHUD();
+    persist(); updateHUD();
   }
-
   function launchFirework() {
     if (save.snow < 10) { tgAlert('Нужно 10 ❄️ для салюта!'); return; }
-    save.snow -= 10;
-    save.stats.fireworks++;
-    persist();
-    sfxWin();
-    haptic('success');
-    for (let i = 0; i < 5; i++) {
-      setTimeout(() => spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.4)), i * 140);
-    }
+    save.snow -= 10; save.stats.fireworks++; persist(); sfxWin(); haptic('success');
+    for (let i = 0; i < 5; i++) setTimeout(() => spawnFirework(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.4)), i * 140);
     updateHUD();
   }
 
   function drawTreeMode(t, dt) {
     const theme = THEMES.find(th => th.id === save.theme) || THEMES[0];
     const { cx, topY, height, width } = treeGeom;
-
     if (treeShakeAmp > 0.1) treeShakeAmp *= 0.92; else treeShakeAmp = 0;
     const swayX = Math.sin(t * 0.012) * 3 + Math.sin(t * 0.04) * treeShakeAmp;
-
-    ctx.save();
-    ctx.translate(cx + swayX, 0);
+    ctx.save(); ctx.translate(cx + swayX, 0);
     drawGiftsUnderTree(topY + height + 10, width);
-
-    ctx.fillStyle = '#5c3d2e';
-    ctx.fillRect(-16, topY + height - 12, 32, height * 0.16 + 12);
-
+    ctx.fillStyle = '#5c3d2e'; ctx.fillRect(-16, topY + height - 12, 32, height * 0.16 + 12);
     const tiers = 6;
     for (let i = 0; i < tiers; i++) {
       const t0 = i / tiers, t1 = (i + 1.3) / tiers;
-      const yTop = topY + height * t0, yBot = topY + height * Math.min(1, t1);
-      const halfW = width * (0.14 + t0 * 0.42);
+      const yTop = topY + height * t0, yBot = topY + height * Math.min(1, t1), halfW = width * (0.14 + t0 * 0.42);
       const grad = ctx.createLinearGradient(-halfW, yTop, halfW, yBot);
-      grad.addColorStop(0, theme.colors[0]);
-      grad.addColorStop(0.45, theme.colors[2]);
-      grad.addColorStop(1, theme.colors[1]);
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(0, yTop);
-      ctx.lineTo(halfW, yBot);
+      grad.addColorStop(0, theme.colors[0]); grad.addColorStop(0.45, theme.colors[2]); grad.addColorStop(1, theme.colors[1]);
+      ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(halfW, yBot);
       ctx.quadraticCurveTo(halfW * 0.4, yBot + 9, 0, yBot - 5);
       ctx.quadraticCurveTo(-halfW * 0.4, yBot + 9, -halfW, yBot);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.78)';
-      ctx.lineWidth = 2.5;
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.78)'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(halfW, yBot); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, yTop); ctx.lineTo(-halfW, yBot); ctx.stroke();
     }
-
     drawTreeLights(t, height, width);
-
     const pulse = 1 + Math.sin(t * 0.004) * 0.08;
-    ctx.save();
-    ctx.translate(0, topY + 4);
-    ctx.scale(pulse, pulse);
+    ctx.save(); ctx.translate(0, topY + 4); ctx.scale(pulse, pulse);
     ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 26;
     ctx.font = '38px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('⭐', 0, 0);
-    ctx.restore();
-
+    ctx.fillText('⭐', 0, 0); ctx.restore();
     for (const o of treeOrnaments) {
       const targetX = o.slot.x - cx, targetY = o.slot.y;
-      const force = -0.025 * Math.sin(o.angle) - treeShakeAmp * 0.002 * Math.cos(o.angle);
-      o.vel = (o.vel + force) * 0.97;
+      o.vel = (o.vel - 0.025 * Math.sin(o.angle) - treeShakeAmp * 0.002 * Math.cos(o.angle)) * 0.97;
       o.angle += o.vel;
-      const drawX = targetX + Math.sin(o.angle) * 12;
-      const drawY = targetY + 12 + Math.cos(o.angle) * 4;
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-      ctx.lineWidth = 1.2;
+      const drawX = targetX + Math.sin(o.angle) * 12, drawY = targetY + 12 + Math.cos(o.angle) * 4;
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(targetX, targetY - 6); ctx.lineTo(drawX, drawY - 10); ctx.stroke();
-      ctx.save();
-      ctx.translate(drawX, drawY);
-      ctx.rotate(o.angle * 0.8);
-      drawVectorOrnament(o.type, 0, 0, 12);
-      ctx.restore();
+      ctx.save(); ctx.translate(drawX, drawY); ctx.rotate(o.angle * 0.8);
+      drawVectorOrnament(o.type, 0, 0, 12); ctx.restore();
     }
     ctx.restore();
   }
@@ -1266,54 +1080,31 @@
       { x: -w * 0.05, y: baseY + 8, w: 34, h: 24, c1: '#457b9d', c2: '#fff' }
     ];
     for (const g of gifts) {
-      ctx.fillStyle = g.c1;
-      ctx.fillRect(g.x - g.w / 2, g.y - g.h, g.w, g.h);
-      ctx.fillStyle = g.c2;
-      ctx.fillRect(g.x - 4, g.y - g.h, 8, g.h);
-      ctx.fillRect(g.x - g.w / 2, g.y - g.h * 0.55, g.w, 5);
+      ctx.fillStyle = g.c1; ctx.fillRect(g.x - g.w / 2, g.y - g.h, g.w, g.h);
+      ctx.fillStyle = g.c2; ctx.fillRect(g.x - 4, g.y - g.h, 8, g.h); ctx.fillRect(g.x - g.w / 2, g.y - g.h * 0.55, g.w, 5);
     }
   }
 
   function drawTreeLights(t, height, width) {
     const count = 20, mode = save.lightMode;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.4;
     ctx.beginPath();
     for (let i = 0; i <= 40; i++) {
-      const frac = i / 40;
-      const y = treeGeom.topY + height * (0.13 + frac * 0.77);
-      const halfW = width * (0.08 + frac * 0.40);
-      const x = Math.sin(frac * Math.PI * 6) * halfW * 0.82;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+      const frac = i / 40, y = treeGeom.topY + height * (0.13 + frac * 0.77);
+      const x = Math.sin(frac * Math.PI * 6) * width * (0.08 + frac * 0.40) * 0.82;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
-    ctx.restore();
-
     for (let i = 0; i < count; i++) {
-      const frac = (i + 0.5) / count;
-      const y = treeGeom.topY + height * (0.13 + frac * 0.77);
-      const halfW = width * (0.08 + frac * 0.40);
-      const x = Math.sin(frac * Math.PI * 6) * halfW * 0.82;
+      const frac = (i + 0.5) / count, y = treeGeom.topY + height * (0.13 + frac * 0.77);
+      const x = Math.sin(frac * Math.PI * 6) * width * (0.08 + frac * 0.40) * 0.82;
       let color, alpha = 0.9;
-      if (mode === 0) {
-        color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'][i % 4];
-        alpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.004 + i));
-      } else if (mode === 1) {
-        const active = Math.floor(t * 0.006) % count;
-        color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#80ed99'][i % 4];
-        alpha = i === active ? 1 : 0.2;
-      } else if (mode === 2) {
-        color = `hsl(${(i * 20 + t * 0.06) % 360}, 95%, 62%)`;
-      } else {
-        color = ['#ff4d6d', '#ffd166', '#4cc9f0', '#b5179e'][Math.floor(t * 0.012 + i) % 4];
-        alpha = 0.55 + 0.45 * Math.sin(t * 0.02 + i * 2);
-      }
-      ctx.save();
-      ctx.globalAlpha = alpha; ctx.shadowColor = color; ctx.shadowBlur = 12;
-      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
+      if (mode === 0) { color = ['#ff4d6d','#ffd166','#4cc9f0','#80ed99'][i % 4]; alpha = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.004 + i)); }
+      else if (mode === 1) { const active = Math.floor(t * 0.006) % count; color = ['#ff4d6d','#ffd166','#4cc9f0','#80ed99'][i % 4]; alpha = i === active ? 1 : 0.2; }
+      else if (mode === 2) color = `hsl(${(i * 20 + t * 0.06) % 360}, 95%, 62%)`;
+      else { color = ['#ff4d6d','#ffd166','#4cc9f0','#b5179e'][Math.floor(t * 0.012 + i) % 4]; alpha = 0.55 + 0.45 * Math.sin(t * 0.02 + i * 2); }
+      ctx.save(); ctx.globalAlpha = alpha; ctx.shadowColor = color; ctx.shadowBlur = 12;
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
     }
   }
 
@@ -1326,17 +1117,13 @@
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffd166'; ctx.fillRect(-3, -r - 3, 6, 4);
     } else if (type === 'bell') {
-      ctx.fillStyle = '#ffd166'; ctx.beginPath();
-      ctx.moveTo(-r * 0.7, r * 0.5); ctx.quadraticCurveTo(-r * 0.65, -r * 0.8, 0, -r * 0.9);
+      ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.moveTo(-r * 0.7, r * 0.5);
+      ctx.quadraticCurveTo(-r * 0.65, -r * 0.8, 0, -r * 0.9);
       ctx.quadraticCurveTo(r * 0.65, -r * 0.8, r * 0.7, r * 0.5); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.arc(0, r * 0.65, r * 0.28, 0, Math.PI * 2); ctx.fill();
     } else if (type === 'star') {
-      ctx.fillStyle = '#ffe066'; ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 10;
-      ctx.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const ang = (i * Math.PI) / 5 - Math.PI / 2, rad = i % 2 === 0 ? r : r * 0.45;
-        ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-      }
+      ctx.fillStyle = '#ffe066'; ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 10; ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const ang = (i * Math.PI) / 5 - Math.PI / 2, rad = i % 2 === 0 ? r : r * 0.45; ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad); }
       ctx.closePath(); ctx.fill();
     } else if (type === 'candy') {
       ctx.fillStyle = '#ff8fa3'; ctx.beginPath(); ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2); ctx.fill();
@@ -1344,53 +1131,32 @@
     } else if (type === 'gift') {
       ctx.fillStyle = '#e63946'; ctx.fillRect(-r * 0.8, -r * 0.5, r * 1.6, r * 1.2);
       ctx.fillStyle = '#ffd166'; ctx.fillRect(-r * 0.2, -r * 0.5, r * 0.4, r * 1.2); ctx.fillRect(-r * 0.8, -r * 0.08, r * 1.6, r * 0.3);
-    } else {
-      ctx.fillStyle = '#ff4d6d'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
-    }
+    } else { ctx.fillStyle = '#ff4d6d'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   }
 
-  // ═══════════════════════════════════════════════════════
-  // 8. АРКАДА
-  // ═══════════════════════════════════════════════════════
-  const arcade = {
-    active: false, score: 0, lives: 3, timeLeft: 50, combo: 0,
-    playerX: 0, targetX: 0, playerTilt: 0, spawnTimer: 0,
-    items: [], trail: [], powerups: { magnet: 0, shield: 0, double: 0, slow: 0 }
-  };
-
+  // АРКАДА
+  const arcade = { active: false, score: 0, lives: 3, timeLeft: 50, combo: 0, playerX: 0, targetX: 0, playerTilt: 0, spawnTimer: 0, items: [], trail: [], powerups: { magnet: 0, shield: 0, double: 0, slow: 0 } };
   function startArcade() {
-    const bonusTime = (save.upgrades.timer || 0) * 5;
-    arcade.active = true; arcade.score = 0; arcade.lives = 3; arcade.timeLeft = 50 + bonusTime;
-    arcade.combo = 0; arcade.playerX = W / 2; arcade.targetX = W / 2;
-    arcade.playerTilt = 0; arcade.spawnTimer = 0; arcade.items = []; arcade.trail = [];
+    const bt = (save.upgrades.timer || 0) * 5;
+    arcade.active = true; arcade.score = 0; arcade.lives = 3; arcade.timeLeft = 50 + bt; arcade.combo = 0;
+    arcade.playerX = W / 2; arcade.targetX = W / 2; arcade.playerTilt = 0; arcade.spawnTimer = 0; arcade.items = []; arcade.trail = [];
     arcade.powerups = { magnet: 0, shield: 0, double: 0, slow: 0 };
-    save.stats.arcadeGames++;
-    persist();
-    updateHUD();
+    save.stats.arcadeGames++; persist(); updateHUD();
   }
-
   function endArcade() {
     arcade.active = false;
-    const isRecord = arcade.score > save.bestArcade;
-    if (isRecord) { save.bestArcade = arcade.score; unlockAchievement('arcade_150'); }
-    const snowGain = addSnow(Math.max(0, Math.floor(arcade.score / 2)));
+    const isRec = arcade.score > save.bestArcade;
+    if (isRec) { save.bestArcade = arcade.score; unlockAchievement('arcade_150'); }
+    const sg = addSnow(Math.max(0, Math.floor(arcade.score / 2)));
     addXP(Math.max(5, Math.floor(arcade.score / 3)));
-    persist();
-    syncCloudTop(false);
-    haptic(arcade.score >= 100 ? 'success' : 'error');
-    sfxWin();
-    showResultModal(
-      arcade.lives <= 0 ? '💥 Сани разбились!' : '⏰ Время вышло!',
-      `Счёт: ${arcade.score} 🏆\nРекорд: ${save.bestArcade} 🏆\nВ копилку: +${snowGain} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
-      () => startArcade()
-    );
+    persist(); syncCloudTop(false); haptic(arcade.score >= 100 ? 'success' : 'error'); sfxWin();
+    showResultModal(arcade.lives <= 0 ? '💥 Сани разбились!' : '⏰ Время вышло!',
+      `Счёт: ${arcade.score} 🏆\nРекорд: ${save.bestArcade} 🏆\nВ копилку: +${sg} ❄️${isRec ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`, () => startArcade());
     updateHUD();
   }
-
   function spawnArcadeItem() {
-    const r = Math.random();
-    let type = 'gift', points = 10, color = '#ff595e', emoji = '🎁';
+    const r = Math.random(); let type = 'gift', points = 10, color = '#ff595e', emoji = '🎁';
     if (r > 0.90) { type = 'bomb'; points = -1; color = '#ff4d6d'; emoji = '💣'; }
     else if (r > 0.80) { type = 'grinch'; points = -1; color = '#52b788'; emoji = '👹'; }
     else if (r > 0.72) { type = 'magnet'; points = 5; color = '#4cc9f0'; emoji = '🧲'; }
@@ -1399,346 +1165,143 @@
     else if (r > 0.48) { type = 'slow'; points = 5; color = '#b5179e'; emoji = '⏳'; }
     else if (r > 0.34) { type = 'star'; points = 25; color = '#ffd166'; emoji = '⭐'; }
     else if (r > 0.22) { type = 'snow'; points = 15; color = '#90e0ef'; emoji = '❄️'; }
-    else {
-      const gifts = ['🎁', '🧸', '🍬', '🔔'];
-      emoji = gifts[Math.floor(Math.random() * gifts.length)];
-    }
-    const totalTime = 50 + (save.upgrades.timer || 0) * 5;
-    arcade.items.push({
-      x: 34 + Math.random() * Math.max(40, W - 68), y: -36,
-      vy: 125 + Math.random() * 115 + (totalTime - arcade.timeLeft) * 2.1,
-      emoji, type, points, color, radius: 20, phase: Math.random() * Math.PI * 2
-    });
+    else { emoji = ['🎁','🧸','🍬','🔔'][Math.floor(Math.random() * 4)]; }
+    const tt = 50 + (save.upgrades.timer || 0) * 5;
+    arcade.items.push({ x: 34 + Math.random() * Math.max(40, W - 68), y: -36, vy: 125 + Math.random() * 115 + (tt - arcade.timeLeft) * 2.1, emoji, type, points, color, radius: 20, phase: Math.random() * Math.PI * 2 });
   }
-
   function drawArcadeMode(t, dt) {
     if (!arcade.active) return;
-    const slowFactor = arcade.powerups.slow > 0 ? 0.55 : 1;
-    const gdt = dt * slowFactor;
-    const totalTime = 50 + (save.upgrades.timer || 0) * 5;
-
-    arcade.timeLeft -= dt;
-    if (arcade.timeLeft <= 0) { arcade.timeLeft = 0; endArcade(); return; }
+    const slow = arcade.powerups.slow > 0 ? 0.55 : 1, gdt = dt * slow, tt = 50 + (save.upgrades.timer || 0) * 5;
+    arcade.timeLeft -= dt; if (arcade.timeLeft <= 0) { arcade.timeLeft = 0; endArcade(); return; }
     for (const k in arcade.powerups) if (arcade.powerups[k] > 0) arcade.powerups[k] = Math.max(0, arcade.powerups[k] - dt);
-
-    const prevX = arcade.playerX;
+    const px = arcade.playerX;
     arcade.playerX += (arcade.targetX - arcade.playerX) * Math.min(1, dt * 15);
     arcade.playerX = Math.max(36, Math.min(W - 36, arcade.playerX));
-    arcade.playerTilt = Math.max(-0.35, Math.min(0.35, (arcade.playerX - prevX) * 0.04));
+    arcade.playerTilt = Math.max(-0.35, Math.min(0.35, (arcade.playerX - px) * 0.04));
     const py = H * 0.85;
-
     arcade.trail.push({ x: arcade.playerX, y: py + 12, life: 0.35 });
-    for (let i = arcade.trail.length - 1; i >= 0; i--) {
-      arcade.trail[i].life -= dt;
-      if (arcade.trail[i].life <= 0) arcade.trail.splice(i, 1);
-    }
-
+    for (let i = arcade.trail.length - 1; i >= 0; i--) { arcade.trail[i].life -= dt; if (arcade.trail[i].life <= 0) arcade.trail.splice(i, 1); }
     arcade.spawnTimer -= gdt;
-    if (arcade.spawnTimer <= 0) {
-      spawnArcadeItem();
-      arcade.spawnTimer = Math.max(0.26, 0.68 - (totalTime - arcade.timeLeft) * 0.009);
-    }
-
-    const magnetRadius = 115 + (save.upgrades.magnet || 0) * 18;
-    if (arcade.powerups.shield > 0) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(128,237,153,0.8)'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(arcade.playerX, py, 42 + Math.sin(t * 0.01) * 3, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-    }
-    if (arcade.powerups.magnet > 0) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(76,201,240,0.35)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(arcade.playerX, py, magnetRadius, 0, Math.PI * 2); ctx.stroke();
-      ctx.restore();
-    }
-
+    if (arcade.spawnTimer <= 0) { spawnArcadeItem(); arcade.spawnTimer = Math.max(0.26, 0.68 - (tt - arcade.timeLeft) * 0.009); }
+    const mr = 115 + (save.upgrades.magnet || 0) * 18;
+    if (arcade.powerups.shield > 0) { ctx.strokeStyle = 'rgba(128,237,153,0.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(arcade.playerX, py, 42 + Math.sin(t * 0.01) * 3, 0, Math.PI * 2); ctx.stroke(); }
+    if (arcade.powerups.magnet > 0) { ctx.strokeStyle = 'rgba(76,201,240,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(arcade.playerX, py, mr, 0, Math.PI * 2); ctx.stroke(); }
     for (let i = arcade.items.length - 1; i >= 0; i--) {
-      const it = arcade.items[i];
-      it.y += it.vy * gdt;
-      it.x += Math.sin(t * 0.003 + it.phase) * 28 * gdt;
-      if (arcade.powerups.magnet > 0 && it.type !== 'bomb' && it.type !== 'grinch') {
-        it.x += (arcade.playerX - it.x) * Math.min(1, dt * 2.8);
-        it.y += (py - it.y) * Math.min(1, dt * 0.9);
-      }
-      ctx.save();
-      ctx.translate(it.x, it.y);
-      ctx.shadowColor = it.color; ctx.shadowBlur = 12;
-      ctx.font = '30px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(it.emoji, 0, 0);
-      ctx.restore();
-
+      const it = arcade.items[i]; it.y += it.vy * gdt; it.x += Math.sin(t * 0.003 + it.phase) * 28 * gdt;
+      if (arcade.powerups.magnet > 0 && it.type !== 'bomb' && it.type !== 'grinch') { it.x += (arcade.playerX - it.x) * Math.min(1, dt * 2.8); it.y += (py - it.y) * Math.min(1, dt * 0.9); }
+      ctx.save(); ctx.translate(it.x, it.y); ctx.shadowColor = it.color; ctx.shadowBlur = 12; ctx.font = '30px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(it.emoji, 0, 0); ctx.restore();
       if (Math.hypot(it.x - arcade.playerX, it.y - py) < 44) {
         if (it.type === 'bomb' || it.type === 'grinch') {
-          if (arcade.powerups.shield > 0) {
-            arcade.powerups.shield = 0;
-            spawnParticles(it.x, it.y, '#80ed99', 18, 4, 3);
-            spawnFloatText(it.x, it.y, '🛡️ Щит спас!', '#80ed99');
-            sfxExplode(); haptic('warning');
-          } else {
-            arcade.lives--; arcade.combo = 0; addScreenShake(10);
-            spawnParticles(it.x, it.y, '#ff4d6d', 24, 5, 3.5);
-            spawnFloatText(it.x, it.y, '-1 ❤️', '#ff4d6d');
-            sfxExplode(); haptic('error');
-            if (arcade.lives <= 0) { arcade.items.splice(i, 1); endArcade(); return; }
-          }
+          if (arcade.powerups.shield > 0) { arcade.powerups.shield = 0; spawnParticles(it.x, it.y, '#80ed99', 18, 4, 3); spawnFloatText(it.x, it.y, '🛡️ Щит спас!', '#80ed99'); sfxExplode(); haptic('warning'); }
+          else { arcade.lives--; arcade.combo = 0; addScreenShake(10); spawnParticles(it.x, it.y, '#ff4d6d', 24, 5, 3.5); spawnFloatText(it.x, it.y, '-1 ❤️', '#ff4d6d'); sfxExplode(); haptic('error'); if (arcade.lives <= 0) { arcade.items.splice(i, 1); endArcade(); return; } }
           arcade.items.splice(i, 1);
         } else {
-          const shieldBonus = (save.upgrades.shield || 0) * 2;
           if (it.type === 'magnet') arcade.powerups.magnet = 7 + (save.upgrades.magnet || 0);
-          if (it.type === 'shield') arcade.powerups.shield = 10 + shieldBonus;
+          if (it.type === 'shield') arcade.powerups.shield = 10 + (save.upgrades.shield || 0) * 2;
           if (it.type === 'double') arcade.powerups.double = 8;
           if (it.type === 'slow') arcade.powerups.slow = 6;
           const mult = (1 + Math.min(arcade.combo, 6) * 0.5) * (arcade.powerups.double > 0 ? 2 : 1);
-          const gain = Math.round(it.points * mult);
-          arcade.score += gain; arcade.combo++;
-          if (it.type === 'gift') {
-            save.stats.totalGiftsCaught++;
-            save.quests.gifts++;
-            persist();
-          }
-          spawnParticles(it.x, it.y, it.color, 14, 3.5, 2.8);
-          spawnFloatText(it.x, it.y, `+${gain}`, it.color);
-          sfxCatch(arcade.combo); haptic('light');
+          const gain = Math.round(it.points * mult); arcade.score += gain; arcade.combo++;
+          if (it.type === 'gift') { save.stats.totalGiftsCaught++; save.quests.gifts++; persist(); }
+          spawnParticles(it.x, it.y, it.color, 14, 3.5, 2.8); spawnFloatText(it.x, it.y, `+${gain}`, it.color); sfxCatch(arcade.combo); haptic('light');
           arcade.items.splice(i, 1);
         }
-        updateHUD();
-        continue;
+        updateHUD(); continue;
       }
-      if (it.y > H + 45) {
-        arcade.items.splice(i, 1);
-        if (it.type === 'gift' || it.type === 'star') arcade.combo = 0;
-      }
+      if (it.y > H + 45) { arcade.items.splice(i, 1); if (it.type === 'gift' || it.type === 'star') arcade.combo = 0; }
     }
-
-    for (const tr of arcade.trail) {
-      ctx.fillStyle = `rgba(255,209,102,${(tr.life / 0.35 * 0.45).toFixed(2)})`;
-      ctx.beginPath(); ctx.arc(tr.x, tr.y, 8 * (tr.life / 0.35), 0, Math.PI * 2); ctx.fill();
-    }
-
+    for (const tr of arcade.trail) { ctx.fillStyle = `rgba(255,209,102,${(tr.life / 0.35 * 0.45).toFixed(2)})`; ctx.beginPath(); ctx.arc(tr.x, tr.y, 8 * (tr.life / 0.35), 0, Math.PI * 2); ctx.fill(); }
     const skin = SANTA_SKINS.find(s => s.id === save.santaSkin) || SANTA_SKINS[0];
-    ctx.save();
-    ctx.translate(arcade.playerX, py);
-    ctx.rotate(arcade.playerTilt);
-    ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 20;
-    ctx.font = '48px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(skin.emoji, 0, 0);
-    ctx.font = '26px serif';
-    ctx.fillText('🛷', 26, 14);
-    ctx.fillText('🦌', -28, 10);
-    ctx.restore();
-
-    if (arcade.combo > 1) {
-      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`🔥 Комбо x${arcade.combo}`, W / 2, H * 0.14);
-    }
-    const activePwr = [];
-    if (arcade.powerups.magnet > 0) activePwr.push(`🧲 ${Math.ceil(arcade.powerups.magnet)}с`);
-    if (arcade.powerups.shield > 0) activePwr.push(`🛡️ ${Math.ceil(arcade.powerups.shield)}с`);
-    if (arcade.powerups.double > 0) activePwr.push(`✨x2 ${Math.ceil(arcade.powerups.double)}с`);
-    if (arcade.powerups.slow > 0) activePwr.push(`⏳ ${Math.ceil(arcade.powerups.slow)}с`);
-    if (activePwr.length > 0) {
-      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(activePwr.join('  ·  '), W / 2, H * 0.18);
-    }
+    ctx.save(); ctx.translate(arcade.playerX, py); ctx.rotate(arcade.playerTilt); ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 20; ctx.font = '48px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(skin.emoji, 0, 0);
+    ctx.font = '26px serif'; ctx.fillText('🛷', 26, 14); ctx.fillText('🦌', -28, 10); ctx.restore();
+    if (arcade.combo > 1) { ctx.fillStyle = '#ffd166'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`🔥 Комбо x${arcade.combo}`, W / 2, H * 0.14); }
   }
 
-  // ═══════════════════════════════════════════════════════
-  // 9. ТИР
-  // ═══════════════════════════════════════════════════════
-  const sniper = {
-    active: false, score: 0, timeLeft: 35, combo: 0,
-    targets: [], snowballs: [], spawnTimer: 0, recoil: 0,
-    crosshair: { x: 0, y: 0, visible: false }
-  };
-
+  // ТИР
+  const sniper = { active: false, score: 0, timeLeft: 35, combo: 0, targets: [], snowballs: [], spawnTimer: 0, recoil: 0, crosshair: { x: 0, y: 0, visible: false } };
   function startSniper() {
-    const bonusTime = (save.upgrades.timer || 0) * 5;
-    sniper.active = true; sniper.score = 0; sniper.timeLeft = 35 + bonusTime; sniper.combo = 0;
-    sniper.targets = []; sniper.snowballs = []; sniper.spawnTimer = 0; sniper.recoil = 0;
-    sniper.crosshair = { x: W / 2, y: H * 0.45, visible: false };
-    save.stats.sniperGames++;
-    persist();
-    updateHUD();
+    const bt = (save.upgrades.timer || 0) * 5;
+    sniper.active = true; sniper.score = 0; sniper.timeLeft = 35 + bt; sniper.combo = 0; sniper.targets = []; sniper.snowballs = []; sniper.spawnTimer = 0; sniper.recoil = 0;
+    sniper.crosshair = { x: W / 2, y: H * 0.45, visible: false }; save.stats.sniperGames++; persist(); updateHUD();
   }
-
   function endSniper() {
-    sniper.active = false;
-    const isRecord = sniper.score > save.bestSniper;
-    if (isRecord) { save.bestSniper = sniper.score; unlockAchievement('sniper_100'); }
-    const snowGain = addSnow(Math.max(0, Math.floor(sniper.score / 2)));
-    addXP(Math.max(5, Math.floor(sniper.score / 3)));
-    persist();
-    syncCloudTop(false);
-    haptic(sniper.score >= 80 ? 'success' : 'error');
-    sfxWin();
-    showResultModal(
-      '⛄ Смена окончена!',
-      `Счёт: ${sniper.score} 🎯\nРекорд: ${save.bestSniper} 🎯\nВ копилку: +${snowGain} ❄️${isRecord ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`,
-      () => startSniper()
-    );
+    sniper.active = false; const isRec = sniper.score > save.bestSniper;
+    if (isRec) { save.bestSniper = sniper.score; unlockAchievement('sniper_100'); }
+    const sg = addSnow(Math.max(0, Math.floor(sniper.score / 2))); addXP(Math.max(5, Math.floor(sniper.score / 3)));
+    persist(); syncCloudTop(false); haptic(sniper.score >= 80 ? 'success' : 'error'); sfxWin();
+    showResultModal('⛄ Смена окончена!', `Счёт: ${sniper.score} 🎯\nРекорд: ${save.bestSniper} 🎯\nВ копилку: +${sg} ❄️${isRec ? '\n🔥 НОВЫЙ РЕКОРД!' : ''}`, () => startSniper());
     updateHUD();
   }
-
   function spawnSniperTarget() {
-    const r = Math.random();
-    let kind = 'star', emoji = '⭐', points = 15, color = '#ffd166';
+    const r = Math.random(); let kind = 'star', emoji = '⭐', points = 15, color = '#ffd166';
     if (r > 0.90) { kind = 'bomb'; emoji = '💣'; points = -10; color = '#ff4d6d'; }
     else if (r > 0.80) { kind = 'friend'; emoji = '🐧'; points = -10; color = '#4cc9f0'; }
     else if (r > 0.68) { kind = 'grinch'; emoji = '👹'; points = 25; color = '#52b788'; }
     else if (r > 0.54) { kind = 'deer'; emoji = '🦌'; points = 10; color = '#ffb703'; }
     else if (r > 0.40) { kind = 'snowman'; emoji = '⛄'; points = 12; color = '#90e0ef'; }
     else if (r > 0.26) { kind = 'gift'; emoji = '🎁'; points = 15; color = '#ff595e'; }
-    const fromLeft = Math.random() < 0.5;
-    const yBase = H * (0.22 + Math.random() * 0.42);
-    const speed = 95 + Math.random() * 85;
-    sniper.targets.push({
-      x: fromLeft ? -40 : W + 40, y: yBase, yBase,
-      vx: fromLeft ? speed : -speed, phase: Math.random() * Math.PI * 2,
-      emoji, kind, points, color, radius: 28
-    });
+    const fromLeft = Math.random() < 0.5, yBase = H * (0.22 + Math.random() * 0.42), speed = 95 + Math.random() * 85;
+    sniper.targets.push({ x: fromLeft ? -40 : W + 40, y: yBase, yBase, vx: fromLeft ? speed : -speed, phase: Math.random() * Math.PI * 2, emoji, kind, points, color, radius: 28 });
   }
-
   function throwSnowball(x, y) {
     if (!sniper.active) return;
-    const startX = W / 2, startY = H * 0.86;
-    const dx = x - startX, dy = y - startY;
-    const dist = Math.hypot(dx, dy) || 1;
-    const speed = 760;
+    const sx = W / 2, sy = H * 0.86, dx = x - sx, dy = y - sy, dist = Math.hypot(dx, dy) || 1, speed = 760;
     const skin = SNOW_SKINS.find(s => s.id === save.snowSkin) || SNOW_SKINS[0];
-    sniper.snowballs.push({
-      x: startX, y: startY, vx: (dx / dist) * speed, vy: (dy / dist) * speed,
-      radius: skin.id === 'fire' ? 14 : 11, life: 1.4, color: skin.color
-    });
-    sniper.recoil = 10;
-    sfxThrow();
-    haptic('light');
+    sniper.snowballs.push({ x: sx, y: sy, vx: (dx / dist) * speed, vy: (dy / dist) * speed, radius: skin.id === 'fire' ? 14 : 11, life: 1.4, color: skin.color });
+    sniper.recoil = 10; sfxThrow(); haptic('light');
   }
-
   function drawSniperMode(t, dt) {
     if (!sniper.active) return;
-    const totalTime = 35 + (save.upgrades.timer || 0) * 5;
-    sniper.timeLeft -= dt;
-    if (sniper.timeLeft <= 0) { sniper.timeLeft = 0; endSniper(); return; }
+    const tt = 35 + (save.upgrades.timer || 0) * 5;
+    sniper.timeLeft -= dt; if (sniper.timeLeft <= 0) { sniper.timeLeft = 0; endSniper(); return; }
     if (sniper.recoil > 0) sniper.recoil = Math.max(0, sniper.recoil - dt * 40);
-
     sniper.spawnTimer -= dt;
-    if (sniper.spawnTimer <= 0) {
-      spawnSniperTarget();
-      sniper.spawnTimer = Math.max(0.42, 0.95 - (totalTime - sniper.timeLeft) * 0.012);
-    }
-
+    if (sniper.spawnTimer <= 0) { spawnSniperTarget(); sniper.spawnTimer = Math.max(0.42, 0.95 - (tt - sniper.timeLeft) * 0.012); }
     for (let i = sniper.targets.length - 1; i >= 0; i--) {
-      const tgItem = sniper.targets[i];
-      tgItem.x += tgItem.vx * dt;
-      tgItem.y = tgItem.yBase + Math.sin(t * 0.004 + tgItem.phase) * 28;
-      if (tgItem.x < -70 || tgItem.x > W + 70) { sniper.targets.splice(i, 1); continue; }
-      ctx.save();
-      ctx.translate(tgItem.x, tgItem.y);
-      ctx.shadowColor = tgItem.color; ctx.shadowBlur = 14;
-      ctx.font = '42px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(tgItem.emoji, 0, 0);
-      ctx.restore();
+      const it = sniper.targets[i]; it.x += it.vx * dt; it.y = it.yBase + Math.sin(t * 0.004 + it.phase) * 28;
+      if (it.x < -70 || it.x > W + 70) { sniper.targets.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(it.x, it.y); ctx.shadowColor = it.color; ctx.shadowBlur = 14; ctx.font = '42px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(it.emoji, 0, 0); ctx.restore();
     }
-
     for (let i = sniper.snowballs.length - 1; i >= 0; i--) {
-      const sb = sniper.snowballs[i];
-      sb.x += sb.vx * dt; sb.y += sb.vy * dt; sb.life -= dt;
-      ctx.save();
-      ctx.fillStyle = sb.color; ctx.shadowColor = sb.color; ctx.shadowBlur = 14;
-      ctx.beginPath(); ctx.arc(sb.x, sb.y, sb.radius, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-
+      const sb = sniper.snowballs[i]; sb.x += sb.vx * dt; sb.y += sb.vy * dt; sb.life -= dt;
+      ctx.save(); ctx.fillStyle = sb.color; ctx.shadowColor = sb.color; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(sb.x, sb.y, sb.radius, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       let hit = false;
       for (let j = sniper.targets.length - 1; j >= 0; j--) {
-        const tgItem = sniper.targets[j];
-        if (Math.hypot(sb.x - tgItem.x, sb.y - tgItem.y) < tgItem.radius + sb.radius) {
+        const it = sniper.targets[j];
+        if (Math.hypot(sb.x - it.x, sb.y - it.y) < it.radius + sb.radius) {
           hit = true;
-          if (tgItem.points < 0) {
-            sniper.combo = 0;
-            const pen = Math.max(-20, Math.round(tgItem.points * (1 + Math.min(sniper.combo, 4) * 0.2)));
-            sniper.score = Math.max(0, sniper.score + pen);
-            spawnParticles(tgItem.x, tgItem.y, '#ff4d6d', 16, 4, 3);
-            spawnFloatText(tgItem.x, tgItem.y - 12, `${pen}`, '#ff4d6d');
-            sfxExplode(); haptic('error');
-          } else {
-            sniper.combo++;
-            const mult = 1 + Math.min(sniper.combo, 6) * 0.4;
-            const gain = Math.round(tgItem.points * mult);
-            sniper.score += gain;
-            save.stats.totalTargetsHit++;
-            save.quests.targets++;
-            persist();
-            spawnParticles(tgItem.x, tgItem.y, '#fff', 20, 4.2, 3);
-            spawnParticles(tgItem.x, tgItem.y, tgItem.color, 12, 3, 2.5);
-            spawnFloatText(tgItem.x, tgItem.y - 12, `+${gain}`, tgItem.color);
-            sfxCatch(sniper.combo); haptic('light');
-          }
-          sniper.targets.splice(j, 1);
-          updateHUD();
-          break;
+          if (it.points < 0) { sniper.combo = 0; sniper.score = Math.max(0, sniper.score + it.points); spawnParticles(it.x, it.y, '#ff4d6d', 16, 4, 3); spawnFloatText(it.x, it.y - 12, `${it.points}`, '#ff4d6d'); sfxExplode(); haptic('error'); }
+          else { sniper.combo++; const mult = 1 + Math.min(sniper.combo, 6) * 0.4, gain = Math.round(it.points * mult); sniper.score += gain; save.stats.totalTargetsHit++; save.quests.targets++; persist(); spawnParticles(it.x, it.y, '#fff', 20, 4.2, 3); spawnParticles(it.x, it.y, it.color, 12, 3, 2.5); spawnFloatText(it.x, it.y - 12, `+${gain}`, it.color); sfxCatch(sniper.combo); haptic('light'); }
+          sniper.targets.splice(j, 1); updateHUD(); break;
         }
       }
       if (hit || sb.life <= 0 || sb.x < -30 || sb.x > W + 30 || sb.y < -30 || sb.y > H + 30) sniper.snowballs.splice(i, 1);
     }
-
-    ctx.save();
-    ctx.translate(W / 2, H * 0.87 + sniper.recoil * 0.3);
-    ctx.shadowColor = '#90e0ef'; ctx.shadowBlur = 16;
-    ctx.font = '46px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('⛄', 0, 0);
-    ctx.restore();
-
-    if (sniper.crosshair.visible) {
-      const cx = sniper.crosshair.x, cy = sniper.crosshair.y;
-      ctx.save();
-      ctx.strokeStyle = 'rgba(255,209,102,0.85)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(cx, cy, 16, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(cx - 24, cy); ctx.lineTo(cx - 8, cy);
-      ctx.moveTo(cx + 8, cy); ctx.lineTo(cx + 24, cy);
-      ctx.moveTo(cx, cy - 24); ctx.lineTo(cx, cy - 8);
-      ctx.moveTo(cx, cy + 8); ctx.lineTo(cx, cy + 24);
-      ctx.stroke();
-      ctx.restore();
-    }
-    if (sniper.combo > 1) {
-      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`🔥 Серия x${sniper.combo}`, W / 2, H * 0.14);
-    }
+    ctx.save(); ctx.translate(W / 2, H * 0.87 + sniper.recoil * 0.3); ctx.shadowColor = '#90e0ef'; ctx.shadowBlur = 16; ctx.font = '46px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⛄', 0, 0); ctx.restore();
+    if (sniper.combo > 1) { ctx.fillStyle = '#ffd166'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`🔥 Серия x${sniper.combo}`, W / 2, H * 0.14); }
   }
 
   function drawParticlesAndTexts(dt) {
     for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x += p.vx * (dt * 60); p.y += p.vy * (dt * 60); p.vy += p.gravity; p.life -= dt;
+      const p = particles[i]; p.x += p.vx * (dt * 60); p.y += p.vy * (dt * 60); p.vy += p.gravity; p.life -= dt;
       if (p.life <= 0) { particles.splice(i, 1); continue; }
-      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-      ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
     for (let i = floatTexts.length - 1; i >= 0; i--) {
-      const ft = floatTexts[i];
-      ft.y -= 28 * dt; ft.life -= dt;
+      const ft = floatTexts[i]; ft.y -= 28 * dt; ft.life -= dt;
       if (ft.life <= 0) { floatTexts.splice(i, 1); continue; }
-      ctx.globalAlpha = Math.min(1, ft.life * 2);
-      ctx.fillStyle = ft.color; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.globalAlpha = Math.min(1, ft.life * 2); ctx.fillStyle = ft.color; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(ft.text, ft.x, ft.y);
     }
     ctx.globalAlpha = 1;
   }
 
   let lastTs = performance.now();
   function loop(ts) {
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts; state.time = ts;
-    if (state.shakeMag > 0.2) {
-      state.shakeX = (Math.random() - 0.5) * state.shakeMag * 2;
-      state.shakeY = (Math.random() - 0.5) * state.shakeMag * 2;
-      state.shakeMag *= 0.88;
-    } else { state.shakeX = state.shakeY = state.shakeMag = 0; }
-    ctx.save();
-    ctx.translate(state.shakeX, state.shakeY);
+    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts; state.time = ts;
+    if (state.shakeMag > 0.2) { state.shakeX = (Math.random() - 0.5) * state.shakeMag * 2; state.shakeY = (Math.random() - 0.5) * state.shakeMag * 2; state.shakeMag *= 0.88; }
+    else { state.shakeX = state.shakeY = state.shakeMag = 0; }
+    ctx.save(); ctx.translate(state.shakeX, state.shakeY);
     drawDynamicBackground(dt, ts);
     if (state.mode === 'tree') drawTreeMode(ts, dt);
     else if (state.mode === 'arcade') drawArcadeMode(ts, dt);
@@ -1748,9 +1311,7 @@
     requestAnimationFrame(loop);
   }
 
-  // ═══════════════════════════════════════════════════════
-  // 10. UI
-  // ═══════════════════════════════════════════════════════
+  // UI
   const snowPill = document.getElementById('snowPill');
   const rankPill = document.getElementById('rankPill');
   const modeStatPill = document.getElementById('modeStatPill');
@@ -1787,103 +1348,63 @@
     { id: 'collector', title: '🎨 Модник', desc: 'Купи любую тему ёлки' },
     { id: 'upgrader', title: '⚡ Техномаг', desc: 'Купи любой бустер' }
   ];
-
   function unlockAchievement(id) {
     if (save.achievements.includes(id)) return;
     save.achievements.push(id);
     const ach = ACHIEVEMENTS.find(a => a.id === id);
-    if (ach) {
-      spawnFloatText(W / 2, H * 0.25, `🏅 ${ach.title}!`, '#ffd166');
-      showToast(`🏅 Достижение: ${ach.title}`);
-      sfxWin();
-    }
+    if (ach) { spawnFloatText(W / 2, H * 0.25, `🏅 ${ach.title}!`, '#ffd166'); showToast(`🏅 Достижение: ${ach.title}`); sfxWin(); }
     persist();
   }
 
   function renderShop() {
-    function makeGrid(containerId, items, ownedArr, equippedId, onSelect) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = '';
+    function makeGrid(cid, items, ownedArr, eqId, onSel) {
+      const el = document.getElementById(cid); el.innerHTML = '';
       items.forEach(it => {
-        const owned = ownedArr.includes(it.id);
-        const equipped = equippedId === it.id;
+        const owned = ownedArr.includes(it.id), eq = eqId === it.id;
         const div = document.createElement('div');
-        div.className = `shop-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}`;
-        div.innerHTML = `<div class="title">${it.emoji ? it.emoji + ' ' : ''}${it.name}</div>
-                         <div class="price">${equipped ? '✅ Выбрано' : owned ? 'Надеть' : `❄️ ${it.price}`}</div>`;
-        div.onclick = () => onSelect(it);
+        div.className = `shop-item ${owned ? 'owned' : ''} ${eq ? 'equipped' : ''}`;
+        div.innerHTML = `<div class="title">${it.emoji ? it.emoji + ' ' : ''}${it.name}</div><div class="price">${eq ? '✅ Выбрано' : owned ? 'Надеть' : `❄️ ${it.price}`}</div>`;
+        div.onclick = () => onSel(it);
         el.appendChild(div);
       });
     }
-
     makeGrid('shopThemes', THEMES, save.ownedThemes, save.theme, (th) => {
       initAudio();
       if (save.ownedThemes.includes(th.id)) { save.theme = th.id; sfxClick(); persist(); renderShop(); }
-      else if (save.snow >= th.price) {
-        save.snow -= th.price; save.ownedThemes.push(th.id); save.theme = th.id;
-        unlockAchievement('collector'); sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush();
-      } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${th.price}, у тебя ${save.snow}.`); }
+      else if (save.snow >= th.price) { save.snow -= th.price; save.ownedThemes.push(th.id); save.theme = th.id; unlockAchievement('collector'); sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush(); }
+      else tgAlert(`Не хватает ❄️! Нужно ${th.price}`);
     });
-
     makeGrid('shopLights', LIGHT_MODES, save.ownedLights, save.lightMode, (lm) => {
       initAudio();
       if (save.ownedLights.includes(lm.id)) { save.lightMode = lm.id; sfxClick(); persist(); renderShop(); }
-      else if (save.snow >= lm.price) {
-        save.snow -= lm.price; save.ownedLights.push(lm.id); save.lightMode = lm.id;
-        sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush();
-      } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${lm.price}, у тебя ${save.snow}.`); }
+      else if (save.snow >= lm.price) { save.snow -= lm.price; save.ownedLights.push(lm.id); save.lightMode = lm.id; sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush(); }
+      else tgAlert(`Не хватает ❄️! Нужно ${lm.price}`);
     });
-
     makeGrid('shopSantaSkins', SANTA_SKINS, save.ownedSanta, save.santaSkin, (sk) => {
       initAudio();
       if (save.ownedSanta.includes(sk.id)) { save.santaSkin = sk.id; sfxClick(); persist(); renderShop(); }
-      else if (save.snow >= sk.price) {
-        save.snow -= sk.price; save.ownedSanta.push(sk.id); save.santaSkin = sk.id;
-        sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush();
-      } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${sk.price}.`); }
+      else if (save.snow >= sk.price) { save.snow -= sk.price; save.ownedSanta.push(sk.id); save.santaSkin = sk.id; sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush(); }
+      else tgAlert(`Не хватает ❄️! Нужно ${sk.price}`);
     });
-
     makeGrid('shopSnowSkins', SNOW_SKINS, save.ownedSnow, save.snowSkin, (sk) => {
       initAudio();
       if (save.ownedSnow.includes(sk.id)) { save.snowSkin = sk.id; sfxClick(); persist(); renderShop(); }
-      else if (save.snow >= sk.price) {
-        save.snow -= sk.price; save.ownedSnow.push(sk.id); save.snowSkin = sk.id;
-        sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush();
-      } else { haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${sk.price}.`); }
+      else if (save.snow >= sk.price) { save.snow -= sk.price; save.ownedSnow.push(sk.id); save.snowSkin = sk.id; sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush(); }
+      else tgAlert(`Не хватает ❄️! Нужно ${sk.price}`);
     });
-
     makeGrid('shopBgModes', BG_MODES, save.ownedBg, save.bgMode, (bg) => {
-      initAudio();
-      save.bgMode = bg.id;
-      renderStaticBackground();
-      sfxClick();
-      persist();
-      renderShop();
+      initAudio(); save.bgMode = bg.id; renderStaticBackground(); sfxClick(); persist(); renderShop();
     });
-
-    const upEl = document.getElementById('shopUpgrades');
-    upEl.innerHTML = '';
+    const upEl = document.getElementById('shopUpgrades'); upEl.innerHTML = '';
     UPGRADES.forEach(u => {
-      const lvl = save.upgrades[u.id] || 0;
-      const maxed = lvl >= u.max;
-      const price = u.basePrice + lvl * 60;
+      const lvl = save.upgrades[u.id] || 0, maxed = lvl >= u.max, price = u.basePrice + lvl * 60;
       const div = document.createElement('div');
       div.className = `shop-item ${maxed ? 'equipped' : ''}`;
-      div.innerHTML = `
-        <div class="title">${u.emoji} ${u.name} (${lvl}/${u.max})</div>
-        <div class="price">${maxed ? '✅ Максимум' : `❄️ ${price} · ${u.desc}`}</div>
-      `;
+      div.innerHTML = `<div class="title">${u.emoji} ${u.name} (${lvl}/${u.max})</div><div class="price">${maxed ? '✅ Максимум' : `❄️ ${price} · ${u.desc}`}</div>`;
       div.onclick = () => {
-        initAudio();
-        if (maxed) return;
-        if (save.snow >= price) {
-          save.snow -= price;
-          save.upgrades[u.id] = lvl + 1;
-          unlockAchievement('upgrader');
-          sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush();
-        } else {
-          haptic('error'); tgAlert(`Не хватает ❄️! Нужно ${price}.`);
-        }
+        initAudio(); if (maxed) return;
+        if (save.snow >= price) { save.snow -= price; save.upgrades[u.id] = lvl + 1; unlockAchievement('upgrader'); sfxWin(); haptic('success'); persist(); updateHUD(); renderShop(); scheduleCloudPush(); }
+        else tgAlert(`Не хватает ❄️! Нужно ${price}`);
       };
       upEl.appendChild(div);
     });
@@ -1895,65 +1416,34 @@
     { key: 'ornaments', title: '🎄 Повесь 8 игрушек на ёлку', target: 8, reward: 40 },
     { key: 'daily', title: '📅 Забери ежедневный бонус', target: 1, reward: 30 }
   ];
-
   function renderProfile() {
     const ri = getRankInfo(save.xp);
     document.getElementById('profileRank').innerHTML = `<b>${ri.current.name}</b> · Уровень ${ri.level}`;
     document.getElementById('xpBar').style.width = `${Math.round(ri.prog * 100)}%`;
-    document.getElementById('profileStats').innerHTML =
-      `XP: <b>${save.xp}</b> / ${ri.target}<br>` +
-      `❄️ Снежинок: <b>${save.snow}</b> · 🏆 Аркада: <b>${save.bestArcade}</b> · 🎯 Тир: <b>${save.bestSniper}</b>`;
+    document.getElementById('profileStats').innerHTML = `XP: <b>${save.xp}</b> / ${ri.target}<br>❄️ Снежинок: <b>${save.snow}</b> · 🏆 Аркада: <b>${save.bestArcade}</b> · 🎯 Тир: <b>${save.bestSniper}</b>`;
     document.getElementById('nickInput').value = save.name || '';
 
-    const qEl = document.getElementById('questsList');
-    qEl.innerHTML = '';
+    const qEl = document.getElementById('questsList'); qEl.innerHTML = '';
     QUESTS.forEach(q => {
       let cur = 0, done = false;
-      if (q.key === 'daily') {
-        done = save.dailyDate === todayStr();
-        cur = done ? 1 : 0;
-      } else {
-        cur = save.quests[q.key] || 0;
-        done = save.quests.claimed.includes(q.key);
-      }
+      if (q.key === 'daily') { done = save.dailyDate === todayStr(); cur = done ? 1 : 0; }
+      else { cur = save.quests[q.key] || 0; done = save.quests.claimed.includes(q.key); }
       const ready = q.key === 'daily' ? !done : (cur >= q.target && !done);
-      const row = document.createElement('div');
-      row.className = 'quest-row';
+      const row = document.createElement('div'); row.className = 'quest-row';
       row.innerHTML = `<div>${q.title}<br><span style="color:#90e0ef;font-weight:700">${Math.min(cur, q.target)}/${q.target} · +${q.reward}❄️</span></div>`;
-      const btn = document.createElement('button');
-      btn.className = 'quest-btn';
-      btn.textContent = done ? '✅' : (ready ? 'Забрать' : 'В процессе');
-      btn.disabled = done || !ready;
+      const btn = document.createElement('button'); btn.className = 'quest-btn';
+      btn.textContent = done ? '✅' : (ready ? 'Забрать' : 'В процессе'); btn.disabled = done || !ready;
       btn.onclick = () => {
-        if (q.key === 'daily') {
-          save.dailyDate = todayStr();
-          save.dailyStreak++;
-          addSnow(q.reward);
-          addXP(15);
-          sfxWin(); haptic('success');
-          showToast(`🎁 Ежедневный бонус: +${q.reward} ❄️!`);
-        } else {
-          save.quests.claimed.push(q.key);
-          addSnow(q.reward);
-          addXP(20);
-          sfxWin(); haptic('success');
-          showToast(`✅ Квест выполнен: +${q.reward} ❄️!`);
-        }
-        persist();
-        updateHUD();
-        renderProfile();
-        scheduleCloudPush();
+        if (q.key === 'daily') { save.dailyDate = todayStr(); save.dailyStreak++; addSnow(q.reward); addXP(15); sfxWin(); haptic('success'); showToast(`🎁 Бонус: +${q.reward} ❄️!`); }
+        else { save.quests.claimed.push(q.key); addSnow(q.reward); addXP(20); sfxWin(); haptic('success'); showToast(`✅ Квест: +${q.reward} ❄️!`); }
+        persist(); updateHUD(); renderProfile(); scheduleCloudPush();
       };
-      row.appendChild(btn);
-      qEl.appendChild(row);
+      row.appendChild(btn); qEl.appendChild(row);
     });
-
-    const list = document.getElementById('achievementsList');
-    list.innerHTML = '';
+    const list = document.getElementById('achievementsList'); list.innerHTML = '';
     ACHIEVEMENTS.forEach(a => {
       const ok = save.achievements.includes(a.id);
-      const row = document.createElement('div');
-      row.className = 'quest-row';
+      const row = document.createElement('div'); row.className = 'quest-row';
       row.innerHTML = `<div><b>${ok ? '🏅' : '🔒'} ${a.title}</b><br><span style="font-size:11px;color:#9fb8d6">${a.desc}</span></div><div>${ok ? '✅' : '—'}</div>`;
       list.appendChild(row);
     });
@@ -1964,14 +1454,11 @@
   function showResultModal(title, text, onAgain) {
     document.getElementById('resTitle').textContent = title;
     document.getElementById('resText').innerHTML = String(text).replace(/\n/g, '<br>');
-    resultAgainCb = onAgain;
-    resultModal.classList.add('show');
+    resultAgainCb = onAgain; resultModal.classList.add('show');
   }
   document.getElementById('resCloseBtn').onclick = () => { resultModal.classList.remove('show'); updateHUD(); };
   document.getElementById('resAgainBtn').onclick = () => { resultModal.classList.remove('show'); if (resultAgainCb) resultAgainCb(); };
-  document.getElementById('resShareBtn').onclick = () => {
-    shareText(`🎄 Я в «Мастерской Нового Года»! ❄️ Снежинок: ${save.snow}, 🏆 Аркада: ${save.bestArcade}, 🎯 Тир: ${save.bestSniper}. Побей мой рекорд!`);
-  };
+  document.getElementById('resShareBtn').onclick = () => shareText(`🎄 Я в «Мастерской Нового Года»! ❄️ Снежинок: ${save.snow}, 🏆 Аркада: ${save.bestArcade}, 🎯 Тир: ${save.bestSniper}.`);
 
   function getPointer(evt) {
     const rect = canvas.getBoundingClientRect();
@@ -1979,114 +1466,70 @@
     return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
   }
   canvas.addEventListener('pointerdown', (evt) => {
-    initAudio();
-    const p = getPointer(evt);
+    initAudio(); const p = getPointer(evt);
     if (state.mode === 'tree') placeOrnamentOnTree(p.x, p.y);
     else if (state.mode === 'arcade' && arcade.active) arcade.targetX = p.x;
-    else if (state.mode === 'sniper' && sniper.active) {
-      throwSnowball(p.x, p.y);
-      sniper.crosshair = { x: p.x, y: p.y, visible: true };
-    }
+    else if (state.mode === 'sniper' && sniper.active) { throwSnowball(p.x, p.y); sniper.crosshair = { x: p.x, y: p.y, visible: true }; }
   });
   canvas.addEventListener('pointermove', (evt) => {
     const p = getPointer(evt);
     if (state.mode === 'arcade' && arcade.active) arcade.targetX = p.x;
     else if (state.mode === 'sniper' && sniper.active) sniper.crosshair = { x: p.x, y: p.y, visible: true };
   });
-  window.addEventListener('keydown', (evt) => {
-    if (state.mode === 'arcade' && arcade.active) {
-      const step = 44;
-      if (evt.key === 'ArrowLeft' || evt.key === 'a' || evt.key === 'A') arcade.targetX -= step;
-      if (evt.key === 'ArrowRight' || evt.key === 'd' || evt.key === 'D') arcade.targetX += step;
-      arcade.targetX = Math.max(36, Math.min(W - 36, arcade.targetX));
-    }
-  });
 
   document.querySelectorAll('.orn-btn').forEach(btn => {
     btn.onclick = () => {
-      initAudio();
-      document.querySelectorAll('.orn-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedOrnament = btn.dataset.orn;
-      sfxClick();
+      initAudio(); document.querySelectorAll('.orn-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected'); selectedOrnament = btn.dataset.orn; sfxClick();
     };
   });
   document.getElementById('btnShakeTree').onclick = () => { initAudio(); shakeTree(); };
   document.getElementById('btnLightMode').onclick = () => {
-    initAudio();
-    const next = (save.lightMode + 1) % LIGHT_MODES.length;
-    if (!save.ownedLights.includes(next)) { tgAlert('Этот режим гирлянды не куплен! Загляни в 🛍️ Лавку.'); return; }
+    initAudio(); const next = (save.lightMode + 1) % LIGHT_MODES.length;
+    if (!save.ownedLights.includes(next)) { tgAlert('Этот режим не куплен!'); return; }
     save.lightMode = next; persist(); sfxClick(); updateHUD();
   };
   document.getElementById('btnTreeTheme').onclick = () => { initAudio(); renderShop(); document.getElementById('shopModal').classList.add('show'); sfxClick(); };
   document.getElementById('btnFirework').onclick = () => { initAudio(); launchFirework(); };
   document.getElementById('btnArcadeRestart').onclick = () => { initAudio(); startArcade(); };
   document.getElementById('btnSniperRestart').onclick = () => { initAudio(); startSniper(); };
-  document.getElementById('btnArcadeShare').onclick = () => shareText(`🎅 Я набрал ${arcade.score} очков в Аркаде! Попробуй побить рекорд!`);
-  document.getElementById('btnSniperShare').onclick = () => shareText(`⛄ Я набрал ${sniper.score} очков в Снежном Тире! Попробуй побить!`);
+  document.getElementById('btnArcadeShare').onclick = () => shareText(`🎅 Я набрал ${arcade.score} очков в Аркаде!`);
+  document.getElementById('btnSniperShare').onclick = () => shareText(`⛄ Я набрал ${sniper.score} очков в Тире!`);
 
   document.getElementById('tabTree').onclick = () => { initAudio(); switchMode('tree'); };
   document.getElementById('tabArcade').onclick = () => { initAudio(); switchMode('arcade'); unlockAchievement('first_arcade'); };
   document.getElementById('tabSniper').onclick = () => { initAudio(); switchMode('sniper'); unlockAchievement('first_sniper'); };
   document.getElementById('tabTop').onclick = () => {
-    initAudio(); sfxClick();
-    document.getElementById('topModal').classList.add('show');
+    initAudio(); sfxClick(); document.getElementById('topModal').classList.add('show');
     renderCloudBox();
     if (cloudId) syncCloudTop(true);
-    else {
-      globalPlayers = mergeMyEntry(globalPlayers);
-      document.getElementById('topStatus').textContent = '⚠️ Вставь SHARED_CLOUD_ID в код игры';
-      renderTopList();
-    }
+    else { globalPlayers = mergeMyEntry(globalPlayers); document.getElementById('topStatus').textContent = '🌍 Нажми кнопку ниже, чтобы создать общий ТОП'; renderTopList(); }
   };
-  document.getElementById('tabShop').onclick = () => {
-    initAudio(); sfxClick();
-    renderShop();
-    document.getElementById('shopModal').classList.add('show');
-  };
-  document.getElementById('tabProfile').onclick = () => {
-    initAudio(); sfxClick();
-    renderProfile();
-    document.getElementById('profileModal').classList.add('show');
-  };
+  document.getElementById('tabShop').onclick = () => { initAudio(); sfxClick(); renderShop(); document.getElementById('shopModal').classList.add('show'); };
+  document.getElementById('tabProfile').onclick = () => { initAudio(); sfxClick(); renderProfile(); document.getElementById('profileModal').classList.add('show'); };
 
   document.getElementById('closeTopBtn').onclick = () => { document.getElementById('topModal').classList.remove('show'); sfxClick(); };
-  document.getElementById('refreshTopBtn').onclick = () => {
-    initAudio(); sfxClick();
-    if (cloudId) syncCloudTop(true);
-    else renderTopList();
-  };
+  document.getElementById('refreshTopBtn').onclick = () => { initAudio(); sfxClick(); if (cloudId) syncCloudTop(true); else renderTopList(); };
   document.getElementById('closeShopBtn').onclick = () => { document.getElementById('shopModal').classList.remove('show'); sfxClick(); };
   document.getElementById('closeProfileBtn').onclick = () => { document.getElementById('profileModal').classList.remove('show'); sfxClick(); };
 
   document.getElementById('saveNickBtn').onclick = () => {
     const v = document.getElementById('nickInput').value.trim().slice(0, 16);
     if (!v) return;
-    save.name = v;
-    persist();
-    scheduleCloudPush();
-    sfxClick();
-    showToast('✅ Ник сохранён!');
-    renderProfile();
+    save.name = v; persist(); scheduleCloudPush(); sfxClick();
+    showToast('✅ Ник сохранён!'); renderProfile();
   };
-
   document.querySelectorAll('#topTabs .tab-mini').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('#topTabs .tab-mini').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      topCategory = btn.dataset.cat;
-      sfxClick();
-      renderTopList();
+      btn.classList.add('active'); topCategory = btn.dataset.cat; sfxClick(); renderTopList();
     };
   });
 
-  const musicBtn = document.getElementById('musicBtn');
-  const sfxBtn = document.getElementById('sfxBtn');
+  const musicBtn = document.getElementById('musicBtn'), sfxBtn = document.getElementById('sfxBtn');
   function syncAudioButtons() {
-    musicBtn.textContent = save.musicOn ? '🎵' : '🔇';
-    musicBtn.classList.toggle('off', !save.musicOn);
-    sfxBtn.textContent = save.sfxOn ? '🔊' : '🔕';
-    sfxBtn.classList.toggle('off', !save.sfxOn);
+    musicBtn.textContent = save.musicOn ? '🎵' : '🔇'; musicBtn.classList.toggle('off', !save.musicOn);
+    sfxBtn.textContent = save.sfxOn ? '🔊' : '🔕'; sfxBtn.classList.toggle('off', !save.sfxOn);
   }
   musicBtn.onclick = () => { initAudio(); save.musicOn = !save.musicOn; persist(); syncAudioButtons(); sfxClick(); };
   sfxBtn.onclick = () => { initAudio(); save.sfxOn = !save.sfxOn; persist(); syncAudioButtons(); sfxClick(); };
@@ -2103,9 +1546,7 @@
     if (topOpen && cloudId && !cloudBusy) syncCloudTop(false);
   }, 10000);
 
-  // ═══════════════════════════════════════════════════════
-  // 11. СТАРТ
-  // ═══════════════════════════════════════════════════════
+  // СТАРТ
   resize();
   rebuildOrnamentsFromSave();
   syncAudioButtons();
@@ -2113,11 +1554,9 @@
   startMusicLoop();
   renderCloudBox();
 
-  if (cloudId) {
-    syncCloudTop(false);
-  } else {
-    globalPlayers = mergeMyEntry(globalPlayers);
-  }
+  if (cloudId) syncCloudTop(false);
+  else globalPlayers = mergeMyEntry(globalPlayers);
+
   requestAnimationFrame(loop);
 })();
 </script>
